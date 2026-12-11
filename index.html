@@ -216,8 +216,9 @@
   #meHead{gap:12px;padding-right:40px}
   #meHead .av{width:58px;height:58px}
   #meHead .who b{font-size:21px;margin-bottom:5px}
+  @media (max-width:380px){ #meHead{gap:9px} #meHead .av{width:50px;height:50px} #meHead .who b{font-size:18px} .swBtn{font-size:13px;padding:8px 10px 8px 8px} }
   .chipsRow{display:flex;gap:6px;flex-wrap:wrap} .hc{display:inline-flex;align-items:center;gap:4px;background:#F1F5F7;border-radius:999px;padding:3px 9px 3px 6px;font-size:13.5px;font-weight:900;color:var(--ink)} .hc svg{width:17px;height:17px}
-  .swBtn{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:#EAF3FB;color:#1C5E9C;border-radius:14px;padding:7px 10px;font-weight:800;font-size:12px;line-height:1;font-family:inherit;cursor:pointer} .swBtn svg{width:22px;height:22px}
+  .swBtn{flex:none;display:flex;align-items:center;gap:7px;border:0;background:linear-gradient(180deg,#2C86D0,#165C9C);color:#fff;border-radius:16px;padding:9px 12px 9px 10px;font-weight:900;font-size:14px;line-height:1.1;font-family:inherit;cursor:pointer;text-align:left;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #0F4677;text-shadow:0 1px 0 rgba(0,40,80,.4)} .swBtn svg{width:24px;height:24px;flex:none} .swBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #0F4677}
   #meTabs{margin:14px 0 4px;padding:5px;gap:5px;border-radius:18px}
   #meTabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 7px;font-size:12.5px;border-radius:14px} #meTabs button svg{width:22px;height:22px}
   #meTabs button[aria-selected="true"]{color:#1C5E9C}
@@ -1222,7 +1223,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.23.0';
+const VERSION = '0.23.1';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -2049,7 +2050,7 @@ function openMe(tab) { if (tab) meTab = tab; parentOpen = false; renderMe(); $('
 function closeMe() { $('me').classList.remove('show'); parentOpen = false; }
 function renderMe() {
   const p = me();
-  $('meHead').innerHTML = `<span class="av">${avatarSVG(p.av)}</span><div class="who"><b>${esc(p.name)}</b><div class="chipsRow"><span class="hc"><svg viewBox="-17 -17 34 34">${STAR}</svg>${doneN()}/${LEVELS.length}</span><span class="hc"><svg viewBox="-18 -16 36 32">${CROWN}</svg>${crowns()}</span></div></div><button class="swBtn" id="meSwitch" aria-label="Zmień gracza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 H18 L15 4 M17 17 H6 L9 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zmień</button>`;
+  $('meHead').innerHTML = `<span class="av">${avatarSVG(p.av)}</span><div class="who"><b>${esc(p.name)}</b><div class="chipsRow"><span class="hc"><svg viewBox="-17 -17 34 34">${STAR}</svg>${doneN()}/${LEVELS.length}</span><span class="hc"><svg viewBox="-18 -16 36 32">${CROWN}</svg>${crowns()}</span></div></div><button class="swBtn" id="meSwitch" aria-label="Zmień gracza"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 19.5 c0.6-3.6 3-5.5 6-5.5 s5.4 1.9 6 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16 5.5 h4.5 l-1.8-1.8 M20.5 10 h-4.5 l1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zmień<br>gracza</button>`;
   $('meSwitch').onclick = () => { closeMe(); openWho(true); };
   document.querySelectorAll('#meTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === meTab));
   const box = $('meBody');
