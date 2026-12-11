@@ -159,6 +159,7 @@
   .nCard .nTop{display:flex;align-items:center;gap:12px} .nCard .nTop b{flex:1;font-size:19px;font-weight:900;line-height:1.2}
   .nCard ul{margin:0;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto} .nCard li{position:relative;padding-left:24px;font-size:16px;font-weight:700;line-height:1.4;color:#2F3E46;text-align:left} .nCard li::before{content:'';position:absolute;left:4px;top:7px;width:10px;height:10px;border-radius:50%;background:#3FA453}
   .nCard .btn{width:100%;margin-top:4px}
+  .nCard li.thx{background:#FFF0F3;border-radius:12px;padding:8px 10px 8px 34px;color:#B0284A;font-weight:900} .nCard li.thx::before{content:'♥';color:#E8446A;background:none;left:11px;top:8px;font-size:17px;width:auto;height:auto;line-height:1.2}
   #pack{z-index:12} #pack .card{position:relative;text-align:center} #pack h2{margin:4px 0 2px} #pack .hint{font-size:13px;font-weight:600;color:#5E6E76;margin:0 8px 10px}
   .pk{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:10px;margin-bottom:8px;box-shadow:0 3px 0 #DDE5E8}
   .pk .ic{width:64px;height:64px;border-radius:50%;background:#FFF1C9;display:grid;place-items:center} .pk .ic svg{width:80%;height:80%}
@@ -261,11 +262,23 @@
   .chapHead em{font-style:normal;font-weight:900;font-size:15px;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 10px}
   .chapHead i{position:absolute;left:0;bottom:0;height:5px;background:rgba(255,255,255,.75);border-radius:0 4px 4px 0}
   .path{position:relative;margin-top:8px}
-  .pathLine{position:absolute;inset:0;width:100%;height:100%;overflow:visible} .pathLine path{fill:none;stroke:#D5DEE2;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 16;vector-effect:non-scaling-stroke} .pathLine path.on{stroke:var(--c);stroke-dasharray:none;opacity:.55}
+  .pathLine{position:absolute;inset:0;width:100%;height:100%;overflow:visible} .pathLine path{fill:none;stroke:#C9A86E;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 15;vector-effect:non-scaling-stroke} .pathLine path.tr{stroke:#EBD7A8;stroke-width:30;stroke-dasharray:none;opacity:.85} .pathLine path.on{stroke:var(--c);stroke-width:9;stroke-dasharray:none;opacity:.7}
   .nodeW{position:absolute;transform:translateX(-50%);width:120px;display:flex;flex-direction:column;align-items:center;gap:5px}
   .node{position:relative;width:68px;height:68px;border-radius:50%;border:0;cursor:pointer;font-family:inherit;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.16),0 6px 0 rgba(0,0,0,.22)}
   .node .nn{font-size:25px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.18)} .node .nn svg{width:26px;height:26px;display:block}
   .node.done{background:#58CC5A} .node.crown{background:linear-gradient(180deg,#FFD84A,#F5B82E);color:#7A4E00} .node.crown .nn{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+  /* poziomy z papryczkami: trudny (1) i super trudny (2) – dodatkowe, nie blokują gry */
+  .node.h1.open{background:linear-gradient(180deg,#FFA23A,#F06A1F)} .node.h2.open{background:linear-gradient(180deg,#C24BD8,#7B2CBF)}
+  .node.h2{width:76px;height:76px;margin-top:-4px}
+  .node.h1::after,.node.h2::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px dashed #F06A1F;opacity:.75}
+  .node.h2::after{border-color:#9B3BD0;border-width:3.5px}
+  .node.h1.lock::after,.node.h2.lock::after{opacity:.4}
+  .nCh{position:absolute;top:-17px;left:50%;transform:translateX(-50%);display:flex;gap:0;background:#fff;border-radius:999px;padding:2px 5px;box-shadow:0 2px 0 rgba(0,0,0,.15);z-index:2}
+  .nCh svg.chili,.legend .lgH svg.chili{width:12px;height:18px;display:block} .node.lock .nCh{filter:saturate(.6)}
+  .legend .lgH{display:inline-flex;align-items:center;gap:1px}
+  .hardTag{display:inline-flex;align-items:center;gap:1px;font-weight:900;padding:0 6px 0 3px;border-radius:999px;color:#fff;vertical-align:middle}
+  #lvlSub.tight .hardTag b{display:none} .hardTag b{font-weight:900}
+  .hardTag.h1{background:#F06A1F} .hardTag.h2{background:#8B2FC9} .hardTag svg.chili{width:10px;height:15px;filter:drop-shadow(0 0 1px #fff)}
   .node.lock{background:#E3E9EC;color:#A3B0B6;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06),0 6px 0 #C9D3D8;cursor:default}
   .node .nb{position:absolute;right:-4px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 4px rgba(0,0,0,.18)} .node .nb svg{width:20px;height:20px}
   .node.cur{width:78px;height:78px;margin-top:-5px} .node.cur::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:4px solid var(--c);opacity:.45;animation:nodeP 1.8s ease-in-out infinite}
@@ -288,7 +301,39 @@
   @keyframes vfSw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
   .p-critter .pc{display:grid;place-items:center;width:74px;height:74px;margin-top:10px} .p-critter .pc svg{width:70px;height:70px;animation:hBob 2.8s ease-in-out infinite}
   html.rm .p-fruit .vf > svg:last-child,html.rm .p-critter .pc svg{animation:none}
-  .nodeW{z-index:1}
+  .nodeW{z-index:2}
+  .path{overflow-x:clip}
+  .edge{position:absolute;pointer-events:none;z-index:0;opacity:.95} .edge svg{display:block}
+  .edge.L{left:-34px;transform:rotate(28deg)} .edge.R{right:-34px;transform:scaleX(-1) rotate(28deg)}
+  .edge.big svg{width:112px;height:112px} .edge.sm svg{width:62px;height:96px} .edge.sm.L{left:-22px} .edge.sm.R{right:-22px}
+  .scene{position:absolute;width:0;height:0;z-index:1;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(30,80,40,.18))}
+  .scene.dim{filter:grayscale(.5) opacity(.6)}
+  .sc{position:absolute} .sc svg{display:block}
+  .s-palm{left:-40px;top:-14px} .s-palm svg{width:80px;height:110px}
+  .s-bushF{left:-6px;top:56px} .s-bushF svg{width:58px;height:36px}
+  .s-tuftF{left:-34px;top:78px} .s-tuftF svg{width:30px;height:24px}
+  .s-bush{left:-43px;top:40px} .s-bush svg{width:86px;height:54px}
+  .s-critS{left:6px;top:4px} .s-critS svg{width:40px;height:40px;animation:hBob 2.4s ease-in-out infinite}
+  .s-bushB{left:-30px;top:62px} .s-bushB svg{width:60px;height:38px}
+  .s-vine{left:-28px;top:-14px} .s-vine .vf{display:flex;flex-direction:column;align-items:center} .s-vine .vfl{width:12px;height:44px} .s-vine .vf > svg:last-child{width:56px;height:56px;margin-top:-6px;animation:vfSw 3s ease-in-out infinite;transform-origin:50% -30px}
+  .s-rock{left:-44px;top:48px} .s-rock svg{width:88px;height:46px}
+  .s-branch{top:30px} .s-branch svg{width:110px;height:40px} .s-branch.L{left:-70px} .s-branch.R{left:-40px}
+  .s-crit{top:-14px;width:64px;height:64px} .s-crit.L{left:-24px} .s-crit.R{left:-40px} .s-crit svg{width:64px;height:64px;animation:hBob 2.8s ease-in-out infinite}
+  .tuft{position:absolute;transform:translateX(-50%);z-index:1;pointer-events:none} .tuft svg{width:32px;height:24px;display:block} .tuft.sm svg{width:24px;height:18px}
+  html.rm .scene svg,html.rm .s-vine .vf > svg:last-child{animation:none}
+  /* Dynduś na mapie ma się wyróżniać: świetlista aureola z promieniami, większy, dymek „Tu jesteś!” w kolorze rozdziału */
+  .here{z-index:3} .hmW{position:relative;display:block}
+  .hmW::before{content:'';position:absolute;left:50%;top:55%;width:170px;height:170px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,252,220,.98) 0 24%,rgba(255,236,140,.6) 40%,rgba(255,236,140,0) 68%);z-index:-1}
+  .hmW::after{content:'';position:absolute;left:50%;top:55%;width:184px;height:184px;margin:-92px 0 0 -92px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,70,.5) 0 9deg,rgba(255,214,70,0) 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 22%,transparent 66%);mask:radial-gradient(circle,#000 22%,transparent 66%);animation:raySpin 16s linear infinite;z-index:-2}
+  @keyframes raySpin{to{transform:rotate(360deg)}} html.rm .hmW::after{animation:none}
+  .hmk{width:118px;height:122px}
+  .here .hb{background:var(--c);color:#fff;font-size:13px;line-height:1.1;text-align:center;padding:5px 12px 6px;box-shadow:0 3px 0 rgba(0,0,0,.2)} .here .hb::after{border-top-color:var(--c)} .here .hb b{display:block;font-size:16px;font-weight:900}
+  /* przycisk „Gdzie jest Dynduś?” – gdy bieżący poziom jest poza ekranem */
+  #me .card{position:relative}
+  #findMe{position:absolute;right:14px;bottom:16px;z-index:5;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:5px 12px 5px 5px;background:var(--ink);color:#fff;font-family:inherit;font-weight:900;font-size:13px;box-shadow:0 4px 0 rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.2);cursor:pointer;animation:fmIn .3s ease-out}
+  #findMe[hidden]{display:none} #findMe .fmA{width:38px;height:38px;border-radius:50%;background:#FFE9A8;display:grid;place-items:center;overflow:hidden} #findMe .fmA svg{width:34px;height:34px}
+  #findMe .fmArr{display:inline-block;transition:transform .2s} #findMe[data-dir=up] .fmArr{transform:rotate(180deg)}
+  @keyframes fmIn{from{transform:translateY(10px);opacity:0}}
   .here{top:-34px;flex-direction:column} .here.l{right:calc(100% - 6px)} .here.r{left:calc(100% - 6px)}
   .hmk{width:104px;height:108px;animation:hJump 1.6s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.2))} @keyframes hJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-3deg)}60%{transform:translateY(-8px) rotate(3deg)}} html.rm .hmk{animation:none}
   .hb{position:relative;font-size:14px;padding:6px 12px;background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.18);margin-bottom:2px} .hb::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
@@ -497,7 +542,7 @@
 <div class="sheet" id="me" role="dialog" aria-modal="true" aria-label="Panel gracza"><div class="card"><button class="xClose" id="meX" aria-label="Zamknij panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
   <div id="meHead"></div>
   <div id="meTabs" role="tablist"><button data-t="map" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 L9 4.5 L15 6.5 L20 4.5 V17.5 L15 19.5 L9 17.5 L4 19.5 Z M9 4.5 V17.5 M15 6.5 V19.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Mapa</button><button data-t="album" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 H17 a2 2 0 0 1 2 2 V19.5 H7 a2 2 0 0 1 -2 -2 Z M5 17.5 a2 2 0 0 1 2 -2 H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Album</button><button data-t="stick" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 L14.6 9 L20.5 9.6 L16 13.6 L17.3 19.5 L12 16.5 L6.7 19.5 L8 13.6 L3.5 9.6 L9.4 9 Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Naklejki</button><button data-t="goal" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V8 a5 5 0 0 1 -10 0 Z M7 6 H4 a3 3 0 0 0 3 4 M17 6 H20 a3 3 0 0 1 -3 4 M12 13 V17 M8 20 H16 M9.5 17 H14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Wyzwania</button><button data-t="set" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 2.8 V5.2 M12 18.8 V21.2 M2.8 12 H5.2 M18.8 12 H21.2 M5.5 5.5 L7.2 7.2 M16.8 16.8 L18.5 18.5 M5.5 18.5 L7.2 16.8 M16.8 7.2 L18.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Ustawienia</button></div>
-  <div id="meBody"></div>
+  <div id="meBody"></div><button id="findMe" hidden aria-label="Pokaż, gdzie jest Dynduś"><span class="fmA"></span>Dynduś <span class="fmArr">▼</span></button>
 </div></div>
 <div class="sheet" id="who" role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="card"><button class="xClose" id="whoX" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
   <h2 id="whoT">Kto gra?</h2><div id="whoList"></div>
@@ -593,56 +638,60 @@ const LEVELS = [
   { name: 'Trójka', root: R([-3, -2, -1, 1, 2, 3]), pieces: [3, 2, 1] },
   { name: 'Piętro niżej', root: R([-2, 2], { '-2': R([-1, 1]) }), pieces: [1, 1, 2] },
   { name: 'Długie ramię', root: R([-2, -1, 1, 3], { '3': R([-2, -1, 1]) }), pieces: [3, 3, 2, 1] },
-  { name: 'Dwa skrzydła', root: R([-2, 2], { '-2': R([-1, 2]), '2': R([-2, -1, 1]) }), pieces: [2, 1, 1, 2] },
+  { name: 'Dwa skrzydła', root: R([-2, 2], { '2': R([-2, -1, 1]), '-2': R([-1, 2]) }), pieces: [2, 1, 1, 2] },
   { name: 'Trzy piętra', root: R([-2, 1, 2], { '1': R([-2, 2], { '2': R([-1, 1]) }) }), pieces: [1, 1, 2, 2] },
-  { name: 'Ciężki środek', root: R([-3, -1, 1, 2], { '-3': R([-1, 1]), '2': R([-2, -1, 1, 2]) }), pieces: [3, 3, 1, 1, 2, 1] },
+  { name: 'Ciężki środek', root: R([-3, -1, 1, 2], { '2': R([-2, -1, 1, 2]), '-3': R([-1, 1]) }), pieces: [3, 3, 1, 1, 2, 1], hard: 1 },
+  { name: 'Wielka waga', root: R([-3, -1, 1, 2], { '-1': R([-2, -1, 1, 2], { '2': R([-2, -1, 1]) }) }), pieces: [3, 3, 2, 2, 1, 1, 1], hard: 2 },
   { name: 'Motyl na gapę', root: R([-3, -2, -1, 1, 2, 3]), pieces: [1, 1], critters: [{ kind: 'butterfly', rod: 'r', x: -1, m: 1 }], intro: 'Motyl też coś waży – tyle co jeden owoc!' },
   { name: 'Lekki gość', root: R([-2, -1, 2, 3]), pieces: [2, 2, 2], critters: [{ kind: 'butterfly', rod: 'r', x: 2, m: 1 }] },
   { name: 'Gąsienica w drodze', root: R([-3, -2, 2, 3], { '3': R([-2, -1, 1, 2]) }), pieces: [3, 2, 1], critters: [{ kind: 'caterpillar', rod: 'r/3', x: 2, m: 1 }], intro: 'Gąsienica wpełzła na bambus. Waży jak jeden owoc.' },
   { name: 'Piętro z gąsienicą', root: R([-2, -1, 2], { '-2': R([-2, 2]) }), pieces: [3, 1, 1], critters: [{ kind: 'caterpillar', rod: 'r', x: -2, m: 1 }] },
   { name: 'Tukan na grzędzie', root: R([-3, -2, -1, 1, 3]), pieces: [3, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -3, m: 2 }], intro: 'Tukan waży tyle co dwa owoce!' },
-  { name: 'Ciężki dziób', root: R([-3, -2, -1, 2], { '2': R([-2, -1, 1, 2]) }), pieces: [3, 3, 2, 1], critters: [{ kind: 'toucan', rod: 'r/2', x: 2, m: 2 }] },
   { name: 'Tłok na bambusie', root: R([-3, 1, 2, 3], { '-3': R([-2, -1, 1, 2]) }), pieces: [2, 2, 1, 1], critters: [{ kind: 'butterfly', rod: 'r/-3', x: 1, m: 1 }, { kind: 'caterpillar', rod: 'r/-3', x: -2, m: 1 }], intro: 'Dwóch gości naraz. Policz ich ciężar!' },
-  { name: 'Tukan i motyl', root: R([-2, 1, 2, 3], { '1': R([-2, -1, 1, 2]) }), pieces: [3, 3, 2, 1], critters: [{ kind: 'toucan', rod: 'r', x: -1, m: 2 }, { kind: 'butterfly', rod: 'r/1', x: 2, m: 1 }] },
   { name: 'Leniwiec drzemie', root: R([-3, -2, -1, 3], { '-3': R([-2, -1, 1, 2]) }), pieces: [3, 2, 2, 2], critters: [{ kind: 'sloth', rod: 'r', x: 3, m: 3 }], intro: 'Leniwiec waży tyle co trzy owoce. I chrapie!' },
-  { name: 'Leniwa wieża', root: R([-2, 2, 3], { '-2': R([-1, 1, 2], { '1': R([-1, 2]) }), '2': R([-2, 1]) }), pieces: [3, 2, 2, 1, 1], critters: [{ kind: 'sloth', rod: 'r/2', x: 1, m: 3 }] },
+  { name: 'Leniwa wieża', root: R([-2, 2, 3], { '2': R([-2, 1]), '-2': R([-1, 1, 2], { '1': R([-1, 2]) }) }), pieces: [3, 2, 2, 1, 1], critters: [{ kind: 'sloth', rod: 'r/2', x: 1, m: 3 }], hard: 1 },
+  { name: 'Leniwiec w koronie', root: R([-3, -2, 1, 2], { '1': R([-2, -1, 1, 2], { '-2': R([-2, 1, 2]) }) }), pieces: [3, 2, 2, 1, 1, 1], critters: [{ kind: 'sloth', rod: 'r', x: 1, m: 3 }], hard: 2 },
   { name: 'Spóźniony tukan', root: R([-2, -1, 1, 2], { '1': R([-2, -1, 1, 2]) }), pieces: [2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r/1', x: -1, m: 2, arrive: 2 }], intro: 'Tukan przyleci, gdy zawiesisz dwa owoce. Zostaw mu miejsce!' },
-  { name: 'Goście w drodze', root: R([-2, -1, 3], { '-1': R([-2, -1, 1], { '1': R([-1, 2]) }) }), pieces: [2, 2, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r/-1', x: -1, m: 2, arrive: 2 }, { kind: 'butterfly', rod: 'r', x: 2, m: 1 }] },
   { name: 'Gąsienica się przenosi', root: R([-2, 1], { '1': R([-2, -1, 1, 2]) }), pieces: [3, 2, 2, 1], critters: [{ kind: 'caterpillar', rod: 'r/1', x: 2, m: 1, from: -2, moveAfter: 2 }], intro: 'Gąsienica przejdzie na drugi koniec, gdy zawiesisz dwa owoce!' },
+  { name: 'Goście w drodze', root: R([-2, -1, 3], { '-1': R([-2, -1, 1], { '1': R([-1, 2]) }) }), pieces: [2, 2, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r/-1', x: -1, m: 2, arrive: 2 }, { kind: 'butterfly', rod: 'r', x: 2, m: 1 }] },
   { name: 'Wędrówka', root: R([-2, -1, 1], { '1': R([-2, -1, 2], { '-1': R([-2, 2]) }) }), pieces: [3, 2, 2, 1, 1], critters: [{ kind: 'caterpillar', rod: 'r/1/-1', x: -2, m: 1, from: 2, moveAfter: 2 }, { kind: 'toucan', rod: 'r', x: -1, m: 2 }] },
   { name: 'Wielka drzemka', root: R([-3, -2, 1], { '1': R([-2, 1, 2], { '-2': R([-2, 2]) }), '-3': R([-2, 2]) }), pieces: [2, 2, 2, 1, 1, 1], critters: [{ kind: 'sloth', rod: 'r/1', x: 2, m: 3 }, { kind: 'butterfly', rod: 'r', x: -1, m: 1, arrive: 3 }], intro: 'Uwaga, będzie tłoczno!' },
-  { name: 'Cała dżungla', root: R([-2, -1, 2], { '2': R([-1, 1, 2], { '1': R([-1, 2]) }), '-2': R([-2, 2]) }), pieces: [3, 2, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -2, m: 2 }, { kind: 'butterfly', rod: 'r/-2', x: -2, m: 1, arrive: 3 }, { kind: 'caterpillar', rod: 'r', x: 2, m: 1, from: -1, moveAfter: 2 }], intro: 'Cała dżungla w gościach. Powodzenia!' },
-  { name: 'Wyższe piętra', root: R([-3, 1], { '1': R([-2, 1, 2], { '2': R([-2, 1, 2]) }), '-3': R([-2, 1]) }), pieces: [3, 2, 2, 2, 1], critters: [{ kind: 'toucan', rod: 'r/1', x: -1, m: 2 }], intro: 'Rozdział 2: drzewa rosną w górę!' },
-  { name: 'Para gości', root: R([-3, -1, 2, 3], { '2': R([-2, 2], { '-2': R([-2, -1, 2]) }) }), pieces: [3, 2, 2, 2, 1], critters: [{ kind: 'butterfly', rod: 'r', x: -3, m: 1 }, { kind: 'caterpillar', rod: 'r/2', x: 2, m: 1 }] },
-  { name: 'Leniwiec w koronie', root: R([-3, -2, 1, 2], { '1': R([-2, -1, 1, 2], { '-2': R([-2, 1, 2]) }) }), pieces: [3, 2, 2, 1, 1, 1], critters: [{ kind: 'sloth', rod: 'r', x: 1, m: 3 }] },
-  { name: 'Tukan się spóźnia', root: R([-3, -2, 3], { '-2': R([-2, 1, 2], { '1': R([-2, -1, 1]) }), '3': R([-1, 1]) }), pieces: [3, 2, 2, 2, 2, 1], critters: [{ kind: 'toucan', rod: 'r/3', x: -1, m: 2, arrive: 4 }], intro: 'Ktoś tu jeszcze przyleci. Zostaw mu miejsce!' },
   { name: 'Długa wędrówka', root: R([-2, -1, 2, 3], { '-1': R([-2, -1, 1, 2], { '1': R([-1, 1]) }) }), pieces: [3, 2, 2, 2, 2, 2], critters: [{ kind: 'caterpillar', rod: 'r/-1', x: -2, m: 1, from: 2, moveAfter: 4 }], intro: 'Gąsienica znowu zmieni miejsce. Licz na zapas!' },
-  { name: 'Drzemka z widokiem', root: R([-2, -1, 1, 3], { '1': R([-2, -1, 1, 2], { '1': R([-1, 1]) }), '-2': R([-2, -1, 1]) }), pieces: [3, 1, 1, 1, 1, 1], critters: [{ kind: 'sloth', rod: 'r/-2', x: 1, m: 3 }, { kind: 'butterfly', rod: 'r', x: -2, m: 1, arrive: 3 }] },
-  { name: 'Gąsienica na szczycie', root: R([-3, -1, 1, 2], { '1': R([-2, -1, 1, 2], { '2': R([-1, 1]) }) }), pieces: [3, 2, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -3, m: 2 }, { kind: 'caterpillar', rod: 'r/1/2', x: 1, m: 1, from: -1, moveAfter: 5 }] },
-  { name: 'Tłoczno na górze', root: R([-3, -2, -1, 2], { '2': R([-2, -1, 1, 2], { '1': R([-2, -1, 1]) }) }), pieces: [3, 3, 3, 3, 2, 2, 1], critters: [{ kind: 'sloth', rod: 'r', x: -3, m: 3 }, { kind: 'toucan', rod: 'r', x: 2, m: 2, arrive: 6 }, { kind: 'butterfly', rod: 'r/2', x: -1, m: 1 }] },
+  { name: 'Cała dżungla', root: R([-2, -1, 2], { '2': R([-1, 1, 2], { '1': R([-1, 2]) }), '-2': R([-2, 2]) }), pieces: [3, 2, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -2, m: 2 }, { kind: 'butterfly', rod: 'r/-2', x: -2, m: 1, arrive: 3 }, { kind: 'caterpillar', rod: 'r', x: 2, m: 1, from: -1, moveAfter: 2 }], intro: 'Cała dżungla w gościach. Powodzenia!' },
+  { name: 'Drzemka z widokiem', root: R([-2, -1, 1, 3], { '1': R([-2, -1, 1, 2], { '1': R([-1, 1]) }), '-2': R([-2, -1, 1]) }), pieces: [3, 1, 1, 1, 1, 1], critters: [{ kind: 'sloth', rod: 'r/-2', x: 1, m: 3 }, { kind: 'butterfly', rod: 'r', x: -2, m: 1, arrive: 3 }], hard: 1 },
+  { name: 'Tłoczno na górze', root: R([-3, -2, -1, 2], { '2': R([-2, -1, 1, 2], { '1': R([-2, -1, 1]) }) }), pieces: [3, 3, 3, 3, 2, 2, 1], critters: [{ kind: 'sloth', rod: 'r', x: -3, m: 3 }, { kind: 'toucan', rod: 'r', x: 2, m: 2, arrive: 6 }, { kind: 'butterfly', rod: 'r/2', x: -1, m: 1 }], hard: 2 },
   { name: 'Motyl odlatuje', root: R([-3, -1, 2, 3], { '-1': R([-2, -1, 1, 2]) }), pieces: [3, 2, 1, 1], critters: [{ kind: 'butterfly', rod: 'r', x: 1, m: 1, leave: 3 }], intro: 'Nowość! Motyl odleci, gdy zawiesisz 3 owoce. Wtedy przestanie ważyć.' },
   { name: 'Tukan na chwilę', root: R([-2, -1, 3], { '3': R([-2, -1, 1, 2]), '-2': R([-2, 2]) }), pieces: [2, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r/3', x: -2, m: 2, leave: 4 }], intro: 'Tukan też nie zostanie długo. Planuj na później!' },
+  { name: 'Pa, pa, motylku!', root: R([-3, -1, 2], { '-1': R([-2, -1, 1, 2]) }), pieces: [3, 2, 1, 1], critters: [{ kind: 'butterfly', rod: 'r/-1', x: 2, m: 1, leave: 2 }] },
+  { name: 'Tukan wpada na chwilę', root: R([-2, -1, 1, 2], { '-2': R([-1, 1]), '2': R([-2, -1, 2]) }), pieces: [2, 2, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -1, m: 2, leave: 4 }] },
   { name: 'Ulotny gość', root: R([-3, -2, 1, 3], { '1': R([-2, 1], { '1': R([-2, -1, 1]) }) }), pieces: [3, 3, 3, 2, 1], critters: [{ kind: 'butterfly', rod: 'r/1/1', x: -2, m: 1, leave: 4 }, { kind: 'caterpillar', rod: 'r', x: -1, m: 1 }] },
-  { name: 'Leniwiec zostaje', root: R([-3, -1, 3], { '-1': R([-2, -1, 1, 2], { '1': R([-2, -1, 2]) }), '3': R([-2, -1, 2]) }), pieces: [3, 2, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r/3', x: 2, m: 2, leave: 3 }, { kind: 'sloth', rod: 'r/-1', x: 1, m: 3 }] },
-  { name: 'Zmiana warty', root: R([-1, 1, 2, 3], { '-1': R([-2, -1, 1, 2], { '-2': R([-2, 1, 2]) }) }), pieces: [3, 3, 3, 3, 2, 1], critters: [{ kind: 'butterfly', rod: 'r', x: 2, m: 1, leave: 4 }, { kind: 'toucan', rod: 'r/-1/-2', x: 1, m: 2, arrive: 4 }], intro: 'Jeden odlatuje, drugi przylatuje. Kto zostanie na końcu?' },
-  { name: 'W drogę!', root: R([-2, -1, 2, 3], { '-2': R([-2, -1, 2], { '-2': R([-2, -1, 1]) }) }), pieces: [3, 3, 3, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: 3, m: 2, leave: 5 }, { kind: 'caterpillar', rod: 'r/-2/-2', x: 1, m: 1, from: -1, moveAfter: 3 }] },
-  { name: 'Wszyscy odlatują', root: R([-2, -1, 1, 2], { '-1': R([-2, -1, 1, 2], { '-1': R([-2, 1, 2]) }) }), pieces: [3, 2, 2, 1, 1, 1], critters: [{ kind: 'butterfly', rod: 'r', x: 1, m: 1, leave: 3 }, { kind: 'toucan', rod: 'r/-1/-1', x: 2, m: 2, leave: 5 }], intro: 'Na końcu nie zostanie żaden gość!' },
-  { name: 'Ruch w interesie', root: R([-2, -1, 1, 2], { '-2': R([-2, -1, 1, 2], { '2': R([-1, 1, 2]) }), '2': R([-2, -1, 2]) }), pieces: [3, 3, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r/2', x: 2, m: 2, leave: 4 }, { kind: 'sloth', rod: 'r/-2', x: -2, m: 3 }, { kind: 'butterfly', rod: 'r', x: 2, m: 1, arrive: 4 }] },
-  { name: 'Wielka dżungla', root: R([-3, -2, -1, 2], { '2': R([-2, -1, 1, 2], { '1': R([-1, 1, 2]) }) }), pieces: [2, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: 2, m: 2 }, { kind: 'caterpillar', rod: 'r', x: -1, m: 1, from: 1, moveAfter: 3 }, { kind: 'butterfly', rod: 'r/2', x: -1, m: 1, arrive: 4 }], intro: 'Rozdział 4: wszystko naraz!' },
-  { name: 'Senny tłok', root: R([-3, -2, -1, 2], { '2': R([-2, -1, 1, 2], { '1': R([1, 2]) }) }), pieces: [3, 3, 3, 3, 2, 1, 1], critters: [{ kind: 'sloth', rod: 'r', x: -2, m: 3 }, { kind: 'butterfly', rod: 'r/2', x: -1, m: 1, leave: 4 }, { kind: 'caterpillar', rod: 'r/2/1', x: -1, m: 1, from: 1, moveAfter: 5 }] },
-  { name: 'Dwa tukany', root: R([-2, -1, 1, 2], { '-1': R([-2, -1, 1, 2], { '-1': R([-2, -1, 2]) }) }), pieces: [3, 2, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -1, m: 2, arrive: 2 }, { kind: 'toucan', rod: 'r/-1/-1', x: -2, m: 2, leave: 3 }], intro: 'Dwa tukany: jeden przylatuje, drugi odlatuje.' },
-  { name: 'Ciężki dzień', root: R([-3, -2, -1, 3], { '3': R([-2, -1, 2], { '2': R([-2, -1, 2]) }), '-3': R([-1, 1]) }), pieces: [3, 2, 2, 1, 1, 1, 1], critters: [{ kind: 'sloth', rod: 'r', x: -3, m: 3 }, { kind: 'toucan', rod: 'r', x: -2, m: 2, leave: 4 }, { kind: 'caterpillar', rod: 'r', x: 2, m: 1 }] },
-  { name: 'Motyle w podróży', root: R([-2, 2, 3], { '2': R([-2, -1, 1], { '1': R([-2, 1, 2]) }), '-2': R([-2, 1, 2]) }), pieces: [3, 3, 2, 2, 2, 1, 1], critters: [{ kind: 'butterfly', rod: 'r', x: -1, m: 1, arrive: 2 }, { kind: 'butterfly', rod: 'r/2/1', x: 1, m: 1, leave: 4 }, { kind: 'caterpillar', rod: 'r', x: -2, m: 1, from: 3, moveAfter: 6 }] },
-  { name: 'Leniwiec i spółka', root: R([-3, -2, 2, 3], { '-2': R([-2, -1, 2], { '-2': R([-2, -1, 2]) }), '2': R([-1, 1]) }), pieces: [3, 3, 2, 2, 2, 2, 1], critters: [{ kind: 'toucan', rod: 'r', x: -3, m: 2, arrive: 2 }, { kind: 'sloth', rod: 'r', x: 3, m: 3 }, { kind: 'caterpillar', rod: 'r/-2/-2', x: 2, m: 1, from: -1, moveAfter: 3 }] },
-  { name: 'Ostatni odlot', root: R([-3, -2, 1, 3], { '3': R([-2, -1, 1, 2], { '1': R([-2, 1, 2]) }), '-2': R([-2, -1]) }), pieces: [3, 2, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -3, m: 2, leave: 6 }, { kind: 'butterfly', rod: 'r/3', x: 1, m: 1, leave: 3 }, { kind: 'sloth', rod: 'r/-2', x: 1, m: 3 }] },
-  { name: 'Wielki finał', root: R([-3, -1, 2, 3], { '3': R([-2, -1, 2], { '-1': R([-1, 1, 2]) }), '-1': R([-2, 1, 2]) }), pieces: [3, 2, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r/-1', x: -2, m: 2, arrive: 6 }, { kind: 'butterfly', rod: 'r/3', x: 1, m: 1, leave: 4 }, { kind: 'caterpillar', rod: 'r/3/-1', x: 1, m: 1, from: -1, moveAfter: 4 }, { kind: 'sloth', rod: 'r/-1', x: 2, m: 3 }], intro: 'Wielki finał! Pokaż, ile umiesz!' },
+  { name: 'Gąsienica zostaje', root: R([-1, 3], { '-1': R([-2, 1, 2], { '1': R([-2, 1, 2]) }) }), pieces: [3, 2, 2, 1, 1], critters: [{ kind: 'butterfly', rod: 'r', x: -1, m: 1, leave: 2 }, { kind: 'caterpillar', rod: 'r', x: 1, m: 1 }] },
+  { name: 'W drogę!', root: R([-2, -1, 2, 3], { '-2': R([-2, -1, 2], { '-2': R([-2, -1, 1]) }) }), pieces: [3, 3, 3, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: 3, m: 2, leave: 5 }, { kind: 'caterpillar', rod: 'r/-2/-2', x: 1, m: 1, from: -1, moveAfter: 3 }], hard: 1 },
+  { name: 'Wszyscy odlatują', root: R([-2, -1, 1, 2], { '-1': R([-2, -1, 1, 2], { '-1': R([-2, 1, 2]) }) }), pieces: [3, 2, 2, 1, 1, 1], critters: [{ kind: 'butterfly', rod: 'r', x: 1, m: 1, leave: 3 }, { kind: 'toucan', rod: 'r/-1/-1', x: 2, m: 2, leave: 5 }], intro: 'Na końcu nie zostanie żaden gość!', hard: 2 },
+  { name: 'Wyższe piętra', root: R([-3, 1], { '1': R([-2, 1, 2], { '2': R([-2, 1, 2]) }), '-3': R([-2, 1]) }), pieces: [3, 2, 2, 2, 1], critters: [{ kind: 'toucan', rod: 'r/1', x: -1, m: 2 }], intro: 'Nowy rozdział: drzewa rosną w górę!' },
+  { name: 'Gąsienica w koronach', root: R([-2, -1, 2, 3], { '-1': R([-1, 1], { '-1': R([-1, 2]) }) }), pieces: [3, 3, 3, 2, 1], critters: [{ kind: 'caterpillar', rod: 'r', x: 3, m: 1, from: -2, moveAfter: 4 }] },
+  { name: 'Tukan na wieży', root: R([-3, -2, 1, 2], { '2': R([-1, 1, 2], { '1': R([-2, 2]) }) }), pieces: [2, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r/2', x: -1, m: 2 }] },
+  { name: 'Tukan odlatuje z góry', root: R([-3, -2, 3], { '3': R([-1, 1, 2], { '1': R([-2, 2]) }) }), pieces: [3, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r/3', x: -1, m: 2, leave: 4 }] },
+  { name: 'Motyl na szczycie', root: R([-3, -1, 1, 2], { '2': R([-2, -1, 1, 2], { '1': R([-1, 1]) }) }), pieces: [3, 1, 1, 1, 1], critters: [{ kind: 'butterfly', rod: 'r', x: 2, m: 1, arrive: 4 }] },
+  { name: 'Para gości', root: R([-3, -1, 2, 3], { '2': R([-2, 2], { '-2': R([-2, -1, 2]) }) }), pieces: [3, 2, 2, 2, 1], critters: [{ kind: 'butterfly', rod: 'r', x: -3, m: 1 }, { kind: 'caterpillar', rod: 'r/2', x: 2, m: 1 }] },
+  { name: 'Gąsienica na szczycie', root: R([-3, -1, 1, 2], { '1': R([-2, -1, 1, 2], { '2': R([-1, 1]) }) }), pieces: [3, 2, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -3, m: 2 }, { kind: 'caterpillar', rod: 'r/1/2', x: 1, m: 1, from: -1, moveAfter: 5 }], hard: 1 },
+  { name: 'Leniwiec zostaje', root: R([-3, -1, 3], { '3': R([-2, -1, 2]), '-1': R([-2, -1, 1, 2], { '1': R([-2, -1, 2]) }) }), pieces: [3, 2, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r/3', x: 2, m: 2, leave: 3 }, { kind: 'sloth', rod: 'r/-1', x: 1, m: 3 }], hard: 2 },
+  { name: 'Dżunglowy zawrót głowy', root: R([-1, 1, 2], { '-1': R([-1, 2], { '-1': R([-2, 1, 2]) }) }), pieces: [3, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r/-1', x: 1, m: 2, arrive: 3 }, { kind: 'caterpillar', rod: 'r', x: 2, m: 1, from: -1, moveAfter: 3 }], intro: 'Ostatni rozdział: wszystko naraz!' },
+  { name: 'Leniwiec i motyl', root: R([-3, -2, 1, 2], { '1': R([-1, 1, 2], { '-1': R([-1, 1]) }) }), pieces: [2, 2, 2, 1, 1], critters: [{ kind: 'butterfly', rod: 'r/1/-1', x: -1, m: 1, leave: 2 }, { kind: 'sloth', rod: 'r', x: -3, m: 3 }] },
+  { name: 'Tukan i ulotny motyl', root: R([-2, -1, 1, 2], { '-1': R([-2, 2], { '2': R([-2, 1, 2]) }) }), pieces: [2, 2, 2, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: -1, m: 2 }, { kind: 'butterfly', rod: 'r/-1/2', x: -2, m: 1, leave: 3 }] },
+  { name: 'Leniwiec czeka na tukana', root: R([-1, 2, 3], { '-1': R([-2, -1, 1, 2], { '1': R([-2, -1, 2]) }) }), pieces: [2, 2, 2, 2, 1], critters: [{ kind: 'sloth', rod: 'r/-1', x: 1, m: 3 }, { kind: 'toucan', rod: 'r/-1/1', x: 1, m: 2, arrive: 2 }] },
+  { name: 'Gąsienica i motyl', root: R([-1, 1, 2], { '-1': R([-2, -1, 1, 2], { '2': R([-2, 1]) }) }), pieces: [3, 2, 2, 2, 1, 1], critters: [{ kind: 'caterpillar', rod: 'r/-1', x: -1, m: 1, from: 1, moveAfter: 5 }, { kind: 'butterfly', rod: 'r', x: 1, m: 1, leave: 3 }] },
+  { name: 'Wszyscy w ruchu', root: R([-1, 2, 3], { '-1': R([-2, -1, 1, 2], { '2': R([-1, 2]) }) }), pieces: [3, 3, 3, 2, 2, 1], critters: [{ kind: 'toucan', rod: 'r/-1', x: 1, m: 2, leave: 2 }, { kind: 'butterfly', rod: 'r', x: 3, m: 1, arrive: 2 }, { kind: 'caterpillar', rod: 'r/-1', x: -2, m: 1 }] },
+  { name: 'Wielka dżungla', root: R([-3, -2, -1, 2], { '2': R([-2, -1, 1, 2], { '1': R([-1, 1, 2]) }) }), pieces: [2, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r', x: 2, m: 2 }, { kind: 'caterpillar', rod: 'r', x: -1, m: 1, from: 1, moveAfter: 3 }, { kind: 'butterfly', rod: 'r/2', x: -1, m: 1, arrive: 4 }], hard: 1 },
+  { name: 'Wielki finał', root: R([-3, -1, 2, 3], { '3': R([-2, -1, 2], { '-1': R([-1, 1, 2]) }), '-1': R([-2, 1, 2]) }), pieces: [3, 2, 2, 1, 1, 1, 1], critters: [{ kind: 'toucan', rod: 'r/-1', x: -2, m: 2, arrive: 6 }, { kind: 'butterfly', rod: 'r/3', x: 1, m: 1, leave: 4 }, { kind: 'caterpillar', rod: 'r/3/-1', x: 1, m: 1, from: -1, moveAfter: 4 }, { kind: 'sloth', rod: 'r/-1', x: 2, m: 3 }], intro: 'Wielki finał! Pokaż, ile umiesz!', hard: 2 },
 ];
+const OLD_NAMES = ['Rozgrzewka', 'Mały i duży', 'Trójka', 'Piętro niżej', 'Długie ramię', 'Dwa skrzydła', 'Trzy piętra', 'Ciężki środek', 'Motyl na gapę', 'Lekki gość', 'Gąsienica w drodze', 'Piętro z gąsienicą', 'Tukan na grzędzie', 'Ciężki dziób', 'Tłok na bambusie', 'Tukan i motyl', 'Leniwiec drzemie', 'Leniwa wieża', 'Spóźniony tukan', 'Goście w drodze', 'Gąsienica się przenosi', 'Wędrówka', 'Wielka drzemka', 'Cała dżungla', 'Wyższe piętra', 'Para gości', 'Leniwiec w koronie', 'Tukan się spóźnia', 'Długa wędrówka', 'Drzemka z widokiem', 'Gąsienica na szczycie', 'Tłoczno na górze', 'Motyl odlatuje', 'Tukan na chwilę', 'Ulotny gość', 'Leniwiec zostaje', 'Zmiana warty', 'W drogę!', 'Wszyscy odlatują', 'Ruch w interesie', 'Wielka dżungla', 'Senny tłok', 'Dwa tukany', 'Ciężki dzień', 'Motyle w podróży', 'Leniwiec i spółka', 'Ostatni odlot', 'Wielki finał'];
 // ---------- Punktacja ----------
 const SCORE = { live: 100, blind: 300, fail: 75, peek: 30, hint: 50, floor: 50 };
 
 // ---------- Pamięć ----------
 // Profile graczy: pierwszy gracz (p1) używa dawnych kluczy, kolejni mają przedrostek „p2.”, „p3.”…; ustawienia urządzenia są wspólne.
-const GLOBAL_KEYS = new Set(['profiles', 'cur', 'sound', 'music', 'vol', 'rm', 'limit', 'playDay', 'installNo', 'lastVer']);
+const GLOBAL_KEYS = new Set(['profiles', 'cur', 'sound', 'music', 'vol', 'rm', 'limit', 'playDay', 'installNo', 'lastVer', 'lvSet']);
 let PROF = 'p1'; try { PROF = JSON.parse(localStorage.getItem('rownowaga4.cur')) || 'p1'; } catch {}
 const skey = k => 'rownowaga4.' + (PROF === 'p1' || GLOBAL_KEYS.has(k) ? '' : PROF + '.') + k;
 const store = {
@@ -650,9 +699,21 @@ const store = {
   set(k, v) { try { localStorage.setItem(skey(k), JSON.stringify(v)); } catch {} }
 };
 try { const ps = JSON.parse(localStorage.getItem('rownowaga4.profiles')); if (Array.isArray(ps) && !ps.some(p => p.id === PROF)) PROF = 'p1'; } catch {}
+// 0.28.0: nowy układ poziomów (rozdziały z poziomem trudnym i super trudnym). Postęp przenosimy po nazwie poziomu.
+const LV_SET = 2;
+const lvIdx = Object.fromEntries(LEVELS.map((l, i) => [l.name, i]));
+function remapBest(b) { const out = {}; for (const k in b || {}) { const n = OLD_NAMES[+k], j = n == null ? undefined : lvIdx[n]; if (j != null && b[k]) out[j] = Math.max(out[j] || 0, b[k]); } return out; }
+function remapLevel(v) { const n = OLD_NAMES[+v]; return n != null && lvIdx[n] != null ? lvIdx[n] : 0; }
+try { if (JSON.parse(localStorage.getItem('rownowaga4.lvSet')) !== LV_SET) {
+  for (const k of Object.keys(localStorage)) {
+    if (/^rownowaga4\.(p\d+\.)?best$/.test(k)) localStorage.setItem(k, JSON.stringify(remapBest(JSON.parse(localStorage.getItem(k)))));
+    else if (/^rownowaga4\.(p\d+\.)?level$/.test(k)) localStorage.setItem(k, JSON.stringify(remapLevel(JSON.parse(localStorage.getItem(k)))));
+  }
+  localStorage.setItem('rownowaga4.lvSet', JSON.stringify(LV_SET));
+} } catch {}
 
 // ---------- Stan ----------
-let level = Math.min(store.get('level', 0), LEVELS.length - 1); { const b = store.get('best', {}) || {}; let k = 0; while (k < LEVELS.length - 1 && b[k]) k++; level = Math.min(level, k); }
+let level = Math.min(store.get('level', 0), LEVELS.length - 1); level = Math.min(level, unlockedMax());
 let mode = store.get('mode', 'live');
 let place = {}, preview = null, released = false, won = false, hist = []; // hist: poprzednie ułożenia do cofania ruchu
 let fails = 0, peeks = 0, hints = 0, fellBackLive = false, peekUntil = 0, lockAt = -1e9, lockShown = false, unlockAt = -1e9;
@@ -862,9 +923,9 @@ function fitTitle() {
   nm.classList.remove('two'); let f = 18; nm.style.fontSize = f + 'px';
   while (nm.scrollWidth > nm.clientWidth + 1 && f > 14) { f -= .5; nm.style.fontSize = f + 'px'; }
   if (nm.scrollWidth > nm.clientWidth + 1) { nm.classList.add('two'); f = 15; nm.style.fontSize = f + 'px'; while (nm.scrollHeight > nm.clientHeight + 1 && f > 11) { f -= .5; nm.style.fontSize = f + 'px'; } }
-  let g = 12; sub.style.fontSize = g + 'px'; sub.style.letterSpacing = '';
+  let g = 12; sub.style.fontSize = g + 'px'; sub.style.letterSpacing = ''; sub.classList.remove('tight');
   while (sub.scrollWidth > sub.clientWidth + 1 && g > 9.5) { g -= .5; sub.style.fontSize = g + 'px'; if (g < 11) sub.style.letterSpacing = '.02em'; }
-  if (sub.scrollWidth > sub.clientWidth + 1) { sub.textContent = sub.textContent.replace(/^Poziom\s+/i, ''); g = 11; sub.style.fontSize = g + 'px'; while (sub.scrollWidth > sub.clientWidth + 1 && g > 9.5) { g -= .5; sub.style.fontSize = g + 'px'; } }
+  if (sub.scrollWidth > sub.clientWidth + 1) { sub.innerHTML = sub.innerHTML.replace(/Poziom\s+/i, ''); if (sub.scrollWidth > sub.clientWidth + 1) sub.classList.add('tight'); g = 11; sub.style.fontSize = g + 'px'; while (sub.scrollWidth > sub.clientWidth + 1 && g > 9.5) { g -= .5; sub.style.fontSize = g + 'px'; } }
 }
 addEventListener('resize', () => fitTitle());
 if (window.ResizeObserver) new ResizeObserver(() => fitTitle()).observe(document.getElementById('rulesBtn'));
@@ -1320,7 +1381,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.27.0';
+const VERSION = '0.28.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -1384,7 +1445,11 @@ svg.addEventListener('pointerup', () => {
 
 // ---------- Punkty, wygrana, koła ratunkowe ----------
 function potential() { if (!isBlind()) return SCORE.live; return Math.max(SCORE.floor, SCORE.blind - fails * SCORE.fail - peeks * SCORE.peek - hints * SCORE.hint); }
-function unlockedMax() { const b = store.get('best', {}); let k = 0; while (k < LEVELS.length && b[k]) k++; return Math.min(LEVELS.length - 1, k); }
+function unlockedMax() { const b = store.get('best', {}); let k = 0; while (k < LEVELS.length - 1 && (b[k] || LEVELS[k].hard)) k++; return k; }
+const HARD_N = ['', 'Trudny', 'Super trudny'];
+const CHILI = '<svg class="chili" viewBox="-10 -15 20 29" aria-hidden="true"><path d="M-2.5 -8 C 7 -8.5, 9 3, 4 11 C 2 14, -1.5 13, -.5 8.5 C 1.5 2.5, -5 -1.5, -2.5 -8 Z" fill="#E8332A" stroke="#8E1B14" stroke-width="1.5" stroke-linejoin="round"/><path d="M1.5 -5 C 3.5 -3.5, 4.5 -.5, 3.5 2.5" stroke="#fff" stroke-opacity=".65" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-2.5 -8.5 C -3.5 -12.5, -.5 -14, 2 -12.5 M -5 -8 C -3 -5.8, .5 -6.5, 2 -9" stroke="#2E8B3A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+const chilis = h => h ? CHILI.repeat(h) : '';
+const HARD_TXT = ['', 'Ostra papryczka! To trudny poziom. Nie musisz go robić teraz – możesz iść dalej i wrócić później.', 'Dwie papryczki! Super trudny poziom dla prawdziwych mistrzów. Możesz go pominąć i wrócić, kiedy zechcesz.'];
 function total() { const b = store.get('best', {}); return Object.values(b).reduce((a, c) => a + c, 0); }
 let okCount = 0;
 function afterChange() {
@@ -1515,16 +1580,16 @@ function load(i) {
   $('win').classList.remove('show'); $('help').classList.remove('show'); fit(); updateUI();
   if (!isBlind() && liveStreak >= 2 && level >= 2) setTimeout(() => nudgeMaster(), 2600);
   if (isBlind()) lockSnap(300);
-  if (L().intro) setTimeout(() => { if (level === i) say(L().intro, 4200); }, 600);
+  const introT = L().intro || HARD_TXT[L().hard || 0]; if (introT) setTimeout(() => { if (level === i) say(introT, L().hard ? 5200 : 4200); }, 600);
   if (i === 1 && !store.get('rulesSeen', false)) setTimeout(() => { if (level === i && $('splash').hidden) openRules(); }, 1200);
 }
 function updateUI() {
   undoUI();
   const best = store.get('best', {}), b = best[level] || 0;
   $('lvlName').textContent = L().name;
-  $('lvlSub').textContent = `Poziom ${level + 1}/${LEVELS.length}` + (b ? ` · ★ ${b}` : '');
+  const hd = L().hard || 0; $('lvlSub').innerHTML = (hd ? `<span class="hardTag h${hd}">${chilis(hd)}<b>${HARD_N[hd]}</b></span> ` : '') + `Poziom ${level + 1}/${LEVELS.length}` + (b ? ` · ★ ${b}` : '');
   fitTitle(); requestAnimationFrame(() => fitTitle()); setTimeout(fitTitle, 350);
-  $('lvlSub').setAttribute('aria-label', `Poziom ${level + 1} z ${LEVELS.length}` + (b ? `, rekord ${b} monet` : ''));
+  $('lvlSub').setAttribute('aria-label', (hd ? HARD_N[hd] + ' poziom. ' : '') + `Poziom ${level + 1} z ${LEVELS.length}` + (b ? `, rekord ${b} monet` : ''));
   feedUI();
   const canNext = level < unlockedMax(); $('next').setAttribute('aria-disabled', !canNext); $('next').setAttribute('aria-label', canNext ? 'Następny poziom' : 'Następny poziom (zablokowany – najpierw ułóż ten)'); $('next').innerHTML = canNext ? IC_NEXT : IC_LOCK;
   $('prev').setAttribute('aria-disabled', level === 0);
@@ -2267,9 +2332,9 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
-const NEWS = ['Dynduś dużo się nauczył: ponad 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie. Karm go i zbieraj wszystko w albumie!', 'Nowe naklejki: Profesor (50 dobrych odpowiedzi) i Kolekcjoner (100 skarbów w albumie).', 'Zagadki o wyważaniu bambusów – sprawdź, czy liczysz jak Dynduś.', 'Okienko strefy rodzica jest teraz u góry – klawiatura telefonu go nie zasłania.'];
+const NEWS = ['Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
-  if (last && last !== VERSION) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
+  if (last && last !== VERSION) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
 function showCard(id) { const c = $(id), av = c.querySelector('.vAv'); if (av && !av.innerHTML) av.innerHTML = avatarSVG('monkey'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('show'))); }
 function hideCard(id) { const c = $(id); c.classList.remove('show'); setTimeout(() => { c.hidden = true; }, 450); }
 async function checkUpdate() { const m = $('updMsg'); if (!m) return;
@@ -2360,13 +2425,19 @@ function markSeen(cat, v) { if (!(cat in SEEN_LEN())) return; const s = seen(cat
 const doneN = () => { const b = store.get('best', {}); return Object.keys(b).filter(k => b[k] > 0).length; };
 const crowns = () => { const b = store.get('best', {}); return Object.keys(b).filter(k => b[k] >= SCORE.blind).length; };
 const rangeDone = (a, z) => { const b = store.get('best', {}); for (let i = a; i <= z; i++) if (!b[i]) return false; return true; };
+// rozdział ukończony = ułożone wszystkie NORMALNE poziomy (trudne są dodatkowe)
+const chDone = ci => { const [a, z] = CHAPTERS[ci], b = store.get('best', {}); for (let i = a; i <= z; i++) if (!LEVELS[i].hard && !b[i]) return false; return true; };
+const hardDone = h => { const b = store.get('best', {}); return LEVELS.every((l, i) => l.hard !== h || b[i]); };
 const STICKERS = [
   { id: 'first', name: 'Pierwszy krok', desc: 'Ułóż pierwszy poziom', icon: 'star', col: '#FFC84A', ok: () => doneN() >= 1 },
-  { id: 'ch1', name: 'Pojętny uczeń', desc: 'Ułóż poziomy 1–8', icon: 'mango', col: '#FFB36B', ok: () => rangeDone(0, 7) },
-  { id: 'ch2', name: 'Przyjaciel zwierząt', desc: 'Ułóż poziomy 9–24', icon: 'butterfly', col: '#F7A8D0', ok: () => rangeDone(8, 23) },
-  { id: 'ch3', name: 'Wysoko w koronach', desc: 'Ułóż poziomy 25–32', icon: 'sloth', col: '#C9B48F', ok: () => rangeDone(24, 31) },
-  { id: 'ch4', name: 'Mistrz odlotów', desc: 'Ułóż poziomy 33–40', icon: 'toucan', col: '#8FD0F0', ok: () => rangeDone(32, 39) },
-  { id: 'all', name: 'Król dżungli', desc: 'Ułóż wszystkie 48 poziomów', icon: 'monkey', col: '#9ED870', ok: () => doneN() >= LEVELS.length },
+  { id: 'ch1', name: 'Pojętny uczeń', desc: 'Ukończ rozdział „Nauka”', icon: 'mango', col: '#FFB36B', ok: () => chDone(0) },
+  { id: 'ch2', name: 'Przyjaciel zwierząt', desc: 'Ukończ rozdział „Goście na bambusach”', icon: 'butterfly', col: '#F7A8D0', ok: () => chDone(1) },
+  { id: 'chT', name: 'Podróżnik', desc: 'Ukończ rozdział „Przyloty i wędrówki”', icon: 'caterpillar', col: '#9EE6A8', ok: () => chDone(2) },
+  { id: 'ch4', name: 'Mistrz odlotów', desc: 'Ukończ rozdział „Odloty”', icon: 'toucan', col: '#8FD0F0', ok: () => chDone(3) },
+  { id: 'ch3', name: 'Wysoko w koronach', desc: 'Ukończ rozdział „Wyższe piętra”', icon: 'sloth', col: '#C9B48F', ok: () => chDone(4) },
+  { id: 'hot1', name: 'Pikantny', desc: 'Ułóż wszystkie trudne poziomy (jedna papryczka)', icon: 'chili1', col: '#FFB08A', ok: () => hardDone(1) },
+  { id: 'hot2', name: 'Ostra papryczka', desc: 'Ułóż wszystkie super trudne poziomy (dwie papryczki)', icon: 'chili2', col: '#FF8A7A', ok: () => hardDone(2) },
+  { id: 'all', name: 'Król dżungli', desc: 'Ułóż wszystkie poziomy – także te z papryczkami', icon: 'monkey', col: '#9ED870', ok: () => doneN() >= LEVELS.length },
   { id: 'crown1', name: 'Pierwsza korona', desc: 'Ułóż poziom w trybie Mistrz bez pomyłki', icon: 'crown', col: '#FFD23F', ok: () => crowns() >= 1 },
   { id: 'crown10', name: 'Dziesięć koron', desc: 'Zdobądź 10 koron', icon: 'crown', col: '#F5B82E', ok: () => crowns() >= 10 },
   { id: 'streak5', name: 'Seria mistrza', desc: '5 koron z rzędu', icon: 'crown', col: '#F08A3C', ok: () => stat('bestStreak') >= 5 },
@@ -2384,6 +2455,8 @@ const CROWN = `<path d="M-15 8 L-17 -9 L-8 -1 L0 -14 L8 -1 L17 -9 L15 8 Z" fill=
 const STAR = `<path d="M0 -16 L4.7 -5 L16 -4.6 L7.2 2.8 L10.2 14 L0 7.6 L-10.2 14 L-7.2 2.8 L-16 -4.6 L-4.7 -5 Z" fill="#FFD23F" stroke="#9A6A00" stroke-width="2" stroke-linejoin="round"/>`;
 function stickerIcon(ic) {
   if (ic === 'crown') return `<g transform="scale(1.15)">${CROWN}</g>`;
+  if (ic === 'chili1') return CHILI.replace('<svg ', '<svg x="-13" y="-19" width="26" height="38" ');
+  if (ic === 'chili2') return CHILI.replace('<svg ', '<svg x="-21" y="-17" width="23" height="34" ') + CHILI.replace('<svg ', '<svg x="-2" y="-17" width="23" height="34" ');
   if (ic === 'star') return `<g transform="scale(1.15)">${STAR}</g>`;
   if (ic === 'monkey' || CRIT_NAME[ic]) return `<svg x="-19" y="-19" width="38" height="38" viewBox="${avatarBox(ic)}">${avatarInner(ic)}</svg>`;
   if (['banana', 'mango', 'passion', 'coco'].includes(ic)) { const h = fruitSVG(ic, ic === 'banana' ? 3 : 1, 1, 1, 0, { mood: 'happy', look: [0, .2], blink: false }); return `<svg x="-19" y="-19" width="38" height="38" viewBox="${avatarBox('st_' + ic, h)}">${h}</svg>`; }
@@ -2425,7 +2498,7 @@ function renderMe() {
   else if (meTab === 'goal') box.innerHTML = goalHTML();
   else if (meTab === 'stick') { box.innerHTML = stickHTML(); store.set('stickNew', 0); meBtnUI(); }
   else box.innerHTML = parentOpen ? parentHTML() : settingsHTML();
-  wireMe();
+  wireMe(); requestAnimationFrame(findMeUI);
 }
 
 // ---------- grywalizacja (0.25.0): seria dni, poziom dnia, cele tygodnia, skrzynia, ranking domowy ----------
@@ -2443,7 +2516,7 @@ function streakOnWin() {
   return st.n;
 }
 function hashStr(x) { let h = 2166136261; for (const c of x) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-function dailyLevel() { const um = unlockedMax(); return hashStr(today() + '|' + PROF) % (um + 1); }
+function dailyLevel() { const um = unlockedMax(), ok = []; for (let i = 0; i <= um; i++) if (!LEVELS[i].hard) ok.push(i); return ok.length ? ok[hashStr(today() + '|' + PROF) % ok.length] : 0; }
 const dailyDone = () => store.get('dailyD', '') === today();
 const GOALS = [
   { id: 'wins', t: 'Ułóż 5 poziomów', n: 5, r: 50, s: 'wins' },
@@ -2479,9 +2552,9 @@ function goalHTML() {
   } else h += `<h3>Ranking domowy</h3><div class="grp"><p class="hint">Dodaj drugiego gracza w strefie rodzica – zobaczycie, kto ma więcej gwiazdek i koron.</p></div>`;
   return h;
 }
-const CHAPTERS = [[0, 7, 'Nauka'], [8, 23, 'Goście w dżungli'], [24, 31, 'Wyższe piętra'], [32, 39, 'Odloty'], [40, 47, 'Wielka dżungla']];
+const CHAPTERS = [[0, 8, 'Nauka'], [9, 17, 'Goście na bambusach'], [18, 26, 'Przyloty i wędrówki'], [27, 34, 'Odloty'], [35, 42, 'Wyższe piętra'], [43, 50, 'Wielka dżungla']];
 // Mapa w stylu ścieżki (jak w Duolingo): kręta droga przez dżunglę, okrągłe poziomy, Dynduś przy bieżącym poziomie
-const CH_COL = ['#3FA453', '#F08A24', '#1E9BB0', '#8B5CC9', '#2E7D3E'];
+const CH_COL = ['#3FA453', '#F08A24', '#1E9BB0', '#8B5CC9', '#D9573B', '#2E7D3E'];
 const PATH_OFF = [0, 21, 31, 21, 0, -21, -31, -21];
 const ROW_H = 104;
 // dekoracje mapy: palmy, krzaki z kwiatami, owoce na lianach i zwierzaki z gry (te same rysunki co w grze)
@@ -2498,30 +2571,81 @@ function propHTML(i, k, off, dim) {
   const art = type === 'palm' ? palmSVG(i % 2) : type === 'bush' ? bushSVG(false) : type === 'flower' ? bushSVG(true) : type === 'fruit' ? vineFruit(PROP_FRUIT[i % PROP_FRUIT.length]) : `<span class="pc">${avatarSVG(PROP_CRIT[(i >> 1) % PROP_CRIT.length])}</span>`;
   return `<div class="prop p-${type} ${side}${dim ? ' dim' : ''}" style="top:${k * ROW_H + (type === 'fruit' ? -6 : 8)}px" aria-hidden="true">${art}</div>`;
 }
+function monsteraSVG(c1, c2) { return `<svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M -4 56 C -6 30, -2 8, 0 -2" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M 0 -2 C -40 -4, -56 -36, -30 -54 C -14 -64, 14 -64, 30 -54 C 56 -36, 40 -4, 0 -2 Z" fill="${c1}" stroke="${c2}" stroke-width="2"/><path d="M 0 -4 L 0 -56" stroke="${c2}" stroke-width="2"/>${[[-1, -14], [-1, -30], [-1, -44], [1, -14], [1, -30], [1, -44]].map(([d, y]) => `<path d="M ${d * 4} ${y} L ${d * 38} ${y - 10}" stroke="#E3F5D6" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>`).join('')}<circle cx="-14" cy="-22" r="3" fill="#E3F5D6" opacity=".8"/><circle cx="14" cy="-36" r="3" fill="#E3F5D6" opacity=".8"/></svg>`; }
+function fernSVG(c1, c2) { let l = ''; for (let k = 0; k < 9; k++) { const y = 50 - k * 12, w = 30 - k * 2.6; l += `<path d="M 0 ${y} C ${-w * .5} ${y - 4}, ${-w} ${y - 2}, ${-w} ${y - 8} C ${-w * .6} ${y - 10}, -4 ${y - 6}, 0 ${y - 2} Z M 0 ${y} C ${w * .5} ${y - 4}, ${w} ${y - 2}, ${w} ${y - 8} C ${w * .6} ${y - 10}, 4 ${y - 6}, 0 ${y - 2} Z" fill="${c1}" stroke="${c2}" stroke-width="1.2"/>`; }
+  return `<svg viewBox="-40 -64 80 124" aria-hidden="true"><path d="M 0 58 C 2 20, -2 -20, 2 -60" stroke="${c2}" stroke-width="3" fill="none"/>${l}</svg>`; }
+function rockSVG() { return `<svg viewBox="-44 -30 88 46" aria-hidden="true"><ellipse cx="0" cy="12" rx="40" ry="5" fill="#2E7D3E" opacity=".18"/><path d="M -36 12 C -38 -6, -22 -16, -8 -12 C 2 -22, 22 -18, 26 -4 C 36 -2, 38 10, 34 12 Z" fill="#9AA8A0" stroke="#5E6E66" stroke-width="1.6"/><path d="M -30 -2 C -22 -12, -10 -12, -6 -8 C -2 -14, 10 -16, 18 -10" stroke="#6FBF5A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g transform="translate(-24,4)"><rect x="-2" y="-6" width="4" height="9" rx="2" fill="#FFF3DC"/><path d="M -9 -5 C -8 -14, 8 -14, 9 -5 Z" fill="#E5533D"/><circle cx="-3" cy="-9" r="1.4" fill="#fff"/><circle cx="3" cy="-7.5" r="1.1" fill="#fff"/></g><g transform="translate(30,8) scale(.7)"><rect x="-2" y="-6" width="4" height="9" rx="2" fill="#FFF3DC"/><path d="M -9 -5 C -8 -14, 8 -14, 9 -5 Z" fill="#FF9F2E"/><circle cx="-2" cy="-9" r="1.4" fill="#fff"/></g></svg>`; }
+function branchSVG(dir) { return `<svg viewBox="0 0 110 40" aria-hidden="true" style="transform:scaleX(${dir})"><path d="M 0 26 C 30 22, 60 24, 104 18" stroke="#8A5530" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M 0 26 C 30 22, 60 24, 104 18" stroke="#A86B3C" stroke-width="8" stroke-dasharray="2 9" fill="none"/>${[[34, 20, -30], [62, 19, 25], [92, 14, -20], [78, 26, 40]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="4.5" fill="#5DBB4A" stroke="#2E7D3E" stroke-width="1" transform="rotate(${r} ${x} ${y})"/>`).join('')}</svg>`; }
+function tuftSVG(k) { const fl = [['#FF6FB0', '#FFD84A'], ['#FFD84A', '#FF8A1F'], ['#B88CFF', '#FFFFFF'], ['#FFFFFF', '#FFD84A']][k % 4];
+  return `<svg viewBox="-16 -20 32 24" aria-hidden="true"><path d="M -12 4 C -10 -4, -8 -8, -6 -12 C -5 -6, -4 -2, -3 4 M -4 4 C -2 -6, 0 -12, 2 -16 C 2 -8, 3 -2, 4 4 M 2 4 C 5 -4, 8 -8, 12 -10 C 10 -4, 8 0, 8 4" fill="#5DBB4A" stroke="#2E7D3E" stroke-width="1"/>${k % 2 ? `<g transform="translate(-7,-10)">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-2.6" rx="1.8" ry="2.8" fill="${fl[0]}" transform="rotate(${a})"/>`).join('')}<circle r="1.4" fill="${fl[1]}"/></g>` : ''}</svg>`; }
+// kompozycja sceny rozdziału: ramka z dużych liści przy brzegach, scenki po wolnej stronie ścieżki (nigdy dwa razy to samo obok siebie), drobne kępki trawy i kwiatki wzdłuż ścieżki
+const SCENE = ['palmBush', 'branch', 'fruit', 'flowers', 'rock', 'palm', 'branch', 'fruitBush'];
+const EDGE_C = [['#3E9E4E', '#24693A'], ['#4DB05A', '#2E7D3E'], ['#2F8E45', '#1E5E30']];
+function sceneHTML(a, n, um, b) {
+  let h = '';
+  const sideOf = (i, k) => { const off = PATH_OFF[i % PATH_OFF.length]; return off > 0 ? 'L' : off < 0 ? 'R' : (k % 2 ? 'L' : 'R'); };
+  // 1) ramka: duże liście wychodzące zza brzegów, na przemian po obu stronach
+  for (let y = 40, j = 0; y < n * ROW_H - 40; y += 150, j++) {
+    const L = j % 2 === 0, c = EDGE_C[j % 3], big = j % 3 !== 1;
+    h += `<div class="edge ${L ? 'L' : 'R'}${big ? ' big' : ''}" style="top:${y}px">${big ? monsteraSVG(c[0], c[1]) : fernSVG(c[0], c[1])}</div>`;
+    h += `<div class="edge ${L ? 'R' : 'L'} sm" style="top:${y + 70}px">${fernSVG(EDGE_C[(j + 1) % 3][0], EDGE_C[(j + 1) % 3][1])}</div>`;
+  }
+  // 2) scenki przy poziomach
+  for (let k = 0; k < n; k++) {
+    const i = a + k; if (i === level) continue;
+    const side = sideOf(i, k); if (Math.abs(i - level) === 1 && level >= a && level < a + n && side === sideOf(level, level - a)) continue;
+    const dim = !b[i] && i > um ? ' dim' : '', t = SCENE[(k + a) % SCENE.length], top = k * ROW_H;
+    const crit = PROP_CRIT[(i >> 1) % PROP_CRIT.length], fr = PROP_FRUIT[i % PROP_FRUIT.length], pos = side === 'L' ? 'left:15%' : 'left:85%';
+    let art = '';
+    if (t === 'palmBush') art = `<div class="sc s-palm">${palmSVG(k % 2)}</div><div class="sc s-bushF">${bushSVG(true)}</div>`;
+    else if (t === 'palm') art = `<div class="sc s-palm">${palmSVG(k % 2)}</div><div class="sc s-tuftF">${tuftSVG(k)}</div>`;
+    else if (t === 'branch') art = `<div class="sc s-branch ${side}">${branchSVG(side === 'L' ? 1 : -1)}</div><div class="sc s-crit ${side}">${avatarSVG(crit)}</div>`;
+    else if (t === 'fruit') art = `<div class="sc s-vine">${vineFruit(fr)}</div>`;
+    else if (t === 'fruitBush') art = `<div class="sc s-vine">${vineFruit(fr)}</div><div class="sc s-bushB">${bushSVG(false)}</div>`;
+    else if (t === 'flowers') art = `<div class="sc s-bush">${bushSVG(true)}</div><div class="sc s-critS">${avatarSVG('butterfly')}</div>`;
+    else art = `<div class="sc s-rock">${rockSVG()}</div>`;
+    h += `<div class="scene ${side}${dim}" style="${pos};top:${top + (k ? 0 : 20)}px" aria-hidden="true">${art}</div>`;
+  }
+  // 3) kępki trawy i kwiatki między poziomami, obok ścieżki
+  for (let k = 0; k < n - 1; k++) {
+    const i = a + k, x0 = 50 + PATH_OFF[i % PATH_OFF.length], x1 = 50 + PATH_OFF[(i + 1) % PATH_OFF.length], mx = (x0 + x1) / 2, sgn = (x1 - x0) >= 0 ? 1 : -1;
+    h += `<div class="tuft" style="left:${mx + sgn * 16}%;top:${k * ROW_H + 70}px" aria-hidden="true">${tuftSVG(i)}</div>`;
+    if (k % 2) h += `<div class="tuft sm" style="left:${mx - sgn * 15}%;top:${k * ROW_H + 52}px" aria-hidden="true">${tuftSVG(i + 1)}</div>`;
+  }
+  return h;
+}
 const CHEER = ['Graj!', 'Dasz radę!', 'Hop, dalej!', 'Bujamy!', 'Do dzieła!'];
 function mapHTML() {
   const b = store.get('best', {}), um = unlockedMax();
   const lockI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11 V8 a5 5 0 0 1 10 0 V11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></svg>';
-  return `<div class="legend"><span><svg viewBox="-17 -17 34 34">${STAR}</svg>ułożony</span><span><svg viewBox="-18 -16 36 32">${CROWN}</svg>Mistrz bez pomyłki</span></div>` + CHAPTERS.map(([a, z, t], ci) => {
+  return `<div class="legend"><span><svg viewBox="-17 -17 34 34">${STAR}</svg>ułożony</span><span><svg viewBox="-18 -16 36 32">${CROWN}</svg>Mistrz bez pomyłki</span><span class="lgH">${CHILI}trudny</span><span class="lgH">${CHILI}${CHILI}super trudny</span></div>` + CHAPTERS.map(([a, z, t], ci) => {
     let done = 0; for (let i = a; i <= z; i++) if (b[i]) done++;
     const n = z - a + 1, col = CH_COL[ci % CH_COL.length], H = n * ROW_H + 6, pts = [];
     for (let k = 0; k < n; k++) pts.push([50 + PATH_OFF[(a + k) % PATH_OFF.length], k * ROW_H + 40]);
     let line = '';
     for (let k = 1; k < n; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y0 + y1) / 2, ok = !!b[a + k - 1];
-      line += `<path d="M ${x0} ${y0} C ${x0} ${my}, ${x1} ${my}, ${x1} ${y1}" class="${ok ? 'on' : ''}"/>`; }
+      const d = `M ${x0} ${y0} C ${x0} ${my}, ${x1} ${my}, ${x1} ${y1}`; line += `<path d="${d}" class="tr"/><path d="${d}" class="${ok ? 'on' : ''}"/>`; }
     let s = `<section class="chap" style="--c:${col}"><div class="chapHead"><div><small>Rozdział ${ci + 1}</small><b>${t}</b></div><em>${done}/${n}</em><i style="width:${Math.round(done / n * 100)}%"></i></div>
-      <div class="path" style="height:${H}px"><svg class="liana l" viewBox="0 0 24 150" aria-hidden="true"><path d="M 12 0 C 2 30, 22 60, 10 90 C 2 112, 16 130, 12 150" stroke="#4E8A2E" stroke-width="4" fill="none" stroke-linecap="round"/>${[[14, 24, 20], [8, 58, -30], [16, 96, 24], [8, 126, -20]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4.2" fill="#5DBB4A" stroke="#2E7D3E" stroke-width="1" transform="rotate(${r} ${x} ${y})"/>`).join('')}</svg><svg class="liana r" viewBox="0 0 24 110" aria-hidden="true"><path d="M 12 0 C 22 26, 4 54, 14 80 C 18 92, 10 102, 12 110" stroke="#4E8A2E" stroke-width="4" fill="none" stroke-linecap="round"/>${[[10, 20, -24], [16, 50, 28], [8, 86, -18]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4.2" fill="#5DBB4A" stroke="#2E7D3E" stroke-width="1" transform="rotate(${r} ${x} ${y})"/>`).join('')}<circle cx="12" cy="112" r="0" /></svg><svg class="pathLine" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${line}</svg>`;
+      <div class="path" style="height:${H}px">${sceneHTML(a, n, um, b)}<svg class="pathLine" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${line}</svg>`;
     for (let k = 0; k < n; k++) { const i = a + k, st = b[i] >= SCORE.blind ? 'crown' : b[i] ? 'done' : i <= um ? 'open' : 'lock', cur = i === level, off = PATH_OFF[i % PATH_OFF.length];
-      if (!cur) s += propHTML(i, k, off, st === 'lock');
       s += `<div class="nodeW" style="left:${50 + off}%;top:${k * ROW_H}px">
-        <button class="node ${st}${cur ? ' cur' : ''}" data-lv="${i}" ${st === 'lock' ? 'aria-disabled="true"' : ''} aria-label="Poziom ${i + 1}: ${esc(LEVELS[i].name)}${st === 'crown' ? ', korona' : st === 'done' ? ', ułożony' : st === 'lock' ? ', zablokowany' : ''}">
+        <button class="node ${st}${cur ? ' cur' : ''}${LEVELS[i].hard ? ' h' + LEVELS[i].hard : ''}" data-lv="${i}" ${st === 'lock' ? 'aria-disabled="true"' : ''} aria-label="Poziom ${i + 1}: ${esc(LEVELS[i].name)}${LEVELS[i].hard ? ', ' + HARD_N[LEVELS[i].hard].toLowerCase() : ''}${st === 'crown' ? ', korona' : st === 'done' ? ', ułożony' : st === 'lock' ? ', zablokowany' : ''}">${LEVELS[i].hard ? `<span class="nCh">${chilis(LEVELS[i].hard)}</span>` : ''}
           <span class="nn">${st === 'lock' ? lockI : i + 1}</span>${i === dailyLevel() && !dailyDone() && st !== 'lock' ? '<span class="nDay">×2</span>' : ''}${st === 'crown' ? `<span class="nb"><svg viewBox="-18 -16 36 32">${CROWN}</svg></span>` : st === 'done' ? `<span class="nb"><svg viewBox="-17 -17 34 34">${STAR}</svg></span>` : ''}</button>
         <span class="nt">${esc(LEVELS[i].name)}</span>
-        ${cur ? `<span class="here ${off > 0 ? 'l' : off < 0 ? 'r' : (k % 2 ? 'l' : 'r')}" aria-hidden="true"><span class="hb">${st === 'done' || st === 'crown' ? 'Jeszcze raz?' : CHEER[i % CHEER.length]}</span><svg class="hmk" viewBox="-40 -46 80 84">${monkeySVG('cheer', [0, .4], 1)}</svg></span>` : ''}</div>`; }
+        ${cur ? `<span class="here ${off > 0 ? 'l' : off < 0 ? 'r' : (k % 2 ? 'l' : 'r')}" aria-hidden="true"><span class="hb"><b>Tu jesteś!</b>${st === 'done' || st === 'crown' ? 'Jeszcze raz?' : CHEER[i % CHEER.length]}</span><span class="hmW"><svg class="hmk" viewBox="-40 -46 80 84">${monkeySVG('cheer', [0, .4], 1)}</svg></span></span>` : ''}</div>`; }
     return s + '</div></section>';
   }).join('');
 }
-function scrollMapCur() { const c = $('meBody') && $('meBody').querySelector('.node.cur'); if (!c) return; const body = $('meBody'), r = c.getBoundingClientRect(), br = body.getBoundingClientRect(); body.scrollTop += r.top - br.top - br.height / 2 + r.height / 2; }
+function findMeUI() {
+  const btn = $('findMe'); if (!btn) return; const body = $('meBody'), c = body && body.querySelector('.node.cur');
+  if (meTab !== 'map' || !c || !$('me').classList.contains('show')) { btn.hidden = true; return; }
+  const r = c.getBoundingClientRect(), br = body.getBoundingClientRect(), vis = r.bottom > br.top + 20 && r.top < br.bottom - 20;
+  if (!btn.firstChild.innerHTML) btn.firstChild.innerHTML = avatarSVG('monkey');
+  btn.hidden = vis; btn.dataset.dir = r.top < br.top ? 'up' : 'down';
+}
+function scrollMapCur(smooth) { const c = $('meBody') && $('meBody').querySelector('.node.cur'); if (!c) return; const body = $('meBody'), r = c.getBoundingClientRect(), br = body.getBoundingClientRect(), to = body.scrollTop + r.top - br.top - br.height / 2 + r.height / 2; if (smooth) body.scrollTo({ top: to, behavior: RM ? 'auto' : 'smooth' }); else body.scrollTop = to; setTimeout(findMeUI, smooth ? 500 : 0); }
+function scrollMapCurOld() { const c = $('meBody') && $('meBody').querySelector('.node.cur'); if (!c) return; const body = $('meBody'), r = c.getBoundingClientRect(), br = body.getBoundingClientRect(); body.scrollTop += r.top - br.top - br.height / 2 + r.height / 2; }
 const TRICK_PL = { salto: 'Salto', juggle: 'Żonglowanie', dance: 'Taniec', slip: 'Poślizg na skórce', hat: 'Sztuczka z kapeluszem', nose: 'Banan na nosie', drum: 'Bębenek', bubbles: 'Bańki mydlane', magic: 'Magiczna różdżka', headstand: 'Stanie na głowie', sing: 'Śpiewanie' };
 let albumCat = 'joke';
 function albumHTML() {
@@ -2597,7 +2721,7 @@ async function zip(str, inflate) {
 async function packProfile(id) {
   const p = profiles().find(x => x.id === id), d = {};
   for (const [k, rest] of profileKeys(id)) if (!/^(bag_|last_|lastCat$|installNo$)/.test(rest)) d[rest] = localStorage.getItem(k);
-  const json = JSON.stringify({ v: 1, n: p.name, a: p.av, d });
+  const json = JSON.stringify({ v: 2, n: p.name, a: p.av, d });
   if (window.CompressionStream) return '1' + b64u(await zip(json));
   return '0' + b64u(new TextEncoder().encode(json));
 }
@@ -2605,7 +2729,9 @@ async function unpack(code) {
   code = String(code).trim().replace(/^.*#przenies=/, '').replace(/\s+/g, '');
   const kind = code[0], body = code.slice(1);
   const json = kind === '1' ? await zip(unb64u(body), true) : new TextDecoder().decode(unb64u(body));
-  const o = JSON.parse(json); if (!o || o.v !== 1 || typeof o.d !== 'object') throw new Error('zły kod'); return o;
+  const o = JSON.parse(json); if (!o || (o.v !== 1 && o.v !== 2) || typeof o.d !== 'object') throw new Error('zły kod');
+  if (o.v === 1) { try { if (o.d.best) o.d.best = JSON.stringify(remapBest(JSON.parse(o.d.best))); if (o.d.level) o.d.level = JSON.stringify(remapLevel(JSON.parse(o.d.level))); } catch {} o.v = 2; }
+  return o;
 }
 const shareURL = code => /^https?:/.test(location.protocol) && !/claude|anthropic|usercontent/.test(location.hostname) ? location.origin + location.pathname + '#przenies=' + code : '';
 async function showExport() {
@@ -2696,7 +2822,7 @@ const pack = () => Object.assign({ lupa: 0, pioro: 0 }, store.get('pack', {}));
 function packUI() { const p = pack(), n = p.lupa + p.pioro, b = $('packBtn'); if (!b) return; $('packN').textContent = n; b.classList.toggle('empty', !n); b.setAttribute('aria-label', `Plecak z podpowiedziami: lupy ${p.lupa}, pióra ${p.pioro}`); }
 function grantPack() {
   const got = Object.assign({ lupa: 0, pioro: 0 }, store.get('packGot', {})), p = pack();
-  const chapters = CHAPTERS.filter(([a, z]) => rangeDone(a, z)).length;
+  const chapters = CHAPTERS.filter((c, ci) => chDone(ci)).length;
   const want = { lupa: Math.floor(doneN() / 3), pioro: crowns() + chapters }, fresh = [];
   for (const k of ['lupa', 'pioro']) if (want[k] > got[k]) { const d = want[k] - got[k]; p[k] += d; got[k] = want[k]; fresh.push([k, d]); }
   if (!fresh.length) return;
@@ -2729,6 +2855,7 @@ $('packList').addEventListener('click', e => { const b = e.target.closest('[data
   $('meBtn').onclick = () => openMe();
   $('meX').onclick = closeMe; $('me').addEventListener('pointerdown', e => { if (e.target === $('me')) closeMe(); });
   document.querySelectorAll('#meTabs button').forEach(b => b.onclick = () => { meTab = b.dataset.t; parentOpen = false; renderMe(); $('meBody').scrollTop = 0; if (meTab === 'map') requestAnimationFrame(scrollMapCur); });
+  $('meBody').addEventListener('scroll', findMeUI, { passive: true }); $('findMe').onclick = () => scrollMapCur(true);
   $('gateGo').onclick = gateOk; $('gateIn').addEventListener('keydown', e => { if (e.key === 'Enter') gateOk(); }); $('gateNo').onclick = () => $('gate').classList.remove('show');
   $('whoList').addEventListener('click', e => { const b = e.target.closest('.pBtn'); if (!b) return; if (b.id === 'whoAdd') { newAv = AVATARS.find(a => !profiles().some(p => p.av === a)) || 'toucan'; whoNewUI(); $('whoName').value = ''; $('whoNew').hidden = false; $('whoName').focus(); return; }
     try { sessionStorage.setItem('dyn_picked', '1'); } catch {} if (b.dataset.p === PROF) { $('who').classList.remove('show'); return; } switchProfile(b.dataset.p); });
