@@ -148,8 +148,13 @@
   #meBtn svg{width:100%;height:100%}
   #meBtn .dot,.tabdot{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff}
 
-  #updBar{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:45;border:0;border-radius:16px;padding:10px 16px;background:#2E8B3E;color:#fff;font-weight:800;font-size:14px;line-height:1.25;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;max-width:92vw}
-  #updBar b{display:block;font-weight:900}
+  /* karty: nowa wersja do pobrania / co nowego po aktualizacji */
+  .vCard{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:45;width:min(94vw,430px);box-sizing:border-box;
+    display:flex;align-items:center;gap:12px;padding:12px 12px 12px 10px;border-radius:22px;background:#fff;border:3px solid #3A9A2C;box-shadow:0 10px 30px rgba(0,30,60,.35);transition:transform .45s cubic-bezier(.2,1.3,.4,1);color:var(--ink);font-family:inherit;text-align:left}
+  .vCard.show{transform:translate(-50%,0)} .vCard[hidden]{display:none}
+  .vCard .vAv{flex:none;width:52px;height:52px;border-radius:50%;background:#FFF1C9;display:grid;place-items:center;overflow:hidden} .vCard .vAv svg{width:84%;height:84%}
+  .vCard .vTx{flex:1;min-width:0} .vCard .vTx b{display:block;font-size:18px;font-weight:900;line-height:1.15} .vCard .vTx span{display:block;font-size:14.5px;font-weight:700;color:#3D4E56;line-height:1.3;margin-top:3px}
+  .vCard .btn{flex:none;min-height:48px;font-size:16px;padding:0 16px}
   #pack{z-index:12} #pack .card{position:relative;text-align:center} #pack h2{margin:4px 0 2px} #pack .hint{font-size:13px;font-weight:600;color:#5E6E76;margin:0 8px 10px}
   .pk{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:10px;margin-bottom:8px;box-shadow:0 3px 0 #DDE5E8}
   .pk .ic{width:64px;height:64px;border-radius:50%;background:#FFF1C9;display:grid;place-items:center} .pk .ic svg{width:80%;height:80%}
@@ -206,6 +211,29 @@
   .tg input:checked+i{background:#3A9A2C} .tg input:checked+i::after{transform:translateX(20px)}
   .parentBtn{width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;background:linear-gradient(180deg,#5A6B73,#3B4A51);box-shadow:0 4px 0 #26323A}
   .parentBtn svg{width:20px;height:20px}
+  /* ---- panel gracza: przestronniej (0.23.0) ---- */
+  #me .card{padding:16px 16px 10px;margin-left:8px;margin-right:8px}
+  #meHead{gap:12px;padding-right:40px}
+  #meHead .av{width:58px;height:58px}
+  #meHead .who b{font-size:21px;margin-bottom:5px}
+  .chipsRow{display:flex;gap:6px;flex-wrap:wrap} .hc{display:inline-flex;align-items:center;gap:4px;background:#F1F5F7;border-radius:999px;padding:3px 9px 3px 6px;font-size:13.5px;font-weight:900;color:var(--ink)} .hc svg{width:17px;height:17px}
+  .swBtn{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:#EAF3FB;color:#1C5E9C;border-radius:14px;padding:7px 10px;font-weight:800;font-size:12px;line-height:1;font-family:inherit;cursor:pointer} .swBtn svg{width:22px;height:22px}
+  #meTabs{margin:14px 0 4px;padding:5px;gap:5px;border-radius:18px}
+  #meTabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 7px;font-size:12.5px;border-radius:14px} #meTabs button svg{width:22px;height:22px}
+  #meTabs button[aria-selected="true"]{color:#1C5E9C}
+  #me #meBody{padding:4px 6px 14px}
+  #meBody h3{margin:22px 2px 10px;font-size:17px} #meBody h3.first,#meBody > h3:first-child{margin-top:12px}
+  #meBody h3 span{background:#F1F5F7;border-radius:999px;padding:3px 9px;font-size:12.5px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 2px 0;font-size:13px;font-weight:700;color:#5E6E76} .legend span{display:inline-flex;align-items:center;gap:5px} .legend svg{width:18px;height:18px}
+  .lvGrid{gap:8px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px} .stats div{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px}
+  .stats b{font-size:21px;min-width:38px;text-align:center} .stats span{font-size:12.5px}
+  .stGrid{gap:14px 10px} .st{gap:5px} .st svg{width:70px;height:70px} .st small{font-size:11.5px}
+  .grp{background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 2px 0 #DDE5E8}
+  .grp .sl,.grp .tg{margin:10px 0}
+  .grp .updRow{margin:10px 0 4px} .grp .hint{margin:0 0 10px!important}
+  #me .parentBtn{margin-top:14px}
+  .alChips{gap:8px;padding:4px 2px 8px} .alList{gap:8px}
   .instLink{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:800;font-size:16px;line-height:1.2;font-family:inherit}
   .instLink[hidden],.instHow[hidden]{display:none} .instLink svg{width:20px;height:20px;flex:none}
   #splashInst{margin-top:16px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(0,40,80,.4)}
@@ -386,7 +414,7 @@
 <!-- Panel gracza -->
 <div class="sheet" id="me" role="dialog" aria-modal="true" aria-label="Panel gracza"><div class="card"><button class="xClose" id="meX" aria-label="Zamknij panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
   <div id="meHead"></div>
-  <div id="meTabs" role="tablist"><button data-t="map" role="tab">Mapa</button><button data-t="album" role="tab">Album</button><button data-t="stick" role="tab">Naklejki</button><button data-t="set" role="tab">Ustawienia</button></div>
+  <div id="meTabs" role="tablist"><button data-t="map" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 L9 4.5 L15 6.5 L20 4.5 V17.5 L15 19.5 L9 17.5 L4 19.5 Z M9 4.5 V17.5 M15 6.5 V19.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Mapa</button><button data-t="album" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 H17 a2 2 0 0 1 2 2 V19.5 H7 a2 2 0 0 1 -2 -2 Z M5 17.5 a2 2 0 0 1 2 -2 H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Album</button><button data-t="stick" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 L14.6 9 L20.5 9.6 L16 13.6 L17.3 19.5 L12 16.5 L6.7 19.5 L8 13.6 L3.5 9.6 L9.4 9 Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Naklejki</button><button data-t="set" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 2.8 V5.2 M12 18.8 V21.2 M2.8 12 H5.2 M18.8 12 H21.2 M5.5 5.5 L7.2 7.2 M16.8 16.8 L18.5 18.5 M5.5 18.5 L7.2 16.8 M16.8 7.2 L18.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Ustawienia</button></div>
   <div id="meBody"></div>
 </div></div>
 <div class="sheet" id="who" role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="card"><button class="xClose" id="whoX" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
@@ -404,7 +432,8 @@
 <div class="sheet" id="pack" role="dialog" aria-modal="true" aria-labelledby="packT"><div class="card"><button class="xClose" id="packX" aria-label="Zamknij plecak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
   <h2 id="packT">Plecak</h2><p class="hint">Podpowiedzi zdobywasz za postępy w grze. Każdy gracz ma swój plecak.</p><div id="packList"></div></div></div>
 <div id="stickToast" aria-live="polite"></div>
-<button id="updBar" hidden>Jest nowa wersja gry! <b>Stuknij, żeby odświeżyć</b></button>
+<div id="updBar" class="vCard" role="alert" hidden><span class="vAv" id="updAv"></span><span class="vTx"><b>Nowa wersja gry!</b><span>Dynduś ma dla ciebie nowości.</span></span><button class="btn go" id="updGo">Włącz</button></div>
+<div id="newsCard" class="vCard" role="status" hidden><span class="vAv" id="newsAv"></span><span class="vTx"><b id="newsT"></b><span id="newsX"></span></span><button class="btn" id="newsOk">OK</button></div>
 <!-- Instrukcja w pigułce -->
 <div class="sheet" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="card">
   <h2 id="guideTitle">Jak grać?</h2>
@@ -1193,7 +1222,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.22.1';
+const VERSION = '0.23.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -1848,28 +1877,40 @@ $('splashGo').onclick = () => { $('splash').hidden = true; startAudioNow(); monk
 setTimeout(tryAutostart, 250);
 // PWA: praca offline i instalacja na telefonie (działa tylko z adresu https)
 // Wersja online: gra działa bez internetu, a nowa wersja (poprawka) instaluje się sama w tle.
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  const hadCtrl = !!navigator.serviceWorker.controller; let shown = false;
-  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => { swReg = reg;
-    const check = () => reg.update().catch(() => {});
-    setInterval(check, 30 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
-  }).catch(() => {});
-  // nowa wersja przejęła stronę w trakcie gry – zaproponuj odświeżenie (nie przerywamy poziomu na siłę)
-  // pasek tylko wtedy, gdy nowa wersja różni się od tej, która jest już na ekranie (strona mogła się wczytać od razu w nowej wersji)
-  navigator.serviceWorker.addEventListener('controllerchange', async () => { if (!hadCtrl || shown) return;
-    try { const t = await (await fetch('sw.js', { cache: 'no-store' })).text(); const m = t.match(/dyndaki-(\d+\.\d+\.\d+)/); if (m && m[1] === VERSION) return; } catch {}
-    shown = true; $('updBar').hidden = false; const m = $('updMsg'); if (m) m.textContent = 'Jest nowa wersja – stuknij zielony pasek na górze.'; });
-}
-// Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
-const NEWS = 'Mam nową ikonę i gram na całym ekranie!';
+// Wersja online: gra działa bez internetu. Aktualizacje sprawdza sama gra – pyta serwer o numer wersji (z pominięciem
+// pamięci podręcznej przeglądarki i serwera GitHub Pages), pobiera nową wersję w tle i dopiero wtedy proponuje odświeżenie.
 let swReg = null;
+const ONLINE = 'serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if (ONLINE && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => { swReg = reg; }).catch(() => {});
+const newerVer = (a, b) => { a = a.split('.').map(Number); b = b.split('.').map(Number); for (let k = 0; k < 3; k++) if (a[k] !== b[k]) return a[k] > b[k]; return false; };
+let updReady = null, updBusy = null;
+async function latestVer() { const r = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const m = (await r.text()).match(/dyndaki-(\d+\.\d+\.\d+)/); return m ? m[1] : null; }
+async function updCheck() {
+  if (!ONLINE) return 'off'; if (updReady) return 'ready'; if (updBusy) return updBusy;
+  return updBusy = (async () => { try {
+    const v = await latestVer(); if (!v || !newerVer(v, VERSION)) return 'none';
+    const m = $('updMsg'); if (m) m.textContent = `Pobieram wersję ${v}…`;
+    const r = await fetch('index.html?v=' + v, { cache: 'no-store' }); if (!r.ok) throw 0;
+    const txt = await r.clone().text(); if (!txt.includes(`VERSION = '${v}'`)) throw 0;
+    await (await caches.open('dyndaki-page')).put('./index.html', r);
+    if (swReg) swReg.update().catch(() => {});
+    updReady = v;
+    if (!$('splash').hidden) { location.reload(); return 'ready'; }   // gra jeszcze nie ruszyła – od razu nowa wersja
+    showCard('updBar'); return 'ready';
+  } catch { return 'err'; } finally { updBusy = null; } })();
+}
+if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
+// Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
+const NEWS = 'Wygodniejszy panel gracza, a nowe wersje gry włączysz jednym stuknięciem.';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
-  if (last && last !== VERSION) setTimeout(() => say(`Nowa wersja gry ${VERSION}! ${NEWS}`, 6500), 2500); })();
+  if (last && last !== VERSION) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').textContent = NEWS; showCard('newsCard'); setTimeout(() => hideCard('newsCard'), 9000); }, 2200); })();
+function showCard(id) { const c = $(id), av = c.querySelector('.vAv'); if (av && !av.innerHTML) av.innerHTML = avatarSVG('monkey'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('show'))); }
+function hideCard(id) { const c = $(id); c.classList.remove('show'); setTimeout(() => { c.hidden = true; }, 450); }
 async function checkUpdate() { const m = $('updMsg'); if (!m) return;
-  if (!swReg) { m.textContent = 'Aktualizacje działają w grze zainstalowanej z internetu.'; return; }
-  m.textContent = 'Sprawdzam…';
-  try { await swReg.update(); } catch { m.textContent = 'Brak internetu – spróbuj później.'; return; }
-  setTimeout(() => { if (!$('updBar').hidden) return; m.textContent = swReg.installing || swReg.waiting ? 'Pobieram nową wersję…' : `Masz najnowszą wersję (${VERSION}).`; }, 1500); }
+  if (!ONLINE) { m.textContent = 'Aktualizacje działają w grze zainstalowanej z internetu.'; return; }
+  m.textContent = 'Sprawdzam…'; const res = await updCheck();
+  m.textContent = res === 'ready' ? `Nowa wersja ${updReady} gotowa – stuknij „Włącz” na górze ekranu.` : res === 'none' ? `Masz najnowszą wersję (${VERSION}).` : 'Nie udało się połączyć – sprawdź internet i spróbuj jeszcze raz.'; }
 let installEvt = null;
 const isApp = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone === true;
 // przycisk „Zainstaluj” (ekran startowy, instrukcja „i”, Ustawienia): okno instalacji z Chrome albo instrukcja krok po kroku
@@ -2008,7 +2049,7 @@ function openMe(tab) { if (tab) meTab = tab; parentOpen = false; renderMe(); $('
 function closeMe() { $('me').classList.remove('show'); parentOpen = false; }
 function renderMe() {
   const p = me();
-  $('meHead').innerHTML = `<span class="av">${avatarSVG(p.av)}</span><div class="who"><b>${esc(p.name)}</b><small>${doneN()} z ${LEVELS.length} poziomów<br>${crowns()} ${crowns() === 1 ? 'korona' : (crowns() % 10 >= 2 && crowns() % 10 <= 4 && (crowns() % 100 < 10 || crowns() % 100 >= 20)) ? 'korony' : 'koron'}</small></div><button class="btn mini" id="meSwitch">Zmień gracza</button>`;
+  $('meHead').innerHTML = `<span class="av">${avatarSVG(p.av)}</span><div class="who"><b>${esc(p.name)}</b><div class="chipsRow"><span class="hc"><svg viewBox="-17 -17 34 34">${STAR}</svg>${doneN()}/${LEVELS.length}</span><span class="hc"><svg viewBox="-18 -16 36 32">${CROWN}</svg>${crowns()}</span></div></div><button class="swBtn" id="meSwitch" aria-label="Zmień gracza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 H18 L15 4 M17 17 H6 L9 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zmień</button>`;
   $('meSwitch').onclick = () => { closeMe(); openWho(true); };
   document.querySelectorAll('#meTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === meTab));
   const box = $('meBody');
@@ -2021,7 +2062,7 @@ function renderMe() {
 const CHAPTERS = [[0, 7, 'Nauka'], [8, 23, 'Goście w dżungli'], [24, 31, 'Wyższe piętra'], [32, 39, 'Odloty'], [40, 47, 'Wielka dżungla']];
 function mapHTML() {
   const b = store.get('best', {}), um = unlockedMax();
-  return `<p class="hint">Gwiazdka – poziom ułożony. Korona – ułożony w trybie Mistrz bez pomyłki.</p>` + CHAPTERS.map(([a, z, t]) => {
+  return `<div class="legend"><span><svg viewBox="-17 -17 34 34">${STAR}</svg>ułożony</span><span><svg viewBox="-18 -16 36 32">${CROWN}</svg>Mistrz bez pomyłki</span></div>` + CHAPTERS.map(([a, z, t]) => {
     let done = 0; for (let i = a; i <= z; i++) if (b[i]) done++;
     let s = `<h3>${t} <span>${done}/${z - a + 1}</span></h3><div class="lvGrid">`;
     for (let i = a; i <= z && i < LEVELS.length; i++) { const st = b[i] >= SCORE.blind ? 'crown' : b[i] ? 'done' : i <= um ? 'open' : 'lock';
@@ -2050,8 +2091,8 @@ function stickHTML() {
   const got = store.get('stickers', {}), n = Object.keys(got).length;
   const pk = pack();
   const st = [['Lupy w plecaku', pk.lupa], ['Pióra w plecaku', pk.pioro], ['Ułożone poziomy', `${doneN()}/${LEVELS.length}`], ['Korony', crowns()], ['Zebrane monety', total()], ['Banany dla Dyndusia', stat('bananas')], ['Dobre odpowiedzi w quizie', stat('quizOk')], ['Najdłuższa seria koron', stat('bestStreak')]];
-  return `<div class="stats">${st.map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join('')}</div><h3>Naklejki <span>${n}/${STICKERS.length}</span></h3>
-    <div class="stGrid">${STICKERS.map(s => `<div class="st${got[s.id] ? ' got' : ''}">${stickerSVG(s, !!got[s.id])}<b>${got[s.id] ? esc(s.name) : '???'}</b><small>${esc(s.desc)}</small></div>`).join('')}</div>`;
+  return `<h3 class="first">Statystyki</h3><div class="stats">${st.map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join('')}</div><h3>Naklejki <span>${n}/${STICKERS.length}</span></h3>
+    <div class="stGrid">${STICKERS.map(s => `<div class="st${got[s.id] ? ' got' : ''}">${stickerSVG(s, !!got[s.id])}${got[s.id] ? `<b>${esc(s.name)}</b>` : ''}<small>${esc(s.desc)}</small></div>`).join('')}</div>`;
 }
 // ---------- ustawienia ----------
 const VOL_BASE = { ...VOL };
@@ -2065,12 +2106,12 @@ function applyVol() {
 }
 function settingsHTML() {
   const v = volSet(), sl = (k, label) => `<label class="sl"><span>${label}</span><input type="range" min="0" max="100" step="5" value="${Math.round(v[k] * 100)}" data-vol="${k}" aria-label="${label}"><output>${Math.round(v[k] * 100)}%</output></label>`;
-  return `<h3>Dźwięk</h3>${sl('music', 'Muzyka')}${sl('fx', 'Efekty')}${sl('amb', 'Odgłosy dżungli')}
-    <h3>Wygoda</h3><label class="tg"><span>Mniej animacji<small>spokojniejszy ekran</small></span><input type="checkbox" id="setRM" ${store.get('rm', false) ? 'checked' : ''}><i></i></label>
+  return `<h3 class="first">Dźwięk</h3><div class="grp">${sl('music', 'Muzyka')}${sl('fx', 'Efekty')}${sl('amb', 'Odgłosy dżungli')}</div>
+    <h3>Wygoda</h3><div class="grp"><label class="tg"><span>Mniej animacji<small>spokojniejszy ekran</small></span><input type="checkbox" id="setRM" ${store.get('rm', false) ? 'checked' : ''}><i></i></label></div>
     ${canInstall() ? `<button class="btn parentBtn instBtn instLink" id="instApp" data-how="setHow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7 V14 M8.8 11 L12 14.2 L15.2 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zainstaluj grę na telefonie</button>
     <p class="hint instHow" id="setHow" hidden></p>` : ''}
     <button class="btn parentBtn" id="toParent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11 V8 a5 5 0 0 1 10 0 V11" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></svg>Strefa rodzica</button>
-    <h3>Wersja gry</h3><div class="updRow"><span>Zainstalowana: <b>${VERSION}</b></span><button class="btn mini" id="updChk">Sprawdź aktualizację</button></div><p class="hint" id="updMsg">Gra sama sprawdza nowe wersje i pokazuje zielony pasek, gdy jest aktualizacja.</p>`;
+    <h3>Wersja gry</h3><div class="grp"><div class="updRow"><span>Wersja <b>${VERSION}</b></span><button class="btn mini" id="updChk">Sprawdź</button></div><p class="hint" id="updMsg">Gra sama sprawdza nowe wersje i daje znać, gdy jest aktualizacja.</p></div>`;
 }
 // ---------- strefa rodzica ----------
 let gateAns = 0, gateThen = null;
@@ -2209,7 +2250,8 @@ function usePack(k) {
   if (placeOne()) { p.pioro--; store.set('pack', p); packUI(); say('Pióro tukana zawiesiło jeden owoc!', 2200); }
   else say('Wszystkie owoce już wiszą dobrze!', 2000);
 }
-$('updBar').onclick = () => location.reload();
+$('updGo').onclick = () => location.reload();
+$('newsOk').onclick = () => hideCard('newsCard');
 $('packBtn').onclick = openPack; $('packX').onclick = () => $('pack').classList.remove('show');
 $('pack').addEventListener('pointerdown', e => { if (e.target === $('pack')) $('pack').classList.remove('show'); });
 $('packList').addEventListener('click', e => { const b = e.target.closest('[data-use]'); if (b && !b.disabled) usePack(b.dataset.use); });
