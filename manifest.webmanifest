@@ -7,13 +7,9 @@
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
   "orientation": "portrait",
   "background_color": "#58B9EC",
-  "theme_color": "#2F8A4A",
+  "theme_color": "#58B9EC",
   "categories": [
     "games",
     "kids",
@@ -38,5 +34,9 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }
