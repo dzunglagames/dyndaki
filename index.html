@@ -22,7 +22,7 @@
   #bgsvg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
   header,#modes,#stage,footer{position:relative;z-index:1}
   .panel{background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;color:#fff;border:1px solid rgba(255,255,255,.25)}
-  header{width:100%;max-width:520px;display:grid;grid-template-columns:44px 44px 1fr auto;gap:6px;align-items:center;gap:8px;padding:10px 12px 0}
+  header{width:100%;max-width:520px;display:grid;grid-template-columns:44px 44px 1fr auto;gap:6px;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top) + var(--notch,0px)) 12px 0}
   .iconbtn{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:50%}
   .iconbtn svg{width:24px;height:24px}
   .sign{position:relative;padding:5px 30px 5px 8px;text-align:center;min-width:0;font-family:inherit;cursor:pointer;color:#fff}
@@ -73,6 +73,8 @@
   footer{align-items:center} footer .btn{height:60px;min-height:60px}
   footer .btn svg.ic{width:32px;height:32px;display:block;margin:auto;filter:drop-shadow(0 2px 0 rgba(0,40,80,.45))} #undo[aria-disabled="true"]{opacity:.45;filter:saturate(.4)}
   #release{white-space:nowrap}
+  #release .dots{display:inline-flex;gap:5px;align-items:center;height:20px} #release .dots i{width:9px;height:9px;border-radius:50%;background:#fff;animation:dotB .9s ease-in-out infinite} #release .dots i:nth-child(2){animation-delay:.15s} #release .dots i:nth-child(3){animation-delay:.3s}
+  @keyframes dotB{0%,100%{transform:translateY(2px);opacity:.6}50%{transform:translateY(-4px);opacity:1}}
   #packBtn{position:relative} #packBtn svg{width:32px;height:32px;display:block;margin:auto}
   #packBtn b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#FFD23F;color:#3D2200;font-size:13px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
   #packBtn.empty b{background:#DDE4E8;color:#7A8A92} #packBtn.glow{animation:packGlow 1.2s ease-in-out 3}
@@ -158,7 +160,7 @@
   #meHead{display:flex;align-items:center;gap:10px;padding-right:34px}
   #meHead .av,.pr .av{flex:none;width:52px;height:52px;border-radius:50%;background:#FFF1C9;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12);display:grid;place-items:center;overflow:hidden}
   #meHead .av svg,.pr .av svg,.pBtn .av svg{width:82%;height:82%}
-  #meHead .who{flex:1;min-width:0} #meHead .who b{display:block;font-size:19px;font-weight:900;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #meHead .who small{font-size:12.5px;font-weight:700;color:#5E6E76}
+  #meHead .who{flex:1;min-width:0} #meHead .who b{display:block;font-size:19px;font-weight:900;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #meHead .who small{display:block;font-size:12.5px;line-height:1.3;font-weight:700;color:#5E6E76} #meHead #meSwitch{flex:none;font-size:13.5px;padding:0 10px;min-height:40px;white-space:nowrap}
   .btn.mini{min-height:38px;font-size:14px;padding:0 12px;border-radius:14px;min-width:0}
   .btn.mini.red,.btn.red{background:linear-gradient(180deg,#F0644C,#C93A25);box-shadow:0 3px 0 #8E2414}
   #meTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 6px;background:#EEF3F5;border-radius:16px;padding:4px}
@@ -206,6 +208,7 @@
   #splash .instHow{margin:10px 0 0;max-width:320px;font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 0 rgba(0,40,80,.5)}
   #guideInst{width:100%;margin-top:10px;padding:12px;border-radius:16px;background:#E6F4EA;color:#1C5E28}
   #guide .instHow{margin:8px 2px 0;font-size:14.5px;line-height:1.4;text-align:center}
+  .updRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
   .instBtn{background:linear-gradient(180deg,#3FA453,#2E8B3E);box-shadow:0 4px 0 #1C5E28} #setHow{margin:8px 2px 0;font-size:14.5px;line-height:1.4}
   .plist{display:flex;flex-direction:column;gap:6px} .pr{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 8px;box-shadow:0 2px 0 #DDE5E8}
   .pr .av{width:40px;height:40px;border-width:2px} .pr b{flex:1;min-width:0;font-size:15px;font-weight:900;color:var(--ink)} .pr b small{font-weight:700;color:#3A9A2C;font-size:11.5px}
@@ -523,7 +526,7 @@ const SCORE = { live: 100, blind: 300, fail: 75, peek: 30, hint: 50, floor: 50 }
 
 // ---------- Pamięć ----------
 // Profile graczy: pierwszy gracz (p1) używa dawnych kluczy, kolejni mają przedrostek „p2.”, „p3.”…; ustawienia urządzenia są wspólne.
-const GLOBAL_KEYS = new Set(['profiles', 'cur', 'sound', 'music', 'vol', 'rm', 'limit', 'playDay', 'installNo']);
+const GLOBAL_KEYS = new Set(['profiles', 'cur', 'sound', 'music', 'vol', 'rm', 'limit', 'playDay', 'installNo', 'lastVer']);
 let PROF = 'p1'; try { PROF = JSON.parse(localStorage.getItem('rownowaga4.cur')) || 'p1'; } catch {}
 const skey = k => 'rownowaga4.' + (PROF === 'p1' || GLOBAL_KEYS.has(k) ? '' : PROF + '.') + k;
 const store = {
@@ -1185,7 +1188,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.20.0';
+const VERSION = '0.21.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -1397,7 +1400,7 @@ function updateUI() {
   $('mBlind').setAttribute('aria-label', `Tryb Mistrz, premia razy 3: układasz w ciemno, a potem puszczasz. Do ${SCORE.blind} monet, za każde krzywe puszczenie minus ${SCORE.fail}`);
   const all = Object.keys(place).length === L().pieces.length;
   $('release').hidden = !isBlind();
-  $('release').innerHTML = released ? 'Sprawdzam…' : `Puść<span class="pts"> · ${potential()}</span>`;
+  $('release').innerHTML = released ? '<span class="dots" aria-label="Sprawdzam"><i></i><i></i><i></i></span>' : `Puść<span class="pts"> · ${potential()}</span>`;
   $('release').setAttribute('aria-label', `Puść rzeźbę. Do zdobycia ${potential()} monet`);
   $('release').classList.toggle('pulse', isBlind() && !released && all && !won && !RM);
   announce(bubbleText());
@@ -1842,14 +1845,30 @@ setTimeout(tryAutostart, 250);
 // Wersja online: gra działa bez internetu, a nowa wersja (poprawka) instaluje się sama w tle.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const hadCtrl = !!navigator.serviceWorker.controller; let shown = false;
-  navigator.serviceWorker.register('sw.js').then(reg => {
+  navigator.serviceWorker.register('sw.js').then(reg => { swReg = reg;
     const check = () => reg.update().catch(() => {});
     setInterval(check, 30 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
   }).catch(() => {});
   // nowa wersja przejęła stronę w trakcie gry – zaproponuj odświeżenie (nie przerywamy poziomu na siłę)
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadCtrl || shown) return; shown = true; $('updBar').hidden = false; });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadCtrl || shown) return; shown = true; $('updBar').hidden = false; const m = $('updMsg'); if (m) m.textContent = 'Jest nowa wersja – stuknij zielony pasek na górze.'; });
 }
+// Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
+const NEWS = 'Mam nową ikonę, a w Ustawieniach możesz sprawdzić aktualizacje.';
+let swReg = null;
+(() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
+  if (last && last !== VERSION) setTimeout(() => say(`Nowa wersja gry ${VERSION}! ${NEWS}`, 6500), 2500); })();
+async function checkUpdate() { const m = $('updMsg'); if (!m) return;
+  if (!swReg) { m.textContent = 'Aktualizacje działają w grze zainstalowanej z internetu.'; return; }
+  m.textContent = 'Sprawdzam…';
+  try { await swReg.update(); } catch { m.textContent = 'Brak internetu – spróbuj później.'; return; }
+  setTimeout(() => { if (!$('updBar').hidden) return; m.textContent = swReg.installing || swReg.waiting ? 'Pobieram nową wersję…' : `Masz najnowszą wersję (${VERSION}).`; }, 1500); }
 let installEvt = null;
+// zainstalowana gra na pełnym ekranie: nie chowaj paska z tytułem pod aparatem (gdy telefon nie podaje wcięcia ekranu – zapas 32 px)
+function notchFix() { const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top);visibility:hidden'; document.body.appendChild(pr);
+  const inset = pr.getBoundingClientRect().height; pr.remove();
+  const full = matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement;
+  document.documentElement.style.setProperty('--notch', full && inset < 1 ? '32px' : '0px'); }
+notchFix(); addEventListener('resize', notchFix);
 const isApp = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone === true;
 // przycisk „Zainstaluj” (ekran startowy, instrukcja „i”, Ustawienia): okno instalacji z Chrome albo instrukcja krok po kroku
 const canInstall = () => !isApp() && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname);
@@ -1987,7 +2006,7 @@ function openMe(tab) { if (tab) meTab = tab; parentOpen = false; renderMe(); $('
 function closeMe() { $('me').classList.remove('show'); parentOpen = false; }
 function renderMe() {
   const p = me();
-  $('meHead').innerHTML = `<span class="av">${avatarSVG(p.av)}</span><div class="who"><b>${esc(p.name)}</b><small>${doneN()} z ${LEVELS.length} poziomów · ${crowns()} ${crowns() === 1 ? 'korona' : (crowns() % 10 >= 2 && crowns() % 10 <= 4 && (crowns() % 100 < 10 || crowns() % 100 >= 20)) ? 'korony' : 'koron'}</small></div><button class="btn mini" id="meSwitch">Zmień gracza</button>`;
+  $('meHead').innerHTML = `<span class="av">${avatarSVG(p.av)}</span><div class="who"><b>${esc(p.name)}</b><small>${doneN()} z ${LEVELS.length} poziomów<br>${crowns()} ${crowns() === 1 ? 'korona' : (crowns() % 10 >= 2 && crowns() % 10 <= 4 && (crowns() % 100 < 10 || crowns() % 100 >= 20)) ? 'korony' : 'koron'}</small></div><button class="btn mini" id="meSwitch">Zmień gracza</button>`;
   $('meSwitch').onclick = () => { closeMe(); openWho(true); };
   document.querySelectorAll('#meTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === meTab));
   const box = $('meBody');
@@ -2049,7 +2068,7 @@ function settingsHTML() {
     ${canInstall() ? `<button class="btn parentBtn instBtn instLink" id="instApp" data-how="setHow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7 V14 M8.8 11 L12 14.2 L15.2 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zainstaluj grę na telefonie</button>
     <p class="hint instHow" id="setHow" hidden></p>` : ''}
     <button class="btn parentBtn" id="toParent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11 V8 a5 5 0 0 1 10 0 V11" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></svg>Strefa rodzica</button>
-    <p class="ver">wersja ${VERSION}</p>`;
+    <h3>Wersja gry</h3><div class="updRow"><span>Zainstalowana: <b>${VERSION}</b></span><button class="btn mini" id="updChk">Sprawdź aktualizację</button></div><p class="hint" id="updMsg">Gra sama sprawdza nowe wersje i pokazuje zielony pasek, gdy jest aktualizacja.</p>`;
 }
 // ---------- strefa rodzica ----------
 let gateAns = 0, gateThen = null;
@@ -2127,6 +2146,7 @@ function wireMe() {
   body.querySelectorAll('[data-al]').forEach(b => b.onclick = () => { albumCat = b.dataset.al; renderMe(); });
   body.querySelectorAll('[data-vol]').forEach(r => r.oninput = () => { const v = volSet(); v[r.dataset.vol] = r.value / 100; store.set('vol', v); r.nextElementSibling.textContent = r.value + '%'; applyVol(); if (r.dataset.vol === 'fx') sfx('pick'); });
   const rm = $('setRM'); if (rm) rm.onchange = () => { store.set('rm', rm.checked); RM = MQ_RM || rm.checked; document.documentElement.classList.toggle('rm', RM); };
+  const uc = $('updChk'); if (uc) uc.onclick = checkUpdate;
   const ia = $('instApp'); if (ia) ia.onclick = () => doInstall(ia);
   const tp = $('toParent'); if (tp) tp.onclick = () => openGate(() => { parentOpen = true; renderMe(); });
   const pc = $('parentClose'); if (pc) pc.onclick = () => { parentOpen = false; renderMe(); };
