@@ -158,6 +158,9 @@
   .pk .btn{min-height:44px;font-size:15px;padding:0 14px;margin-top:6px} .pk .btn[disabled]{opacity:.45;filter:saturate(.3)}
   #me{z-index:9} #who{z-index:10} #gate{z-index:30} #imp{z-index:30}
   #me .card,#who .card{position:relative;max-height:calc(100dvh - 24px);overflow-y:auto;padding-top:12px}
+  /* panel gracza: stała wysokość – zakładki nie uciekają spod palca; przewija się tylko treść */
+  #me .card{height:min(calc(100dvh - 24px - env(safe-area-inset-top)), 760px);display:flex;flex-direction:column;overflow:hidden}
+  #me #meHead,#me #meTabs{flex:none} #me #meBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 8px}
   #meHead{display:flex;align-items:center;gap:10px;padding-right:34px}
   #meHead .av,.pr .av{flex:none;width:52px;height:52px;border-radius:50%;background:#FFF1C9;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12);display:grid;place-items:center;overflow:hidden}
   #meHead .av svg,.pr .av svg,.pBtn .av svg{width:82%;height:82%}
@@ -1190,7 +1193,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.22.0';
+const VERSION = '0.22.1';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -2001,7 +2004,7 @@ function showStickerToast() {
 // ---------- przycisk gracza i panel ----------
 function meBtnUI() { const b = $('meBtn'); if (!b) return; const p = me(); b.innerHTML = avatarSVG(p.av) + ((store.get('stickNew', 0) || 0) > 0 ? '<i class="dot"></i>' : ''); b.setAttribute('aria-label', `Panel gracza: ${p.name}`); }
 let meTab = 'map', parentOpen = false;
-function openMe(tab) { if (tab) meTab = tab; parentOpen = false; renderMe(); $('me').classList.add('show'); requestAnimationFrame(() => { $('me').querySelector('.card').scrollTop = 0; }); }
+function openMe(tab) { if (tab) meTab = tab; parentOpen = false; renderMe(); $('me').classList.add('show'); requestAnimationFrame(() => { $('meBody').scrollTop = 0; }); }
 function closeMe() { $('me').classList.remove('show'); parentOpen = false; }
 function renderMe() {
   const p = me();
@@ -2214,7 +2217,7 @@ $('packList').addEventListener('click', e => { const b = e.target.closest('[data
   profiles(); meBtnUI(); applyVol(); packUI(); setTimeout(grantPack, 1200); document.documentElement.classList.toggle('rm', RM);
   $('meBtn').onclick = () => openMe();
   $('meX').onclick = closeMe; $('me').addEventListener('pointerdown', e => { if (e.target === $('me')) closeMe(); });
-  document.querySelectorAll('#meTabs button').forEach(b => b.onclick = () => { meTab = b.dataset.t; parentOpen = false; renderMe(); });
+  document.querySelectorAll('#meTabs button').forEach(b => b.onclick = () => { meTab = b.dataset.t; parentOpen = false; renderMe(); $('meBody').scrollTop = 0; });
   $('gateGo').onclick = gateOk; $('gateIn').addEventListener('keydown', e => { if (e.key === 'Enter') gateOk(); }); $('gateNo').onclick = () => $('gate').classList.remove('show');
   $('whoList').addEventListener('click', e => { const b = e.target.closest('.pBtn'); if (!b) return; if (b.id === 'whoAdd') { newAv = AVATARS.find(a => !profiles().some(p => p.av === a)) || 'toucan'; whoNewUI(); $('whoName').value = ''; $('whoNew').hidden = false; $('whoName').focus(); return; }
     try { sessionStorage.setItem('dyn_picked', '1'); } catch {} if (b.dataset.p === PROF) { $('who').classList.remove('show'); return; } switchProfile(b.dataset.p); });
