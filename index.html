@@ -155,6 +155,10 @@
   .vCard .vAv{flex:none;width:52px;height:52px;border-radius:50%;background:#FFF1C9;display:grid;place-items:center;overflow:hidden} .vCard .vAv svg{width:84%;height:84%}
   .vCard .vTx{flex:1;min-width:0} .vCard .vTx b{display:block;font-size:18px;font-weight:900;line-height:1.15} .vCard .vTx span{display:block;font-size:14.5px;font-weight:700;color:#3D4E56;line-height:1.3;margin-top:3px}
   .vCard .btn{flex:none;min-height:48px;font-size:16px;padding:0 16px}
+  .vCard.nCard{flex-direction:column;align-items:stretch;gap:10px;padding:16px 16px 14px}
+  .nCard .nTop{display:flex;align-items:center;gap:12px} .nCard .nTop b{flex:1;font-size:19px;font-weight:900;line-height:1.2}
+  .nCard ul{margin:0;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto} .nCard li{position:relative;padding-left:24px;font-size:16px;font-weight:700;line-height:1.4;color:#2F3E46;text-align:left} .nCard li::before{content:'';position:absolute;left:4px;top:7px;width:10px;height:10px;border-radius:50%;background:#3FA453}
+  .nCard .btn{width:100%;margin-top:4px}
   #pack{z-index:12} #pack .card{position:relative;text-align:center} #pack h2{margin:4px 0 2px} #pack .hint{font-size:13px;font-weight:600;color:#5E6E76;margin:0 8px 10px}
   .pk{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:10px;margin-bottom:8px;box-shadow:0 3px 0 #DDE5E8}
   .pk .ic{width:64px;height:64px;border-radius:50%;background:#FFF1C9;display:grid;place-items:center} .pk .ic svg{width:80%;height:80%}
@@ -274,6 +278,20 @@
   .hav{width:52px;height:52px;border-radius:50%;background:#FFF1C9;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.18);display:grid;place-items:center;overflow:hidden;animation:hBob 2.4s ease-in-out infinite} .hav svg{width:84%;height:84%}
   @keyframes hBob{50%{transform:translateY(-4px)}} html.rm .hav{animation:none}
   .hb{background:var(--ink);color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  /* ---- mapa: dżungla (0.26.0) ---- */
+  .path{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%2740%27%20viewBox%3D%270%200%20120%2040%27%3E%3Cg%20stroke%3D%27%232E7D3E%27%20stroke-width%3D%271.2%27%3E%3Cpath%20d%3D%27M0%200%20C10%2022%2030%2030%2040%2014%20C30%208%2018%202%200%200Z%27%20fill%3D%27%233FA453%27/%3E%3Cpath%20d%3D%27M30%200%20C40%2026%2062%2032%2070%2012%20C58%206%2046%200%2030%200Z%27%20fill%3D%27%234DB85A%27/%3E%3Cpath%20d%3D%27M62%200%20C68%2020%2088%2028%2098%2016%20C88%206%2076%200%2062%200Z%27%20fill%3D%27%232E9E48%27/%3E%3Cpath%20d%3D%27M92%200%20C100%2024%20118%2030%20120%2012%20C112%204%20104%200%2092%200Z%27%20fill%3D%27%235DBB4A%27/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 40px repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2760%27%20height%3D%2722%27%20viewBox%3D%270%200%2060%2022%27%3E%3Cpath%20d%3D%27M0%2022%20L4%208%20L8%2022%20L12%204%20L16%2022%20L22%2010%20L26%2022%20L32%202%20L36%2022%20L42%209%20L46%2022%20L52%205%20L56%2022%20L60%2012%20L60%2022Z%27%20fill%3D%27%237CC96A%27/%3E%3C/svg%3E") 0 100%/60px 22px repeat-x,radial-gradient(circle at 20% 15%,rgba(255,255,255,.5),transparent 40%),linear-gradient(180deg,#E3F5D6,#CDEBBB);border-radius:0 0 22px 22px;margin:-6px 0 0;padding-top:6px;overflow:hidden;box-shadow:inset 0 -6px 0 rgba(46,125,62,.12)}
+  .liana{position:absolute;top:0;width:24px;z-index:0;pointer-events:none} .liana{top:14px} .liana.l{left:6px;height:150px} .liana.r{right:8px;height:110px}
+  .prop{position:absolute;transform:translateX(-50%);pointer-events:none;z-index:0;filter:drop-shadow(0 3px 2px rgba(30,80,40,.18))} .prop.L{left:13%} .prop.R{left:87%}
+  .prop.dim{filter:grayscale(.55) opacity(.55)}
+  .p-palm svg{width:78px;height:108px;margin-top:-10px} .p-bush svg,.p-flower svg{width:86px;height:54px;margin-top:36px}
+  .p-fruit .vf{display:flex;flex-direction:column;align-items:center} .p-fruit .vfl{width:12px;height:40px} .p-fruit .vf > svg:last-child{width:56px;height:56px;margin-top:-6px;animation:vfSw 3s ease-in-out infinite;transform-origin:50% -30px}
+  @keyframes vfSw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .p-critter .pc{display:grid;place-items:center;width:74px;height:74px;margin-top:10px} .p-critter .pc svg{width:70px;height:70px;animation:hBob 2.8s ease-in-out infinite}
+  html.rm .p-fruit .vf > svg:last-child,html.rm .p-critter .pc svg{animation:none}
+  .nodeW{z-index:1}
+  .here{top:-34px;flex-direction:column} .here.l{right:calc(100% - 6px)} .here.r{left:calc(100% - 6px)}
+  .hmk{width:104px;height:108px;animation:hJump 1.6s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.2))} @keyframes hJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-3deg)}60%{transform:translateY(-8px) rotate(3deg)}} html.rm .hmk{animation:none}
+  .hb{position:relative;font-size:14px;padding:6px 12px;background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.18);margin-bottom:2px} .hb::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
   /* ---- strefa rodzica (0.24.0) ---- */
   .pzTop{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#5A6B73,#3B4A51);color:#fff}
   .pzTop b{display:block;font-size:18px;font-weight:900} .pzTop small{display:block;font-size:12.5px;font-weight:700;opacity:.8} .pzTop > div{flex:1}
@@ -315,7 +333,11 @@
   #whoAvs button{border:0;border-radius:50%;aspect-ratio:1;background:#FFF1C9;padding:12%;cursor:pointer;display:grid;place-items:center;overflow:hidden} #whoAvs button[aria-pressed="true"]{box-shadow:0 0 0 3px #3A9A2C} #whoAvs svg{width:100%;height:100%}
   #whoOk{width:100%}
   #gate .card,#imp .card{text-align:center} #gateQ{font-size:34px;font-weight:900;color:var(--ink);margin:6px 0}
-  #gateIn{width:140px;text-align:center;border-radius:14px;border:2px solid #D5DEE2;padding:10px;font:900 26px inherit;font-family:inherit}
+  #gateIn{width:140px;text-align:center;border-radius:14px;border:2px solid #D5DEE2;padding:10px;font-weight:900;font-size:26px;font-family:inherit}
+  /* okna z polem do wpisania – u góry ekranu, żeby klawiatura telefonu ich nie zasłaniała */
+  #gate{align-items:flex-start}
+  #gate .card{margin:calc(max(14px, env(safe-area-inset-top)) + 8px) 10px 0;transform:translateY(-40px)}
+  #gate.show .card{transform:translateY(0)}
   .row2{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
   #sleep{position:fixed;inset:0;z-index:25;display:none;place-items:center;background:radial-gradient(circle at 50% 30%,#2B3F66,#141E36);color:#fff;text-align:center;padding:20px}
   #sleep.show{display:grid} #sleep .in{max-width:340px} #sleep svg{width:min(300px,82vw);height:auto;overflow:visible}
@@ -493,7 +515,7 @@
   <h2 id="packT">Plecak</h2><p class="hint">Podpowiedzi zdobywasz za postępy w grze. Każdy gracz ma swój plecak.</p><div id="packList"></div></div></div>
 <div id="stickToast" aria-live="polite"></div>
 <div id="updBar" class="vCard" role="alert" hidden><span class="vAv" id="updAv"></span><span class="vTx"><b>Nowa wersja gry!</b><span>Dynduś ma dla ciebie nowości.</span></span><button class="btn go" id="updGo">Włącz</button></div>
-<div id="newsCard" class="vCard" role="status" hidden><span class="vAv" id="newsAv"></span><span class="vTx"><b id="newsT"></b><span id="newsX"></span></span><button class="btn" id="newsOk">OK</button></div>
+<div id="newsCard" class="vCard nCard" role="dialog" aria-modal="false" aria-labelledby="newsT" hidden><div class="nTop"><span class="vAv" id="newsAv"></span><b id="newsT"></b></div><ul id="newsX"></ul><button class="btn go" id="newsOk">Super, dzięki!</button></div>
 <!-- Instrukcja w pigułce -->
 <div class="sheet" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="card">
   <h2 id="guideTitle">Jak grać?</h2>
@@ -1298,7 +1320,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.25.0';
+const VERSION = '0.27.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -1588,6 +1610,66 @@ const JOKES = [
   ['Który owoc dobrze pływa?', 'Arbuz – ma w sobie tyle wody, że czuje się jak w domu!'],
   ['Dlaczego słonie mają taką dobrą pamięć?', 'Bo nie mają gdzie schować ściągawek!'],
   ['Co robi małpa, gdy zgubi banana?', 'Szuka go… a potem udaje, że od początku jadła jabłko!'],
+  ["Co mówi bambus po treningu?", "Ale się dziś nagiąłem!"],
+  ["Co mówi przechylony bambus?", "Ej, kto tu tyle waży?!"],
+  ["Dlaczego owoce na bambusie nigdy się nie kłócą?", "Bo muszą trzymać równowagę!"],
+  ["Dlaczego tukan oblał egzamin z wyważania?", "Bo ważył 2, a myślał, że 1!"],
+  ["Ile to jest dwa plus dwa?", "Cztery banany! Ja liczę tylko w bananach."],
+  ["Co mówi kalkulator do kalkulatora?", "Możesz na mnie liczyć!"],
+  ["Co mówi zero do ósemki?", "Ładny pasek!"],
+  ["Co mówi ołówek do gumki?", "Dzięki, że zawsze poprawiasz moje błędy!"],
+  ["Dlaczego słońce nie chodzi do szkoły?", "Bo i tak wszystko jest dla niego jasne!"],
+  ["Dlaczego komputer poszedł do lekarza?", "Bo złapał wirusa!"],
+  ["Co mówi małpa, kiedy wejdzie na najwyższe drzewo?", "Ale stąd widać banany!"],
+  ["Co robi tukan w bibliotece?", "Wtyka dziób w każdą książkę!"],
+  ["Dlaczego leniwiec nigdy nie dostał mandatu za szybką jazdę?", "Bo wyprzedzają go nawet ślimaki!"],
+  ["Dlaczego leniwiec zabrał do szkoły drabinę?", "Bo chciał iść do wyższej klasy!"],
+  ["Czy leniwiec odpisuje na wiadomości?", "Tak! Tylko… w przyszłym tygodniu."],
+  ["Co mówi motyl do gąsienicy?", "Nie martw się, ja też kiedyś tylko pełzałem!"],
+  ["Ile butów kupuje gąsienica na zimę?", "Wszystkie, jakie są w sklepie!"],
+  ["Jak się nazywa motyl bez skrzydeł?", "Gąsienica w przebraniu!"],
+  ["Co powiedział ananas u fryzjera?", "Tylko proszę nie ruszać korony!"],
+  ["Dlaczego kokos chodzi na siłownię?", "Żeby mieć najtwardszą skorupę w dżungli!"],
+  ["Co mówi kokos przed skokiem z palmy?", "Uwaga, lecę! Zróbcie miejsce!"],
+  ["Dlaczego banany smarują się kremem z filtrem?", "Bo bez kremu schodzi im cała skórka!"],
+  ["Dlaczego banan poszedł do lekarza?", "Bo źle się czuł… i cały był w plamki!"],
+  ["Dlaczego Dynduś obrał banana przed snem?", "Żeby mieć słodkie sny!"],
+  ["Dlaczego słoń ma trąbę?", "Bo z kieszeni wszystko by mu wypadało!"],
+  ["Dlaczego słonie nie jeżdżą na rowerach?", "Bo nie mają kciuka do dzwonka!"],
+  ["Co mówi wąż na powitanie?", "Sssssiema!"],
+  ["Dlaczego węże nie grają w karty?", "Bo przy każdej przegranej tak syczą, że nikt nie chce z nimi grać!"],
+  ["Jak papuga zamawia pizzę?", "Pizza! Pizza! Pizza! Pizza! …i przywieźli jej cztery."],
+  ["Co powstanie, gdy skrzyżujesz papugę z leniwcem?", "Papuga, która mówi… bardzo… bardzo… powoli…"],
+  ["Jaki jest ulubiony napój żaby?", "Kumpot!"],
+  ["Dlaczego żaba jest zawsze zadowolona?", "Bo zjada wszystko, co jej przeszkadza!"],
+  ["Co mówi nietoperz, kiedy wisi do góry nogami?", "Albo świat stanął na głowie, albo ja!"],
+  ["Co mówi ślimak, który jedzie na żółwiu?", "Juhuuu! Ale pęd!"],
+  ["Co mówi żółw, kiedy wygra wyścig?", "Nareszcie! Wystartowałem w zeszłym roku!"],
+  ["Dlaczego ślimak nosi dom na plecach?", "Bo nie ufa hotelom!"],
+  ["Co mówi mama kangurzyca, kiedy pada deszcz?", "Dzieci, dziś bawimy się w domu!"],
+  ["Dlaczego kangury mają kieszenie?", "Żeby mieć gdzie schować drugie śniadanie… i dzidziusia!"],
+  ["Co mówi pszczoła, kiedy wraca do domu?", "Ul-ala, ale się nalatałam!"],
+  ["Dlaczego pszczoły brzęczą?", "Bo nie znają słów piosenki!"],
+  ["Jakie zwierzę skacze wyżej niż dom?", "Każde! Dom w ogóle nie skacze."],
+  ["Co ma cztery nogi i nie umie chodzić?", "Stół! A ty myślałeś, że leniwiec?"],
+  ["Co mówi jeż, gdy przytuli kaktusa?", "Mamo, to ty?"],
+  ["Dlaczego ryby mieszkają w słonej wodzie?", "Bo w pieprzowej by kichały!"],
+  ["Co mówi sowa, gdy usłyszy kawał?", "Hu-hu-ha-ha!"],
+  ["Pani pyta Jasia: – Ile nóg ma pająk?", "– Za dużo, proszę pani!"],
+  ["Ile małpek trzeba, żeby wkręcić żarówkę?", "Jedną. Reszta je banany i kibicuje!"],
+  ["Dlaczego Dynduś nosi okulary?", "Żeby lepiej liczyć kropki na owocach!"],
+  ["Co mówi liść jesienią?", "No to spadam!"],
+  ["Dlaczego drzewa nie chodzą do kina?", "Bo za mocno zapuściły korzenie w domu!"],
+  ["Jak się nazywa dinozaur, który dużo śpi?", "Dinochrap!"],
+  ["Co mówi jeden ząb do drugiego?", "Trzymajmy się razem, idzie szczoteczka!"],
+  ["Co robi chmura, kiedy jest jej bardzo wesoło?", "Pada… ze śmiechu!"],
+  ["Dlaczego pomidor się zaczerwienił?", "Bo zobaczył, jak sałata się rozbiera!"],
+  ["Dlaczego bałwan nie lubi marchewek?", "Bo zawsze mu ktoś zjada nos!"],
+  ["Co mówi lodówka do bananów?", "Do mnie nie wchodzicie, bo zrobicie się czarne ze złości!"],
+  ["Dlaczego goryl ma takie duże nozdrza?", "Bo ma bardzo duże palce!"],
+  ["Co robi papuga, kiedy jest smutna?", "Powtarza sobie wesołe kawały!"],
+  ["Dlaczego krokodyl zawsze się uśmiecha?", "Bo każdego dnia ćwiczy przed lustrem w rzece!"],
+  ["Jak nazywa się małpa, która zjada wszystkie banany?", "Dynduś! Ale ciii, nikomu nie mów."],
 ];
 const FACTS = [
   ['Bananowiec to nie drzewo!', 'To olbrzymie ziele. Jego „pień” to zwinięte liście, a nie drewno.'],
@@ -1634,6 +1716,82 @@ const FACTS = [
   ['Największy gryzoń', 'Kapibara to największy gryzoń świata – i uwielbia kąpiele.'],
   ['Las robi deszcz', 'Drzewa lasu deszczowego oddają tyle wody, że same tworzą część swoich chmur.'],
   ['Mała dżungla, dużo życia', 'Lasy deszczowe zajmują mały kawałek Ziemi, a mieszka w nich ponad połowa gatunków roślin i zwierząt.'],
+  ["Huśtawka to dźwignia", "Lżejsze dziecko siada dalej od środka i równoważy cięższe. Tak samo działają bambusy w Dyndakach!"],
+  ["Punkt podparcia", "Grecki uczony Archimedes podobno powiedział: „Dajcie mi punkt podparcia, a poruszę Ziemię”."],
+  ["Linoskoczek z drągiem", "Długi drąg pomaga linoskoczkowi utrzymać równowagę – trudniej go przechylić."],
+  ["Równowaga mieszka w uchu", "W uchu wewnętrznym masz maleńkie kanaliki z płynem. Dzięki nim czujesz, czy stoisz prosto."],
+  ["Skąd zawroty głowy?", "Po kręceniu się płyn w uchu dalej wiruje, a mózg myśli, że wciąż się obracasz."],
+  ["Waga sprzed tysięcy lat", "Już w starożytnym Egipcie ważono rzeczy na belce z dwiema szalkami – zupełnie jak bambus z owocami."],
+  ["Wiszące rzeźby", "Rzeźby z belek wiszących na sznurkach wymyślił artysta Alexander Calder. Nazywa się je mobilami."],
+  ["Środek ciężkości", "Każdą rzecz da się podeprzeć w jednym punkcie tak, żeby się nie przechyliła. To jej środek ciężkości."],
+  ["Wańka-wstańka", "Ta zabawka ma bardzo ciężki spód, dlatego zawsze wraca do pionu."],
+  ["Krzywa wieża w Pizie", "Przechyla się od setek lat, ale stoi, bo jej środek ciężkości wciąż jest nad podstawą."],
+  ["Rower trzyma pion", "Kiedy jedziesz, małe ruchy kierownicą ciągle poprawiają równowagę. Na stojącym rowerze to dużo trudniejsze!"],
+  ["Bambus na Księżycu", "Na Księżycu wszystko waży około sześć razy mniej. Ale bambus wyważony na Ziemi byłby wyważony i tam!"],
+  ["Flaming na jednej nodze", "Flamingi potrafią spać, stojąc na jednej nodze – i się nie przewracają."],
+  ["Ogon do balansowania", "Małpy i wiewiórki używają ogona jak linoskoczek drąga, żeby nie spaść z gałęzi."],
+  ["Kot obraca się w locie", "Spadający kot najpierw obraca przód ciała, potem tył – i ląduje na łapach. Ale z wysoka i tak może się zranić!"],
+  ["Jaguar pływak", "Jaguary, inaczej niż wiele kotów, lubią wodę i świetnie pływają."],
+  ["Najcięższy wąż", "Anakonda zielona to najcięższy wąż świata – może ważyć tyle co dorosły człowiek, a nawet więcej."],
+  ["Pirania nie jest taka groźna", "Piranie jedzą głównie ryby, owady, a niektóre nawet nasiona i owoce. Ludzi atakują bardzo rzadko."],
+  ["Ryby ogrodniczki", "W Amazonii żyją ryby, które zjadają owoce spadające do wody i rozsiewają ich nasiona."],
+  ["Motyl smakuje nogami", "Motyle mają czujniki smaku na nogach. Stają na liściu i od razu wiedzą, czy jest smaczny."],
+  ["Niebieski bez farby", "Skrzydła motyla morpho nie mają niebieskiej farby. Błyszczą, bo maleńkie łuski tak odbijają światło."],
+  ["Wielka przemiana", "W poczwarce ciało gąsienicy prawie całe się rozpuszcza i buduje od nowa – jako motyl."],
+  ["Gąsienica ma 12 oczek", "Gąsienica ma po sześć maleńkich oczek z każdej strony głowy, ale widzi tylko światło i cień."],
+  ["Ile palców ma leniwiec?", "Są leniwce dwupalczaste i trójpalczaste – liczy się palce przednich łap."],
+  ["Głowa jak sowa", "Leniwiec trójpalczasty potrafi obrócić głowę bardzo daleko – prawie do tyłu."],
+  ["Obiad na miesiąc", "Leniwiec trawi zjedzone liście nawet przez kilka tygodni."],
+  ["Tukan żongler", "Tukan chwyta owoc końcem dzioba, podrzuca go i łapie gardłem."],
+  ["Papugi mają imiona", "Młode papużki dostają od rodziców własny dźwięk – coś jak imię, na które potem reagują."],
+  ["Papugi żyją długo", "Duże papugi ary mogą żyć ponad 50 lat."],
+  ["Nietoperze sadzą las", "Nietoperze jedzące owoce roznoszą nasiona i pomagają rosnąć nowym drzewom."],
+  ["Widzieć uszami", "Wiele nietoperzy wydaje bardzo wysokie piski i słucha echa. Tak znajdują drogę w ciemności."],
+  ["Żaba – pająk", "Rzekotki mają na palcach przylgi i chodzą po śliskich liściach jak po suficie."],
+  ["Żaba pije skórą", "Żaby prawie nie piją ustami – wodę wchłaniają przez skórę."],
+  ["Oczy na wieżyczkach", "Każde oko kameleona obraca się osobno, więc może patrzeć w dwie strony naraz."],
+  ["Okapi – zagadka dżungli", "Okapi ma paski jak zebra, a jest krewnym żyrafy. Żyje w afrykańskiej dżungli."],
+  ["Mycie uszu językiem", "Okapi ma tak długi język, że potrafi nim umyć sobie uszy!"],
+  ["Tapir z trąbką", "Tapir ma krótką, ruchomą trąbkę, którą zrywa liście i owoce."],
+  ["Słoń z lasu", "W afrykańskich lasach deszczowych żyją słonie leśne – mniejsze od słoni z sawanny."],
+  ["Codziennie nowe łóżko", "Goryle co wieczór budują sobie nowe gniazdo z liści i gałęzi."],
+  ["Odciski palców", "Goryle i szympansy mają na palcach odciski, tak samo jak ludzie."],
+  ["Szkoła u mamy", "Mały orangutan zostaje z mamą nawet 7–8 lat. Uczy się, co jeść i jak budować gniazda."],
+  ["Most z mrówek", "Mrówki wędrowne łączą się ciałami w mosty, po których przechodzi cała kolonia."],
+  ["Świecące grzyby", "W niektórych lasach rosną grzyby, które w nocy delikatnie świecą na zielono."],
+  ["Liść jak tratwa", "Lilia wiktoria z Amazonii ma okrągłe liście szerokie na ponad dwa metry."],
+  ["Największy kwiat", "Raflezja ma największy pojedynczy kwiat świata – szeroki prawie na metr. I pachnie… bardzo brzydko!"],
+  ["Dżungla ma piętra", "Las deszczowy ma piętra: dno lasu, podszyt, korony drzew i olbrzymy wystające ponad wszystko."],
+  ["Ciemno na dole", "Na dno gęstej dżungli dociera tylko mała część światła słonecznego – reszta zostaje w koronach drzew."],
+  ["Liście z dzióbkiem", "Liście w dżungli często mają szpiczaste końce, żeby deszcz szybko z nich spływał."],
+  ["Figowiec dusiciel", "Ten figowiec zaczyna rosnąć wysoko na innym drzewie i oplata je korzeniami aż do ziemi."],
+  ["Najdłuższe liany", "Niektóre liany pną się po drzewach do światła i mają ponad sto metrów długości."],
+  ["Bambus kwitnie rzadko", "Niektóre bambusy kwitną raz na kilkadziesiąt lat – i wtedy wszystkie naraz."],
+  ["Owocowa rodzinka", "Mango, nerkowiec i pistacja to rośliny z jednej rodziny."],
+  ["Orzech pod jabłkiem", "Orzech nerkowca wisi pod owocem nazywanym jabłkiem nerkowca."],
+  ["Kiwi z Chin", "Kiwi pochodzi z Chin. Nazwę dostało w Nowej Zelandii – od włochatego ptaka kiwi."],
+  ["Awokado to jagoda", "Awokado to owoc, a dokładniej jagoda z jedną wielką pestką."],
+  ["Pomidor to owoc", "Botanicy mówią, że pomidor to owoc, bo ma w środku nasiona."],
+  ["Kropki na truskawce", "Te małe kropki na truskawce to jej prawdziwe owocki, a w każdym jest nasionko."],
+  ["Arbuz pełen wody", "Arbuz to w ponad 90 procentach woda."],
+  ["Smoczy owoc", "Pitaja, czyli smoczy owoc, rośnie na kaktusie, który wspina się po drzewach."],
+  ["Durian – śmierdzący król", "Durian pachnie tak mocno, że w niektórych hotelach i autobusach nie wolno go wnosić."],
+  ["Kiść gigant", "Jedna kiść bananów może mieć ponad sto bananów."],
+  ["Pieniądze z kakao", "Aztekowie płacili ziarnami kakao jak monetami."],
+  ["Woda z kokosa", "Młody kokos ma w środku sporo słodkawej wody. Starszy ma więcej białego miąższu."],
+  ["Najwyższe drzewo", "Najwyższe drzewo świata to sekwoja wiecznie zielona – ma ponad 115 metrów."],
+  ["Ślimak z zębami", "Ślimak ma na języku tysiące maleńkich ząbków."],
+  ["Trzy serca", "Ośmiornica ma trzy serca i niebieską krew."],
+  ["Kości niemowlaka", "Niemowlę ma więcej kości niż dorosły – część z nich później się zrasta."],
+  ["Starsze niż drzewa", "Rekiny pływały w morzach, zanim na lądzie urosły pierwsze drzewa."],
+  ["Taniec pszczół", "Pszczoły tańczą, żeby pokazać innym pszczołom, gdzie rosną kwiaty."],
+  ["Kapibara – kumpel wszystkich", "Kapibara jest tak spokojna, że często siadają na niej ptaki, a nawet małpki."],
+  ["Nasza puszcza", "Puszcza Białowieska to jeden z ostatnich pierwotnych lasów nizinnych Europy."],
+  ["Polski olbrzym", "W Puszczy Białowieskiej żyją żubry – najcięższe dzikie zwierzęta lądowe Europy."],
+  ["Tlen z morza", "Dużo tlenu, którym oddychasz, robią maleńkie glony w morzach i oceanach."],
+  ["Jesteś pełen wody", "Twoje ciało w ponad połowie składa się z wody."],
+  ["Pasiasty tygrys", "Tygrys ma paski nie tylko na futrze – pod futrem jego skóra też jest pasiasta."],
+  ["Słoń boi się… pszczół", "Słonie nie boją się myszy. Za to omijają pszczoły – brzęczenie roju potrafi je przegonić."],
 ];
 const RIDDLES = [
   ['Żółty, zakrzywiony, małpki go uwielbiają. Co to?', 'Banan!'],
@@ -1656,6 +1814,57 @@ const RIDDLES = [
   ['Biegnie, a nie ma nóg. Szumi, a nie ma ust. Co to?', 'Rzeka!'],
   ['Ma szyję, a nie ma głowy. Co to?', 'Butelka!'],
   ['Chodzi za tobą w słońcu, a w cieniu znika. Co to?', 'Twój cień!'],
+  ["Na jednej szalce siedzi tukan (waży 2), na drugiej dwa motyle (po 1). Czy jest równowaga?", "Tak! 2 = 1 + 1."],
+  ["Leniwiec waży 3. Ile motyli trzeba posadzić w tym samym miejscu po drugiej stronie, żeby go zrównoważyć?", "Trzy motyle!"],
+  ["Owoc o wadze 2 wisi 1 krok od środka. Gdzie powiesić owoc o wadze 1 po drugiej stronie?", "2 kroki od środka! 2 × 1 = 1 × 2."],
+  ["Kiść 3 wisi 2 kroki od środka. Ile kroków od środka musi wisieć kiść 2 po drugiej stronie?", "3 kroki! 3 × 2 = 2 × 3."],
+  ["Po lewej wisi owoc 1 na kroku 4. Po prawej masz kiść 4. Na którym kroku ją powiesisz?", "Na kroku 1! 1 × 4 = 4 × 1."],
+  ["Co jest cięższe: kilogram piór czy kilogram bananów?", "Ważą tyle samo – kilogram to kilogram!"],
+  ["Ile bananów zjesz na pusty brzuch?", "Jednego! Potem brzuch już nie jest pusty."],
+  ["W pokoju są 4 kąty. W każdym siedzi kot, a naprzeciwko każdego kota siedzą 3 koty. Ile jest kotów?", "Cztery!"],
+  ["Tata Marysi ma pięć córek: Lalę, Lelę, Lilę i Lolę. Jak ma na imię piąta?", "Marysia!"],
+  ["Który miesiąc ma 28 dni?", "Każdy!"],
+  ["Pociąg elektryczny jedzie na wschód, a wiatr wieje na zachód. W którą stronę leci dym?", "W żadną – elektryczny pociąg nie dymi!"],
+  ["Co idzie w górę, a nigdy nie schodzi w dół?", "Twój wiek!"],
+  ["Co należy do ciebie, a inni używają tego częściej niż ty?", "Twoje imię!"],
+  ["Zawsze jest przed tobą, a nigdy go nie zobaczysz. Co to?", "Jutro!"],
+  ["Im jest jej więcej, tym mniej widzisz. Co to?", "Ciemność!"],
+  ["Co można złapać, ale nie można rzucić?", "Katar!"],
+  ["Im dłużej suszy, tym bardziej jest mokry. Co to?", "Ręcznik!"],
+  ["Pełno w niej dziur, a mimo to trzyma wodę. Co to?", "Gąbka!"],
+  ["Mówi bez ust, powtarza twoje słowa i mieszka w górach. Co to?", "Echo!"],
+  ["Ma tarczę, a nie jest rycerzem, ma wskazówki, a nie jest mapą. Co to?", "Zegar!"],
+  ["Ma oczko, a nic nie widzi, a za sobą ciągnie nitkę. Co to?", "Igła!"],
+  ["Ma tysiąc oczek, a nic nie widzi. Łowi ryby. Co to?", "Sieć!"],
+  ["Ma cztery nogi, a nigdzie nie chodzi. Siadasz na nim. Co to?", "Krzesło!"],
+  ["Biegnie dookoła ogrodu, a stoi w miejscu. Co to?", "Płot!"],
+  ["Ma kapelusz i nogę, a nie ma głowy. Co to?", "Grzyb!"],
+  ["Ma ogon, a nie jest zwierzęciem. Lata wysoko na sznurku. Co to?", "Latawiec!"],
+  ["Ma skrzydła, a nie jest ptakiem. Kręci się na wietrze. Co to?", "Wiatrak!"],
+  ["Pięć sióstr w jednym domku mieszka. Co to?", "Palce w rękawiczce!"],
+  ["Kolorowy łuk na niebie, gdy po deszczu wyjdzie słońce. Co to?", "Tęcza!"],
+  ["Wisi w nocy na niebie – raz okrągły, raz jak rogalik. Co to?", "Księżyc!"],
+  ["Biały puch z nieba leci, cieszą się nim wszystkie dzieci. Co to?", "Śnieg!"],
+  ["Gdy jest potrzebna – wyrzucają ją do wody. Gdy niepotrzebna – wciągają. Co to?", "Kotwica!"],
+  ["W dzień śpi, w nocy huka, ma wielkie okrągłe oczy. Kto to?", "Sowa!"],
+  ["Ma kolce, a nie jest kaktusem, i zwija się w kulkę. Kto to?", "Jeż!"],
+  ["Ruda i sprytna, ma puszysty ogon i mieszka w norze. Kto to?", "Lis!"],
+  ["Nosi czarno-biały frak, ma skrzydła, a nie umie latać. Kto to?", "Pingwin!"],
+  ["Ma osiem nóg i tka sieci. Kto to?", "Pająk!"],
+  ["Pływa w Amazonce i ma bardzo ostre zęby. Kto to?", "Pirania!"],
+  ["Ma grzywę, a nie jest koniem, ryczy i nazywają go królem zwierząt. Kto to?", "Lew!"],
+  ["Ma pancerz z łusek i wielką paszczę, czai się w rzece. Kto to?", "Krokodyl!"],
+  ["Skacze daleko, a dziecko nosi w kieszeni na brzuchu. Kto to?", "Kangur!"],
+  ["Bzyczy, lata od kwiatka do kwiatka i robi miód. Kto to?", "Pszczoła!"],
+  ["Czarno-biała, nosi „okulary” i chrupie bambus. Kto to?", "Panda!"],
+  ["Ma długi, lepki język i zjada tysiące mrówek. Kto to?", "Mrówkojad!"],
+  ["Ma paski jak zebra, a jest krewnym żyrafy. Kto to?", "Okapi!"],
+  ["Zielony na zewnątrz, czerwony w środku, z czarnymi pestkami. Co to?", "Arbuz!"],
+  ["Brązowy i włochaty jak ptaszek, a w środku zielony. Co to?", "Kiwi!"],
+  ["Żółta i kwaśna, od niej marszczysz nos. Co to?", "Cytryna!"],
+  ["Z zewnątrz fioletowa i pomarszczona, w środku żółta i pełna pestek. Co to?", "Marakuja!"],
+  ["Ma pestkę wielką jak piłeczka i zielony miąższ. Co to?", "Awokado!"],
+  ["Różowy z zielonymi łuskami, rośnie na kaktusie. Co to?", "Smoczy owoc!"],
 ];
 const QUIZ = [
   ['Banan rośnie na drzewie.', false, 'Bananowiec to olbrzymie ziele, nie drzewo.'],
@@ -1682,6 +1891,81 @@ const QUIZ = [
   ['Banany są odrobinę radioaktywne.', true, 'Odrobinę – przez potas. To zupełnie bezpieczne.'],
   ['Marakuja po polsku to męczennica jadalna.', true, 'Tak, choć brzmi groźnie!'],
   ['Na sierści leniwca mogą rosnąć glony.', true, 'Tak – dlatego czasem jest zielonkawy.'],
+  ["Na huśtawce lżejsze dziecko powinno usiąść dalej od środka.", true, "Tak! Dalej od środka mały ciężar działa mocniej."],
+  ["Owoc wiszący dalej od środka bambusa przechyla go słabiej.", false, "Mocniej! Liczy się ciężar × odległość."],
+  ["Dwa motyle zrównoważą tukana, jeśli siedzą w tym samym miejscu.", true, "Tak: 1 + 1 = 2, a tukan waży 2."],
+  ["W Dyndakach leniwiec waży tyle samo co motyl.", false, "Leniwiec waży 3, a motyl tylko 1."],
+  ["Bambus wyważony na Ziemi przechyliłby się na Księżycu.", false, "Na Księżycu wszystko jest lżejsze tak samo, więc równowaga zostaje."],
+  ["Kilogram piór jest lżejszy niż kilogram bananów.", false, "Ważą tyle samo – to wciąż kilogram!"],
+  ["Równowagę pomaga nam utrzymać ucho.", true, "Tak – w uchu wewnętrznym są kanaliki z płynem."],
+  ["Wańka-wstańka wraca do pionu, bo ma ciężki spód.", true, "Tak – jej środek ciężkości jest bardzo nisko."],
+  ["Rower łatwiej utrzymać w równowadze, gdy jedzie, niż gdy stoi.", true, "Tak – w ruchu ciągle poprawiasz równowagę kierownicą."],
+  ["Krzywa wieża w Pizie dawno się przewróciła.", false, "Stoi do dziś, choć jest przechylona."],
+  ["Kot zawsze spada bezpiecznie, z każdej wysokości.", false, "Umie obrócić się w locie, ale z wysoka może się zranić."],
+  ["Flamingi potrafią spać, stojąc na jednej nodze.", true, "Tak – i się nie przewracają."],
+  ["Motyle wyczuwają smak nogami.", true, "Tak! Mają czujniki smaku na nogach."],
+  ["Skrzydła motyla morpho są pomalowane niebieskim barwnikiem.", false, "Błyszczą dzięki maleńkim łuskom, które odbijają światło."],
+  ["Gąsienica i motyl to to samo zwierzę.", true, "Tak – gąsienica zmienia się w motyla w poczwarce."],
+  ["Pająk to owad.", false, "Pająk ma 8 nóg, a owady mają 6."],
+  ["Każdy owad ma sześć nóg.", true, "Tak – po trzy z każdej strony."],
+  ["Jaguary boją się wody.", false, "Jaguary świetnie pływają!"],
+  ["Anakonda to najcięższy wąż świata.", true, "Tak – może ważyć więcej niż dorosły człowiek."],
+  ["Piranie jedzą wyłącznie mięso.", false, "Jedzą też owady, a niektóre nawet nasiona i owoce."],
+  ["Niektóre ryby w Amazonii jedzą owoce.", true, "Tak – i rozsiewają nasiona drzew."],
+  ["Nietoperze to ptaki.", false, "To ssaki – karmią młode mlekiem."],
+  ["Wiele nietoperzy znajduje drogę dzięki echu.", true, "Tak – wydają piski i słuchają echa."],
+  ["Żaby piją wodę głównie ustami.", false, "Żaby wchłaniają wodę przez skórę."],
+  ["Kameleon może patrzeć każdym okiem w inną stronę.", true, "Tak – każde oko obraca się osobno."],
+  ["Okapi to bliski krewny zebry.", false, "Ma paski jak zebra, ale jest krewnym żyrafy."],
+  ["Goryle co wieczór budują sobie gniazdo do spania.", true, "Tak – z liści i gałęzi."],
+  ["Szympansy mają odciski palców.", true, "Tak, tak jak ludzie."],
+  ["Mały orangutan zostaje z mamą tylko kilka tygodni.", false, "Nawet 7–8 lat!"],
+  ["Mrówki potrafią zbudować most z własnych ciał.", true, "Tak – mrówki wędrowne tak robią."],
+  ["Raflezja ma największy pojedynczy kwiat świata.", true, "Prawie metr szerokości – i brzydko pachnie!"],
+  ["Na dno dżungli dociera mnóstwo słońca.", false, "Tylko mała część – resztę zatrzymują korony drzew."],
+  ["Niektóre grzyby świecą w ciemności.", true, "Tak – delikatnym zielonym światłem."],
+  ["Liany to rodzaj węży.", false, "Liany to rośliny, które wspinają się po drzewach."],
+  ["Liście w dżungli często mają szpiczaste końce, żeby spływał z nich deszcz.", true, "Tak – dzięki temu szybko wysychają."],
+  ["Bambus kwitnie co roku.", false, "Niektóre bambusy kwitną raz na kilkadziesiąt lat!"],
+  ["Mango i nerkowiec to rośliny z jednej rodziny.", true, "Tak – razem z pistacją."],
+  ["Kiwi pochodzi z Nowej Zelandii.", false, "Z Chin! W Nowej Zelandii dostało tylko nazwę."],
+  ["Awokado to warzywo.", false, "To owoc – a dokładniej jagoda."],
+  ["Pomidor to według botaników owoc.", true, "Tak – bo ma w środku nasiona."],
+  ["Arbuz to w większości woda.", true, "Ponad 90 procent!"],
+  ["Smoczy owoc rośnie na kaktusie.", true, "Tak – nazywa się pitaja."],
+  ["Jedna kiść bananów może mieć ponad sto bananów.", true, "Tak – i bywa bardzo ciężka."],
+  ["Aztekowie płacili ziarnami kakao.", true, "Tak – kakao było jak pieniądze."],
+  ["Truskawka ma nasionka schowane w środku.", false, "Na zewnątrz – to te małe kropki."],
+  ["Durian można wnosić wszędzie.", false, "W niektórych hotelach i autobusach jest zakazany przez zapach."],
+  ["Cebula to owoc.", false, "To warzywo."],
+  ["Najwyższe drzewa świata mają ponad 100 metrów.", true, "Sekwoje – ponad 115 metrów!"],
+  ["Ośmiornica ma trzy serca.", true, "Tak – i niebieską krew."],
+  ["Niemowlę ma mniej kości niż dorosły.", false, "Więcej – część z nich potem się zrasta."],
+  ["Rekiny żyły na Ziemi wcześniej niż drzewa.", true, "Tak – są starsze od pierwszych drzew."],
+  ["Pszczoły tańcem pokazują innym drogę do kwiatów.", true, "Tak – to taniec pszczół."],
+  ["Żubry żyją w Puszczy Białowieskiej.", true, "Tak – to najcięższe dzikie zwierzęta lądowe Europy."],
+  ["Pingwiny mieszkają w dżungli.", false, "Pingwiny żyją na półkuli południowej, wiele z nich w zimnych krainach."],
+  ["Lwy żyją głównie w dżungli.", false, "Lwy żyją głównie na sawannie – „król dżungli” to tylko powiedzenie."],
+  ["Tygrys ma paski także na skórze pod futrem.", true, "Tak – jego skóra też jest pasiasta."],
+  ["Słonie panicznie boją się myszy.", false, "To bajka. Za to omijają roje pszczół!"],
+  ["Słoń to największe zwierzę żyjące na lądzie.", true, "Tak – słoń afrykański."],
+  ["Wieloryb to ryba.", false, "To ssak – oddycha powietrzem."],
+  ["Delfiny śpią tylko połową mózgu.", true, "Tak – druga połowa czuwa, żeby oddychać."],
+  ["Ślimak ma zęby.", true, "Tysiące malutkich ząbków na języku!"],
+  ["Koliber to jeden z największych ptaków.", false, "Jeden z najmniejszych!"],
+  ["Struś umie latać.", false, "Nie lata, ale bardzo szybko biega."],
+  ["Duże papugi mogą żyć ponad 50 lat.", true, "Tak – ary nawet dłużej."],
+  ["Wszystkie leniwce mają trzy palce.", false, "Są też leniwce dwupalczaste."],
+  ["Leniwiec trawi obiad nawet kilka tygodni.", true, "Tak – wszystko robi powoli."],
+  ["Na Ziemi jest więcej wody niż lądu.", true, "Woda zajmuje około 70 procent powierzchni."],
+  ["Słońce to gwiazda.", true, "Tak – najbliższa nam gwiazda."],
+  ["Księżyc świeci własnym światłem.", false, "Odbija światło Słońca."],
+  ["Na Księżycu ważyłbyś mniej niż na Ziemi.", true, "Około sześć razy mniej!"],
+  ["Glony w morzach wytwarzają dużo tlenu.", true, "Tak – maleńkie glony to wielka fabryka tlenu."],
+  ["Ciało człowieka w ponad połowie składa się z wody.", true, "Tak – więcej niż połowa to woda."],
+  ["Serce to mięsień.", true, "Tak – pracuje bez przerwy przez całe życie."],
+  ["Młody kokos ma w środku wodę.", true, "Tak – słodkawą wodę kokosową."],
+  ["Archimedes to uczony, który badał dźwignie.", true, "Tak – żył w starożytnej Grecji."],
 ];
 const TRICKS = ['salto', 'juggle', 'dance', 'slip', 'hat', 'nose', 'drum', 'bubbles', 'magic', 'headstand', 'sing'];
 const TRICK_TXT = { salto: 'Uwaga… salto!', juggle: 'Patrz, żongluję owocami!', dance: 'Muzyka! Tańczymy!', slip: 'Gdzie by tu wyrzucić skórkę…', hat: 'Nowa czapka. Pasuje mi?', nose: 'Banan na nosie… nie spada… nie spada…', drum: 'Bum, bum! Gram na brzuszku!', bubbles: 'Bańki mydlane! Złap jedną!', magic: 'Hokus-pokus, bananowy pokus…', headstand: 'Patrz, stoję na głowie!', sing: 'La-la-la! Dżungla śpiewa ze mną!' };
@@ -1861,7 +2145,7 @@ function feedLoop(now) {
       const drop = ez(cl(t / .5)); over += peelSVG(0, -30 - (1 - drop) * 30, RM ? 0 : Math.sin(t * 6) * 10, .9);
       if (t > 1.6 && !a.l) { a.l = true; bubble('trick', 'Elegancko, prawda? Wybieram się na bal w dżungli!'); }
     }
-    if (t > (k === 'riddle' || k === 'joke' ? (a.shown ? a.rt + 4 : 1e9) : k === 'quiz' ? (a.ansT == null ? 1e9 : a.ansT + 4) : DUR[k] * (RM ? .8 : 1))) endAct();
+    if (t > (k === 'riddle' || k === 'joke' ? (a.shown ? a.rt + 4 : 1e9) : k === 'quiz' ? (a.ansT == null ? 1e9 : a.ansT + Math.max(4, a.q[2].length / 11)) : k === 'fact' ? Math.max(DUR.fact, (a.f[0].length + a.f[1].length) / 11) : DUR[k] * (RM ? .8 : 1))) endAct();
   }
   // kiść bananów do przeciągania
   let pile = '';
@@ -1982,9 +2266,10 @@ async function updCheck() {
 if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
-const NEWS = 'Nowa zakładka Wyzwania: seria dni z rzędu, poziom dnia z podwójnymi monetami, cele tygodnia, skrzynia za 7 dni i ranking domowy. A podgląd równowagi przy przeciąganiu już nie oszukuje – dziękujemy, Tomku!';
+// Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
+const NEWS = ['Dynduś dużo się nauczył: ponad 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie. Karm go i zbieraj wszystko w albumie!', 'Nowe naklejki: Profesor (50 dobrych odpowiedzi) i Kolekcjoner (100 skarbów w albumie).', 'Zagadki o wyważaniu bambusów – sprawdź, czy liczysz jak Dynduś.', 'Okienko strefy rodzica jest teraz u góry – klawiatura telefonu go nie zasłania.'];
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
-  if (last && last !== VERSION) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').textContent = NEWS; showCard('newsCard'); setTimeout(() => hideCard('newsCard'), 9000); }, 2200); })();
+  if (last && last !== VERSION) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
 function showCard(id) { const c = $(id), av = c.querySelector('.vAv'); if (av && !av.innerHTML) av.innerHTML = avatarSVG('monkey'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('show'))); }
 function hideCard(id) { const c = $(id); c.classList.remove('show'); setTimeout(() => { c.hidden = true; }, 450); }
 async function checkUpdate() { const m = $('updMsg'); if (!m) return;
@@ -2088,6 +2373,8 @@ const STICKERS = [
   { id: 'feed10', name: 'Głodomorek', desc: 'Nakarm Dyndusia 10 razy', icon: 'banana', col: '#FFE680', ok: () => stat('bananas') >= 10 },
   { id: 'feed100', name: 'Bananowa uczta', desc: 'Nakarm Dyndusia 100 razy', icon: 'banana', col: '#FFD23F', ok: () => stat('bananas') >= 100 },
   { id: 'quiz10', name: 'Mądrala', desc: '10 dobrych odpowiedzi w quizie', icon: 'quiz', col: '#A9E39A', ok: () => stat('quizOk') >= 10 },
+  { id: 'quiz50', name: 'Profesor', desc: '50 dobrych odpowiedzi w quizie', icon: 'quiz', col: '#7CCF8A', ok: () => stat('quizOk') >= 50 },
+  { id: 'album100', name: 'Kolekcjoner', desc: 'Zbierz 100 kawałów, ciekawostek, zagadek i pytań w albumie', icon: 'fact', col: '#C7B6FF', ok: () => ['joke', 'fact', 'riddle', 'quiz'].reduce((n, k) => n + seen(k).length, 0) >= 100 },
   { id: 'jokes', name: 'Śmieszek', desc: 'Poznaj wszystkie kawały', icon: 'joke', col: '#FFE15C', ok: () => seen('joke').length >= JOKES.length },
   { id: 'facts', name: 'Odkrywca', desc: 'Poznaj wszystkie ciekawostki', icon: 'fact', col: '#BFE3FF', ok: () => seen('fact').length >= FACTS.length },
   { id: 'riddles', name: 'Zagadkowy', desc: 'Poznaj wszystkie zagadki', icon: 'riddle', col: '#9EE6D8', ok: () => seen('riddle').length >= RIDDLES.length },
@@ -2197,6 +2484,21 @@ const CHAPTERS = [[0, 7, 'Nauka'], [8, 23, 'Goście w dżungli'], [24, 31, 'Wyż
 const CH_COL = ['#3FA453', '#F08A24', '#1E9BB0', '#8B5CC9', '#2E7D3E'];
 const PATH_OFF = [0, 21, 31, 21, 0, -21, -31, -21];
 const ROW_H = 104;
+// dekoracje mapy: palmy, krzaki z kwiatami, owoce na lianach i zwierzaki z gry (te same rysunki co w grze)
+const PROP_SEQ = ['palm', 'fruit', 'critter', 'bush', 'fruit', 'critter', 'flower', 'palm'];
+const PROP_FRUIT = ['mango', 'passion', 'banana', 'mango', 'passion'], PROP_CRIT = ['butterfly', 'toucan', 'caterpillar', 'sloth'];
+function palmSVG(h) { return `<svg viewBox="-40 -70 80 110" aria-hidden="true"><path d="M 2 38 C 6 10, -2 -20, 4 -48" stroke="#8A5530" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M 2 38 C 6 10, -2 -20, 4 -48" stroke="#A86B3C" stroke-width="9" stroke-dasharray="3 6" fill="none"/>
+  <g fill="${h ? '#2E9E48' : '#3FA453'}" stroke="#1E6B35" stroke-width="1.5"><path d="M 4 -50 C -12 -66, -34 -60, -38 -44 C -24 -52, -12 -50, 4 -48 Z"/><path d="M 4 -50 C 20 -68, 38 -60, 40 -42 C 26 -52, 16 -50, 4 -48 Z"/><path d="M 4 -50 C -8 -40, -26 -30, -30 -16 C -16 -30, -6 -38, 4 -46 Z"/><path d="M 4 -50 C 18 -40, 30 -28, 32 -14 C 20 -28, 12 -38, 4 -46 Z"/><path d="M 4 -52 C 0 -64, 6 -72, 14 -70 C 8 -64, 8 -58, 6 -50 Z"/></g>
+  <circle cx="-2" cy="-46" r="5" fill="#8A5530"/><circle cx="8" cy="-45" r="5" fill="#7A4A28"/></svg>`; }
+function bushSVG(fl) { return `<svg viewBox="-40 -30 80 50" aria-hidden="true"><g fill="#4DB85A" stroke="#2E7D3E" stroke-width="1.5"><circle cx="-18" cy="4" r="16"/><circle cx="16" cy="4" r="16"/><circle cx="0" cy="-6" r="20"/></g>
+  ${(fl ? [[-14, -6, '#FF6FB0'], [10, -12, '#FFD84A'], [20, 4, '#FF6FB0'], [-24, 8, '#FFD84A'], [2, 6, '#FF8A1F']] : [[-10, -4, '#E5533D'], [12, 0, '#E5533D'], [0, -14, '#E5533D']]).map(([x, y, c]) => fl ? `<g transform="translate(${x},${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="2" fill="#fff"/></g>` : `<circle cx="${x}" cy="${y}" r="3.6" fill="${c}" stroke="#8E2414" stroke-width="1"/>`).join('')}</svg>`; }
+function vineFruit(kind) { return `<span class="vf"><svg class="vfl" viewBox="0 0 12 40" aria-hidden="true"><path d="M 6 0 C 2 10, 10 20, 6 40" stroke="#4E8A2E" stroke-width="3" fill="none"/><ellipse cx="8" cy="14" rx="4" ry="2.4" fill="#5DBB4A" transform="rotate(30 8 14)"/></svg>${avatarSVG(kind)}</span>`; }
+function propHTML(i, k, off, dim) {
+  const type = PROP_SEQ[i % PROP_SEQ.length], side = off > 0 ? 'L' : off < 0 ? 'R' : (k % 2 ? 'L' : 'R');
+  const art = type === 'palm' ? palmSVG(i % 2) : type === 'bush' ? bushSVG(false) : type === 'flower' ? bushSVG(true) : type === 'fruit' ? vineFruit(PROP_FRUIT[i % PROP_FRUIT.length]) : `<span class="pc">${avatarSVG(PROP_CRIT[(i >> 1) % PROP_CRIT.length])}</span>`;
+  return `<div class="prop p-${type} ${side}${dim ? ' dim' : ''}" style="top:${k * ROW_H + (type === 'fruit' ? -6 : 8)}px" aria-hidden="true">${art}</div>`;
+}
+const CHEER = ['Graj!', 'Dasz radę!', 'Hop, dalej!', 'Bujamy!', 'Do dzieła!'];
 function mapHTML() {
   const b = store.get('best', {}), um = unlockedMax();
   const lockI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11 V8 a5 5 0 0 1 10 0 V11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></svg>';
@@ -2208,13 +2510,14 @@ function mapHTML() {
     for (let k = 1; k < n; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y0 + y1) / 2, ok = !!b[a + k - 1];
       line += `<path d="M ${x0} ${y0} C ${x0} ${my}, ${x1} ${my}, ${x1} ${y1}" class="${ok ? 'on' : ''}"/>`; }
     let s = `<section class="chap" style="--c:${col}"><div class="chapHead"><div><small>Rozdział ${ci + 1}</small><b>${t}</b></div><em>${done}/${n}</em><i style="width:${Math.round(done / n * 100)}%"></i></div>
-      <div class="path" style="height:${H}px"><svg class="pathLine" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${line}</svg>`;
+      <div class="path" style="height:${H}px"><svg class="liana l" viewBox="0 0 24 150" aria-hidden="true"><path d="M 12 0 C 2 30, 22 60, 10 90 C 2 112, 16 130, 12 150" stroke="#4E8A2E" stroke-width="4" fill="none" stroke-linecap="round"/>${[[14, 24, 20], [8, 58, -30], [16, 96, 24], [8, 126, -20]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4.2" fill="#5DBB4A" stroke="#2E7D3E" stroke-width="1" transform="rotate(${r} ${x} ${y})"/>`).join('')}</svg><svg class="liana r" viewBox="0 0 24 110" aria-hidden="true"><path d="M 12 0 C 22 26, 4 54, 14 80 C 18 92, 10 102, 12 110" stroke="#4E8A2E" stroke-width="4" fill="none" stroke-linecap="round"/>${[[10, 20, -24], [16, 50, 28], [8, 86, -18]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4.2" fill="#5DBB4A" stroke="#2E7D3E" stroke-width="1" transform="rotate(${r} ${x} ${y})"/>`).join('')}<circle cx="12" cy="112" r="0" /></svg><svg class="pathLine" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${line}</svg>`;
     for (let k = 0; k < n; k++) { const i = a + k, st = b[i] >= SCORE.blind ? 'crown' : b[i] ? 'done' : i <= um ? 'open' : 'lock', cur = i === level, off = PATH_OFF[i % PATH_OFF.length];
+      if (!cur) s += propHTML(i, k, off, st === 'lock');
       s += `<div class="nodeW" style="left:${50 + off}%;top:${k * ROW_H}px">
         <button class="node ${st}${cur ? ' cur' : ''}" data-lv="${i}" ${st === 'lock' ? 'aria-disabled="true"' : ''} aria-label="Poziom ${i + 1}: ${esc(LEVELS[i].name)}${st === 'crown' ? ', korona' : st === 'done' ? ', ułożony' : st === 'lock' ? ', zablokowany' : ''}">
           <span class="nn">${st === 'lock' ? lockI : i + 1}</span>${i === dailyLevel() && !dailyDone() && st !== 'lock' ? '<span class="nDay">×2</span>' : ''}${st === 'crown' ? `<span class="nb"><svg viewBox="-18 -16 36 32">${CROWN}</svg></span>` : st === 'done' ? `<span class="nb"><svg viewBox="-17 -17 34 34">${STAR}</svg></span>` : ''}</button>
         <span class="nt">${esc(LEVELS[i].name)}</span>
-        ${cur ? `<span class="here ${off > 0 ? 'l' : 'r'}" aria-hidden="true"><span class="hav">${avatarSVG('monkey')}</span><span class="hb">${st === 'done' || st === 'crown' ? 'Jeszcze raz?' : 'Graj!'}</span></span>` : ''}</div>`; }
+        ${cur ? `<span class="here ${off > 0 ? 'l' : off < 0 ? 'r' : (k % 2 ? 'l' : 'r')}" aria-hidden="true"><span class="hb">${st === 'done' || st === 'crown' ? 'Jeszcze raz?' : CHEER[i % CHEER.length]}</span><svg class="hmk" viewBox="-40 -46 80 84">${monkeySVG('cheer', [0, .4], 1)}</svg></span>` : ''}</div>`; }
     return s + '</div></section>';
   }).join('');
 }
