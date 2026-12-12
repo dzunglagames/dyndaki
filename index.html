@@ -1135,11 +1135,11 @@ function render(now) {
     s += `<circle cx="${z.x}" cy="${z.y}" r="4.5" fill="#fff" stroke="#5E7F72" stroke-width="1.6"/>`;
     if (isT) { const pcy = z.y + strLen(L().pieces[preview.piece]); s += vineSVG(z.x, z.y, z.x, pcy - pieceTop(preview.piece) + 1, false, now); s += pieceSVG(preview.piece, z.cx, pcy, { opacity: .6, halo: false, mood: 'oh', now }); }
   }
-  for (const p of out.placed) { const m = L().pieces[p.i], sq = Math.max(-.25, Math.min(.25, p.vy * .035 * (.6 + m * .3)));
+  for (const p of out.placed) { const m = L().pieces[p.i], sq = Math.max(-.035, Math.min(.035, p.vy * .008 * (.6 + m * .3))); // delikatnie – owoce nie mogą się rozciągać (życzenie użytkownika)
     const rod = out.rods.find(r => r.path === p.rod), md = locked ? 'calm' : rod && rodOK(rod.node, rod.path) ? 'happy' : rod && Math.abs(rod.a) > .06 ? 'worried' : 'calm';
     if (p.ghost) { s += pieceSVG(p.i, p.x, p.y, { opacity: .45, rot: RM ? 0 : Math.sin(t * 18) * 6, mood: 'oh', look: [.6, -.3], now }); continue; }
     s += fruitTag(p.i, p.x, p.y);
-    s += pieceSVG(p.i, p.x, p.y, { sx: 1 + sq * .8, sy: 1 - sq, rot: RM ? 0 : Math.sin(t * 1.3 + p.x) * 2, mood: drag ? 'calm' : md, look: drag ? norm(drag.rx - p.x, drag.ry - p.y) : [0, .3], now, glow: hintGlow[p.path] && now < hintGlow[p.path] }); }
+    s += pieceSVG(p.i, p.x, p.y, { sx: 1 + sq * .5, sy: 1 - sq * .5, rot: RM ? 0 : Math.sin(t * 1.3 + p.x) * 2, mood: drag ? 'calm' : md, look: drag ? norm(drag.rx - p.x, drag.ry - p.y) : [0, .3], now, glow: hintGlow[p.path] && now < hintGlow[p.path] }); }
   // poziomice: kolor + symbol (✓ w równowadze, strzałka w stronę przechyłu) / kłódki
   for (const [ri, r] of out.rods.entries()) {
     const bx = r.px, by = r.py - 17;
@@ -1167,15 +1167,15 @@ function render(now) {
     <path d="M -150 -14 H -60 M 20 -12 H 120 M -110 18 H -10 M 60 20 H 160" stroke="#B8823F" stroke-width="1.4" opacity=".8" stroke-linecap="round"/>
     ${[10 - CW, CW - 10].map(x => `<circle cx="${x}" cy="-14" r="2.4" fill="#7B5A3A"/><circle cx="${x}" cy="20" r="2.4" fill="#7B5A3A"/>`).join('')}</g>`;
   if (!tray.length && !drag) s += `<text x="195" y="${ty + 22}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" stroke="#5A3612" stroke-width="4.5" paint-order="stroke" font-family="inherit">${isBlind() && !released ? 'Wszystko wisi. Teraz „Puść”!' : 'Wszystkie owoce już wiszą'}</text>`;
-  for (const q of tray) { const bob = RM ? 0 : Math.sin(now / 600 + q.i) * 1.5, lt = landed[q.i] ? (now - landed[q.i]) / 450 : 1, hop = lt < 1 ? Math.sin(lt * Math.PI) * 14 * (1 - lt) : 0, sq = lt < 1 ? Math.sin(lt * Math.PI * 2) * .12 * (1 - lt) : 0;
+  for (const q of tray) { const bob = RM ? 0 : Math.sin(now / 600 + q.i) * 1.5, lt = landed[q.i] ? (now - landed[q.i]) / 450 : 1, hop = lt < 1 ? Math.sin(lt * Math.PI) * 14 * (1 - lt) : 0, sq = lt < 1 ? Math.sin(lt * Math.PI * 2) * .03 * (1 - lt) : 0;
     s += fruitTag(q.i, q.x, q.y - 14 - hop);
     s += pieceSVG(q.i, q.x, q.y - 14 + bob - hop, { sx: 1 + sq, sy: 1 - sq, mood: lt < 1 ? 'happy' : 'calm', look: drag ? norm(drag.rx - q.x, drag.ry - q.y) : [0, -.4], now, glow: tutorial && level === 0 && q === tray[0] && Object.keys(place).length === 0 }); }
   for (const f of flights) { const k = Math.min(1, (now - f.t0) / f.dur), e = 1 - Math.pow(1 - k, 3), to = trayPos(f.i), tx = to.x, tyy = to.y - 14;
     const x = f.x0 + (tx - f.x0) * e, y = f.y0 + (tyy - f.y0) * e - Math.sin(k * Math.PI) * f.arc;
-    s += pieceSVG(f.i, x, y, { rot: RM ? 0 : f.spin * k, mood: 'oh', look: [0, -1], now, sx: 1 - .08 * Math.sin(k * Math.PI), sy: 1 + .08 * Math.sin(k * Math.PI) }); }
+    s += pieceSVG(f.i, x, y, { rot: RM ? 0 : f.spin * k, mood: 'oh', look: [0, -1], now, sx: 1, sy: 1 }); }
   if (drag) { const st = Math.min(.12, Math.hypot(drag.x - drag.rx, drag.y - drag.ry) * .004);
     s += fruitTag(drag.piece, drag.rx, drag.ry);
-    s += pieceSVG(drag.piece, drag.rx, drag.ry, { sx: 1.1 - st, sy: 1.1 + st, rot: RM ? 0 : Math.max(-20, Math.min(20, drag.vx * 2.6)), opacity: preview ? .45 : 1, mood: 'oh', look: [0, 1], now }); }
+    s += pieceSVG(drag.piece, drag.rx, drag.ry, { sx: 1.1, sy: 1.1, rot: RM ? 0 : Math.max(-20, Math.min(20, drag.vx * 2.6)), opacity: preview ? .45 : 1, mood: 'oh', look: [0, 1], now }); }
   // samouczek: dłoń
   if (tutorial && level === 0 && !drag && Object.keys(place).length === 0 && tray.length && out.zones.length) {
     const from = tray[0], to = out.zones[0], k = (t % 2.4) / 2.4, e = k < .15 ? 0 : k > .8 ? 1 : (k - .15) / .65, ee = e * e * (3 - 2 * e);
@@ -1381,7 +1381,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.28.0';
+const VERSION = '0.28.1';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
