@@ -25,7 +25,7 @@
   .iconbtn{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:50%}
   .iconbtn svg{width:24px;height:24px}
   .sign{position:relative;padding:5px 30px 5px 8px;text-align:center;min-width:0;font-family:inherit;cursor:pointer;color:#fff}
-  .sign .q{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#FFC84A;color:#3D2200;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 2px 0 #B07A00}
+  .sign .q{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:#FFC84A;color:#3D2200;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 2px 0 #B07A00} .sign .q svg{width:16px;height:16px;display:block}
   .sign .lvl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
   .sign .nm{text-shadow:0 2px 0 rgba(0,0,0,.35);font-size:18px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sign .nm.two{white-space:normal;line-height:1.02;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}
@@ -136,11 +136,24 @@
   #infoBtn svg{width:22px;height:22px}
   #guide .card{max-height:calc(100dvh - 24px);overflow-y:auto}
   #guide h2,#guide .card > p{text-align:center}
-  #guideGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  #guideGrid figure{margin:0;background:#EEF7FB;border-radius:16px;padding:4px 4px 8px;text-align:center}
-  #guideGrid svg{display:block;width:100%;height:auto}
-  #guideGrid figcaption{font-size:13.5px;font-weight:800;line-height:1.25;color:#24323A;padding:0 4px;text-wrap:balance}
-  #guideGrid figcaption .nb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FFC84A;color:#3D2200;font-size:12px;font-weight:900;margin-right:4px;vertical-align:1px}
+  #guideGrid{overflow:hidden;margin-top:10px;border-radius:22px;touch-action:pan-y}
+  #guideGrid .gTrack{display:flex;transition:transform .45s cubic-bezier(.25,1.25,.4,1)}
+  #guideGrid figure{flex:0 0 100%;margin:0;border-radius:22px;padding:8px 8px 12px;text-align:center;background:linear-gradient(180deg,var(--g1,#E6F6FC),var(--g2,#CBEBF6));box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
+  #guideGrid figure:nth-child(1){--g1:#E7F8E2;--g2:#C6EBB8} #guideGrid figure:nth-child(2){--g1:#FFF3D6;--g2:#FFE1A3} #guideGrid figure:nth-child(3){--g1:#E3F3FF;--g2:#BFE2FB} #guideGrid figure:nth-child(4){--g1:#F1E8FF;--g2:#DCCBFF} #guideGrid figure:nth-child(5){--g1:#FFE8E3;--g2:#FFCABE} #guideGrid figure:nth-child(6){--g1:#FFF6C9;--g2:#FFE58A} #guideGrid figure:nth-child(7){--g1:#DDF6EE;--g2:#B5E9D7}
+  #guideGrid svg{display:block;width:100%;height:auto;max-height:42vh;margin:0 auto}
+  #guideGrid figcaption{font-size:18px;font-weight:900;line-height:1.25;color:#24323A;padding:4px 6px 0;text-wrap:balance}
+  #guideGrid figcaption .nb{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FFC84A;color:#3D2200;font-size:15px;font-weight:900;margin-right:6px;vertical-align:2px;box-shadow:0 2px 0 #B07A00}
+  #guideGrid figcaption small{display:block;margin-top:4px;font-size:14px;font-weight:700;color:#46555D}
+  #guideGrid [marker-end]{animation:gDash 1.1s linear infinite} @keyframes gDash{to{stroke-dashoffset:-18}}
+  #guideGrid figure.on svg{animation:gIn .55s cubic-bezier(.2,1.4,.4,1)} @keyframes gIn{0%{transform:scale(.85) rotate(-2deg);opacity:.3}100%{transform:none;opacity:1}}
+  .gHero{display:flex;align-items:center;gap:8px;margin:-4px 0 0} .gHero svg{width:74px;height:96px;flex:none;margin:-12px -4px -6px -6px} .gHero h2{text-align:left!important;margin:0} .gHero p{text-align:left!important;margin:2px 0 0;font-size:14.5px;font-weight:700;color:#46555D} .gHero p b{color:#C0561B}
+  .gNav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px} .gArr{width:40px;height:40px;border-radius:50%;border:0;background:#EEF3F5;color:#24323A;font-size:28px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit;padding-bottom:4px} .gArr:disabled{opacity:.3}
+  .gDots{display:flex;gap:7px} .gDots button{width:11px;height:11px;border-radius:6px;border:0;padding:0;background:#CBD5DA;cursor:pointer;transition:width .3s,background .3s} .gDots button.on{width:26px;background:#FFB300} .gDots button.seen{background:#9ED870}
+  html.rm #guideGrid .gTrack{transition:none} html.rm #guideGrid [marker-end],html.rm #guideGrid figure.on svg{animation:none}
+  #infoBtn.nudge{animation:infoN 2.4s ease-in-out infinite;background:linear-gradient(180deg,#FFC84A,#F59E00)!important;color:#3D2200} #infoBtn.nudge::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid #FFC84A;animation:infoR 2.4s ease-out infinite;pointer-events:none}
+  @keyframes infoN{0%,70%,100%{transform:none}78%{transform:rotate(-14deg) scale(1.12)}86%{transform:rotate(12deg) scale(1.12)}93%{transform:rotate(-4deg)}} @keyframes infoR{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  #infoTip{position:fixed;right:calc(max(8px, calc(50vw - 252px)) + 48px);bottom:calc(var(--footH, 78px) + 12px);z-index:5;background:#fff;color:#C0561B;font-size:13px;font-weight:900;padding:5px 10px;border-radius:12px;border:2.5px solid #FFB300;box-shadow:0 3px 8px rgba(20,40,50,.2);pointer-events:none;white-space:nowrap;animation:tipB 2.4s ease-in-out infinite} #infoTip::after{content:'';position:absolute;right:-7px;top:50%;width:9px;height:9px;background:#fff;border-right:2.5px solid #FFB300;border-top:2.5px solid #FFB300;transform:translateY(-50%) rotate(45deg)} #infoTip[hidden]{display:none} @keyframes tipB{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+  html.rm #infoBtn.nudge,html.rm #infoBtn.nudge::after,html.rm #infoTip{animation:none}
   #guide .gBtns{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
   .ver{display:block;margin-top:12px;font-size:12px;font-weight:700;opacity:.55;text-align:center}
 
@@ -617,7 +630,7 @@
   <header>
     <button class="panel iconbtn" id="snd" aria-label="Wycisz dźwięk" aria-pressed="true"></button>
     <button class="panel iconbtn" id="mus" aria-label="Wyłącz muzykę" aria-pressed="true"></button>
-    <button class="panel sign" id="rulesBtn" aria-label="Pokaż, ile co waży"><div class="lvl" id="lvlSub">Poziom 1 z 8</div><div class="nm" id="lvlName">Równowaga</div><span class="q" aria-hidden="true">?</span></button>
+    <button class="panel sign" id="rulesBtn" aria-label="Mapa poziomów"><div class="lvl" id="lvlSub">Poziom 1 z 8</div><div class="nm" id="lvlName">Równowaga</div><span class="q" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 L9 4.5 L15 6.5 L21 4.5 V17.5 L15 19.5 L9 17.5 L3 19.5 Z" fill="#fff" stroke="#3D2200" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4.5 V17.5 M15 6.5 V19.5" stroke="#3D2200" stroke-width="1.4"/><path d="M5 15 Q7.5 10 11 12 T 18.5 8" stroke="#E5333A" stroke-width="1.7" fill="none" stroke-dasharray="2.2 1.6" stroke-linecap="round"/><circle cx="18.5" cy="8" r="1.6" fill="#E5333A"/></svg></span></button>
     <button class="panel counter" id="feedBtn" aria-label="Twoje monety. Kup banany i nakarm Dyndusia"><span class="cIcon"></span><span id="total">0</span></button>
   </header>
   <div id="modes" role="group" aria-label="Tryb gry">
@@ -659,7 +672,7 @@
 </div>
 <div id="toast"></div>
 <button class="panel" id="meBtn" aria-label="Panel gracza"></button>
-<button class="panel" id="infoBtn" aria-label="Jak grać? Instrukcja"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="7.2" r="1.6" fill="currentColor"/><path d="M12 11 V17.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+<span id="infoTip" hidden>Jak grać? Stuknij!</span><button class="panel" id="infoBtn" aria-label="Jak grać? Instrukcja"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="7.2" r="1.6" fill="currentColor"/><path d="M12 11 V17.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 
 
 <!-- Panel gracza -->
@@ -689,10 +702,10 @@
 <div id="newsCard" class="vCard nCard" role="dialog" aria-modal="false" aria-labelledby="newsT" hidden><div class="nTop"><span class="vAv" id="newsAv"></span><b id="newsT"></b></div><ul id="newsX"></ul><button class="btn go" id="newsOk">Super, dzięki!</button></div>
 <!-- Instrukcja w pigułce -->
 <div class="sheet" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="card">
-  <h2 id="guideTitle">Jak grać?</h2>
-  <p>Zawieś wszystkie owoce tak, żeby każdy bambus wisiał prosto.</p>
+  <div class="gHero"><svg viewBox="-34 -58 70 96" id="gTeach" aria-hidden="true"></svg><div><h2 id="guideTitle">Jak grać?</h2><p>Szkoła Dyndusia – 7 krótkich kroków. <b id="gPrize">Na końcu nagroda!</b></p></div></div>
   <div id="guideGrid"></div>
-  <div class="gBtns"><button class="btn" id="guideRules">Ile co waży?</button><button class="btn solid" id="guideOk">Grajmy!</button></div>
+  <div class="gNav"><button class="gArr" id="gPrev" aria-label="Poprzedni krok">‹</button><div class="gDots" id="gDots"></div><button class="gArr" id="gNext" aria-label="Następny krok">›</button></div>
+  <div class="gBtns"><button class="btn" id="guideRules">Ile co waży?</button><button class="btn solid" id="guideOk">Dalej</button></div>
   <button class="instLink" id="guideInst" data-how="guideHow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7 V14 M8.8 11 L12 14.2 L15.2 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zainstaluj grę na telefonie – zagrasz też bez internetu</button><p class="hint instHow" id="guideHow" hidden></p>
   <small class="ver" data-ver></small>
 </div></div>
@@ -1576,39 +1589,53 @@ function guideArt() {
   const crate = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="16" rx="4" fill="#C98A45" stroke="#7A4E22" stroke-width="1.4"/><path d="M ${x + 3} ${y + 8} H ${x + w - 3}" stroke="#A06A32" stroke-width="1.2"/>`;
   const ok = (x, y, good) => `<circle cx="${x}" cy="${y}" r="10" fill="${good ? '#2E8B3E' : '#E5533D'}" stroke="#fff" stroke-width="2"/>` + (good ? `<path d="M ${x - 4.5} ${y} l 3 3.5 l 6 -7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="M ${x - 4} ${y - 4} l 8 8 M ${x + 4} ${y - 4} l -8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`);
   const ic = (svgStr, x, y, w) => svgStr.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${w}" `);
-  const tile = (n, cap, body, al) => `<figure><svg viewBox="0 0 150 104" role="img" aria-label="${al}">${defs}${body}</svg><figcaption><span class="nb">${n}</span>${cap}</figcaption></figure>`;
+  const tile = (n, cap, body, al, sub) => `<figure><svg viewBox="0 0 150 104" role="img" aria-label="${al}">${defs}${body}</svg><figcaption><span class="nb">${n}</span>${cap}${sub ? `<small>${sub}</small>` : ''}</figcaption></figure>`;
   let t = [];
   // 1. przeciągnij owoc na kółko
   t.push(tile(1, 'Przeciągnij owoc na kółko', piv(105, 16) + rod(62, 142, 16) + `<path d="M 124 20 V 36" stroke="#5E7F72" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="124" cy="50" r="13" fill="#fff" fill-opacity=".6" stroke="#5E7F72" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M 119 48 l 5 5 l 5 -5" stroke="#5E7F72" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
-    + crate(8, 86, 74) + fr('mango', 1, 30, 74) + fr('passion', 1, 62, 74) + arrow('M 36 58 C 50 30, 84 30, 106 46'), 'Owoc ze skrzynki przeciągnięty na puste kółko pod bambusem'));
+    + crate(8, 86, 74) + fr('mango', 1, 30, 74) + fr('passion', 1, 62, 74) + arrow('M 36 58 C 50 30, 84 30, 106 46'), 'Owoc ze skrzynki przeciągnięty na puste kółko pod bambusem', 'Złap owoc ze skrzynki palcem i puść go na przerywanym kółku.'));
   // 2. owoc na owoc = zamiana
   t.push(tile(2, 'Owoc na owoc? Zamienią się', piv(75, 14) + rod(30, 120, 14) + str(96, 18, 30) + fr('mango', 1, 96, 46)
     + crate(8, 86, 64) + fr('passion', 1, 28, 74) + arrow('M 140 92 C 150 60, 128 40, 114 44', '#2E8B3E') + fr('banana', 1, 136, 92, .45)
-    + arrow('M 88 62 C 76 82, 58 84, 46 80'), 'Nowy owoc upuszczony na wiszący – poprzedni wraca do skrzynki'));
+    + arrow('M 88 62 C 76 82, 58 84, 46 80'), 'Nowy owoc upuszczony na wiszący – poprzedni wraca do skrzynki', 'Poprzedni owoc sam wróci do skrzynki.'));
   // 3. każdy bambus prosto
   const mini = (cx, ang, good) => { const a = ang * Math.PI / 180, dx = 22 * Math.cos(a), dy = 22 * Math.sin(a);
     return piv(cx, 30) + rod(cx - 26, cx + 26, 30, ang) + str(cx - dx, 30 - dy, 48 - dy) + str(cx + dx, 30 + dy, 48 + dy) + fr('mango', good ? 1 : 2, cx - dx, 62 - dy, .45) + fr('passion', 1, cx + dx, 62 + dy, .5) + ok(cx, 92, good); };
-  t.push(tile(3, 'Każdy bambus ma wisieć prosto', mini(42, -14, false) + mini(110, 0, true), 'Przechylony bambus jest źle, prosty bambus jest dobrze'));
+  t.push(tile(3, 'Każdy bambus ma wisieć prosto', mini(42, -14, false) + mini(110, 0, true), 'Przechylony bambus jest źle, prosty bambus jest dobrze', 'Wszystkie proste = poziom ułożony!'));
   // 4. kropki × odległość
   t.push(tile(4, 'Dalej od środka = mocniej ciągnie', piv(75, 18) + rod(17, 133, 18) + [-2, -1, 1, 2].map(k => `<path d="M ${75 + k * 26} 14 V 22" stroke="#8C7B45" stroke-width="1.3"/>`).join('')
     + str(49, 22, 36) + fr('mango', 2, 49, 52, .5) + tag(49, 76, 2) + str(127, 22, 36) + fr('passion', 1, 127, 52, .5) + tag(127, 76, 1)
-    + T(49, 96, '1&#160;krok', 10.5, 800, '#46555D') + T(127, 96, '2&#160;kroki', 10.5, 800, '#46555D') + T(88, 62, '=', 20, 900, '#2E8B3E'), 'Dwie kropki jeden krok od środka ważą tyle co jedna kropka dwa kroki dalej'));
+    + T(49, 96, '1&#160;krok', 10.5, 800, '#46555D') + T(127, 96, '2&#160;kroki', 10.5, 800, '#46555D') + T(88, 62, '=', 20, 900, '#2E8B3E'), 'Dwie kropki jeden krok od środka ważą tyle co jedna kropka dwa kroki dalej', 'Kropki pod owocem to jego waga. Liczy się waga × kroki od środka.'));
   // 5. Trening i Mistrz
   const pill = (y, bg, ink, label, sub, icon) => `<rect x="8" y="${y}" width="134" height="40" rx="12" fill="${bg}" stroke="${ink}" stroke-opacity=".35" stroke-width="1.5"/>${icon}<text x="40" y="${y + 17}" font-size="13" font-weight="900" fill="${ink}" font-family="inherit">${label}</text><text x="40" y="${y + 32}" font-size="10.5" font-weight="800" fill="${ink}" opacity=".85" font-family="inherit">${sub}</text>`;
   const eye = (x, y) => `<path d="M ${x - 11} ${y} C ${x - 6} ${y - 8}, ${x + 6} ${y - 8}, ${x + 11} ${y} C ${x + 6} ${y + 8}, ${x - 6} ${y + 8}, ${x - 11} ${y} Z" fill="#fff" stroke="#3D2200" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="3.6" fill="#3D2200"/>`;
   const lock = (x, y) => `<path d="M ${x - 5} ${y - 2} V ${y - 6} a 5 5 0 0 1 10 0 V ${y - 2}" fill="none" stroke="#FFD23F" stroke-width="2.4"/><rect x="${x - 8}" y="${y - 3}" width="16" height="12" rx="3" fill="#FFD23F"/><circle cx="${x}" cy="${y + 3}" r="1.8" fill="#24323A"/>`;
   t.push(tile(5, 'W Mistrzu wieszasz w ciemno i naciskasz „Puść”', pill(8, '#FFD45E', '#3D2200', 'Trening', 'z podglądem · 100', eye(24, 28)) + pill(56, '#24323A', '#FFFFFF', 'Mistrz', 'w ciemno · do 300', lock(24, 74)),
-    'Trening: widzisz przechył, 100 monet. Mistrz: bambusy zablokowane, do 300 monet'));
+    'Trening: widzisz przechył, 100 monet. Mistrz: bambusy zablokowane, do 300 monet', 'Mistrz to trzy razy więcej monet – i Dynduś zostaje ninją!'));
   // 6. monety → banan → nagroda
   t.push(tile(6, 'Za monety karmisz Dyndusia', ic(COIN, 4, 30, 30) + T(19, 76, '20', 13) + arrow('M 38 45 H 50', '#2E8B3E') + ic(BANANA, 52, 28, 34) + arrow('M 88 45 H 98', '#2E8B3E')
     + `<g transform="translate(124,58) scale(.62)">${monkeySVG('happy', [0, .2], 1)}</g>` + `<rect x="96" y="2" width="52" height="24" rx="10" fill="#fff" stroke="#24323A" stroke-width="1.3"/>` + ic(ICONS.joke, 101, 5, 18) + ic(ICONS.fact, 125, 5, 18),
-    'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
-  $('guideGrid').innerHTML = t.join('');
+    'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę', 'Stuknij monety u góry ekranu.'));
+  // 7. mapa: stuknij nazwę poziomu
+  t.push(tile(7, 'Stuknij nazwę poziomu – otworzy się mapa', `<rect x="18" y="8" width="114" height="34" rx="10" fill="#24323A"/><text x="66" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" opacity=".8" font-family="inherit">POZIOM 7/51</text><text x="66" y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="inherit">Trzy piętra</text><circle cx="118" cy="25" r="10" fill="#FFC84A"/>` + ic($('rulesBtn').querySelector('.q svg').outerHTML, 111, 18, 14)
+    + `<path d="M 24 96 C 40 70, 70 92, 86 70 S 120 60, 134 52" stroke="#E8D3A0" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="24" cy="96" r="8" fill="#3FAE52" stroke="#fff" stroke-width="2"/><circle cx="86" cy="70" r="8" fill="#3FAE52" stroke="#fff" stroke-width="2"/><circle cx="134" cy="52" r="8" fill="#FFB300" stroke="#fff" stroke-width="2"/>`
+    + `<g transform="translate(122,36) rotate(-20)"><path d="M0 0 C 3 -2 6 2 6 6 L 6 18 C 6 24 2 28 -4 28 L -8 28 C -13 28 -16 24 -16 19 L -16 10 C -16 7 -12 7 -12 10 L -12 3 C -12 0 -8 0 -8 3 L -8 0 C -8 -3 -4 -3 -4 0 L -4 -12 C -4 -16 0 -16 0 -12 Z" fill="#fff" stroke="#5E6F78" stroke-width="1.4" stroke-linejoin="round" transform="scale(.8)"/></g>`,
+    'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
+  $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.30.1';
+const VERSION = '0.31.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
-function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
-function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
+let gI = 0, gN = 7, gSeen = new Set();
+function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
+  $('guideGrid').querySelectorAll('figure').forEach((f, k) => f.classList.toggle('on', k === gI));
+  $('gDots').innerHTML = Array.from({ length: gN }, (_, k) => `<button class="${k === gI ? 'on' : gSeen.has(k) ? 'seen' : ''}" data-k="${k}" aria-label="Krok ${k + 1}"></button>`).join('');
+  $('gPrev').disabled = gI === 0; $('gNext').disabled = gI === gN - 1; const last = gI === gN - 1; $('guideOk').textContent = last ? 'Grajmy!' : 'Dalej ›';
+  $('gTeach').innerHTML = `<g transform="translate(0,${RM ? 0 : (gI % 2 ? -2 : 0)})">${monkeySVG(last ? 'cheer' : gI % 3 === 1 ? 'point' : 'happy', [.4, .1], performance.now() / 1000)}</g>${stkCap(0, -24, 1.05)}`;
+  if (snd) tone(520 + gI * 70, .06, 'sine', .04);
+  if (last && gSeen.size >= gN && !store.get('guideDone', false)) { store.set('guideDone', true); const st0 = pantry(); store.set('pantry', st0 + 30); setTimeout(() => { try { rewardFx({ coins: 30, start: st0, from: $('guideOk') }); } catch {} feedUI(); }, 300); $('gPrize').textContent = 'Brawo! +30 monet za naukę!'; infoNudge(); } }
+function infoNudge() { const done = store.get('guideDone', false); $('infoBtn').classList.toggle('nudge', !done); $('infoTip').hidden = done; }
+function openGuide() { guideArt(); gSeen = new Set(); $('gPrize').textContent = store.get('guideDone', false) ? 'Przypomnij sobie zasady.' : 'Przejdź wszystkie kroki – na końcu +30 monet!'; gGo(0, false); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; $('infoTip').hidden = true; }
+function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); infoNudge(); }
 const IC_NEXT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 L16.5 12 L9 19.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', IC_LOCK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11 V8 a4.5 4.5 0 0 1 9 0 V11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="currentColor"/></svg>';
 function placeInfo() { const f = document.querySelector('footer'); if (f) document.documentElement.style.setProperty('--footH', (innerHeight - f.getBoundingClientRect().top) + 'px'); }
 addEventListener('resize', placeInfo); setTimeout(placeInfo, 0);
@@ -1809,7 +1836,7 @@ function load(i) {
   fails = peeks = hints = 0; fellBackLive = false; peekUntil = 0; okCount = 0;
   $('win').classList.remove('show'); $('help').classList.remove('show'); fit(); updateUI();
   if (!isBlind() && liveStreak >= 2 && level >= 2) setTimeout(() => nudgeMaster(), 2600);
-  if (isBlind()) lockSnap(300);
+  if (isBlind()) lockSnap(mstRun ? 2450 : 300);   // po metamorfozie w Mistrza kłódki zamykają się dopiero, gdy zniknie animacja
   const introT = L().intro || HARD_TXT[L().hard || 0]; if (introT) setTimeout(() => { if (level === i) say(introT, L().hard ? 5200 : 4200); }, 600);
   if (!XM && i === 1 && !store.get('rulesSeen', false)) setTimeout(() => { if (level === i && $('splash').hidden) openRules(); }, 1200);
 }
@@ -2647,9 +2674,9 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
-const NEWS = ['Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
+const NEWS = ['Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
 // NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
-const NEWS_VER = '0.30.0';
+const NEWS_VER = '0.31.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
   if (last && newerVer(NEWS_VER, last)) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
 function showCard(id) { const c = $(id), av = c.querySelector('.vAv'); if (av && !av.innerHTML) av.innerHTML = avatarSVG('monkey'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('show'))); }
@@ -2679,7 +2706,9 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 $('installGo').onclick = async () => { $('install').hidden = true; if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; };
 $('installX').onclick = () => { $('install').hidden = true; store.set('installNo', true); };
 window.addEventListener('appinstalled', () => { $('install').hidden = true; document.querySelectorAll('.instLink,.instHow').forEach(b => b.hidden = true); say('Gra zainstalowana! Znajdziesz mnie na ekranie telefonu.', 3000); });
-$('rulesBtn').onclick = openRules; $('infoBtn').onclick = openGuide; $('guideRules').onclick = () => { $('guide').classList.remove('show'); openRules(); }; $('guideOk').onclick = closeGuide; $('guide').addEventListener('pointerdown', e => { if (e.target === $('guide')) closeGuide(); }); $('rulesOk').onclick = closeRules; $('rules').addEventListener('pointerdown', e => { if (e.target === $('rules')) closeRules(); });
+$('rulesBtn').onclick = () => { tone(660, .05, 'sine', .04); openMe('map'); }; $('infoBtn').onclick = openGuide; $('guideRules').onclick = () => { $('guide').classList.remove('show'); openRules(); }; $('guideOk').onclick = () => gI < gN - 1 ? gGo(gI + 1) : closeGuide(); $('gPrev').onclick = () => gGo(gI - 1); $('gNext').onclick = () => gGo(gI + 1); $('gDots').onclick = e => { const b = e.target.closest('button'); if (b) gGo(+b.dataset.k); };
+{ let sx = null; $('guideGrid').addEventListener('pointerdown', e => { sx = e.clientX; }); $('guideGrid').addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) gGo(gI + (dx < 0 ? 1 : -1)); }); }
+setTimeout(infoNudge, 0); $('guide').addEventListener('pointerdown', e => { if (e.target === $('guide')) closeGuide(); }); $('rulesOk').onclick = closeRules; $('rules').addEventListener('pointerdown', e => { if (e.target === $('rules')) closeRules(); });
 LEVELS[1].intro = 'Policz kropki: kiść dwóch owoców waży 2!';
 // ================= PANEL GRACZA: profile, mapa, album, naklejki, ustawienia, strefa rodzica =================
 const AVATARS = ['monkey', 'toucan', 'butterfly', 'caterpillar', 'sloth', 'banana', 'mango', 'passion'];
