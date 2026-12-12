@@ -765,6 +765,7 @@ function monkeySay(kind) {
     else if (kind === 'cheer') { [0, .14, .28].forEach((d, k) => hoot(400 + k * 40, 560 + k * 60, d, .12)); hoot(700, 1100, .46, .26, .2, 1700); hoot(760, 1200, .76, .28, .2, 1800); }
     else if (kind === 'sad') { hoot(520, 300, 0, .45, .14, 800); hoot(380, 240, .5, .5, .1, 700); }
     else if (kind === 'oh') hoot(500, 680, 0, .2, .12, 1200);
+    else if (kind === 'praise') { hoot(380, 520, 0, .16, .14, 1000); hoot(520, 820, .19, .26, .17, 1500); }
   } catch {}
 }
 // Dżungla: szum liści + owady + ptaki + czasem żaba
@@ -1381,7 +1382,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.28.1';
+const VERSION = '0.28.2';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -1454,7 +1455,7 @@ function total() { const b = store.get('best', {}); return Object.values(b).redu
 let okCount = 0;
 function afterChange() {
   const nowOk = allRods(L().root).filter(([n, p]) => rodOK(n, p)).length;
-  if (!isBlind() && nowOk > okCount && !solved()) { sfx('ok'); setMonkey('happy', 900); monkey.jump = RM ? 0 : 8; monkeySay('happy'); say(['Równiutko!', 'Tak trzymaj!', 'Pięknie!'][Math.floor(Math.random() * 3)], 1300); }
+  if (!isBlind() && nowOk > okCount && !solved()) { sfx('ok'); setMonkey('cheer', 900); monkey.jump = RM ? 0 : 8; setTimeout(() => monkeySay('praise'), 120); say(['Równiutko!', 'Brawo!', 'Pięknie!', 'Tak trzymaj!', 'Super robota!', 'Mistrzowsko!'][Math.floor(Math.random() * 6)], 1300); }
   okCount = nowOk; updateUI(); if (!isBlind() && solved()) setTimeout(() => { if (solved() && !won) win(); }, 800); }
 function burst() { for (let k = 0; k < (RM ? 8 : 40); k++) particles.push({ x: ROOT.x + (Math.random() - .5) * 90, y: ROOT.y + 40, vx: (Math.random() - .5) * 7, vy: -Math.random() * 6 - 2, r: Math.random() * 360, vr: (Math.random() - .5) * 9, k: k % 3 ? 'leaf' : 'banana', c: ['#6CCB52', '#A6E05A', '#FFD000'][k % 3], life: 1 }); }
 function win() {
@@ -1480,11 +1481,14 @@ function win() {
   setTimeout(() => { winFeedUI(); $('win').classList.add('show'); }, 700);
   monkey.jump = 18; burst(); sfx('win', () => [523, 659, 784, 1046].forEach((f, k) => tone(f, .3, 'sine', .06, k * .09))); setTimeout(() => monkeySay('cheer'), 250); if (mus && mus.out) { const g = mus.out.gain, t = ac.currentTime; g.cancelScheduledValues(0); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.06, t + .2); g.linearRampToValueAtTime(.2, t + 3); } buzz([20, 40, 30]); updateUI();
 }
+let relT = 0;
+function logErr(e) { try { localStorage.setItem('rownowaga4.lastErr', JSON.stringify(VERSION + ': ' + String(e && (e.stack || e.message) || e).slice(0, 300))); } catch {} }
+addEventListener('error', e => logErr(e.error || e.message)); addEventListener('unhandledrejection', e => logErr(e.reason));
 function release() {
   if (Object.keys(place).length !== L().pieces.length) { toast('Najpierw zawieś wszystkie owoce'); return; }
-  released = true; updateUI(); sfx('whoosh', () => tone(200, .3, 'triangle', .08)); setMonkey('oh', 1300);
+  released = true; relT = performance.now(); updateUI(); sfx('whoosh', () => tone(200, .3, 'triangle', .08)); setMonkey('oh', 1300);
   setTimeout(() => {
-    if (solved()) { win(); return; }
+    if (solved()) { try { win(); } catch (e) { logErr(e); released = false; updateUI(); say('Ups! Spróbuj jeszcze raz puścić.', 2000); } return; }
     fails++; floats.push({ text: '−' + SCORE.fail, x: 195, y: 590, t: performance.now(), c: '#FF6B57' });
     sfx('fail', () => tone(160, .3, 'sawtooth', .04)); monkeySay('sad'); buzz([40, 60, 40]); setMonkey('sad', 1600);
     setTimeout(() => { released = false; lockSnap(); openHelp(); }, 900);
@@ -1617,7 +1621,7 @@ $('winRetry').onclick = () => load(level);
 $('winMaster').onclick = () => { mode = 'blind'; store.set('mode', mode); load(level); say('Mistrz gra w ciemno. Zawieś wszystkie owoce i puść!', 3500); };
 $('undo').onclick = undo;
 $('reset').onclick = () => { const back = geo.placed.map(q => [q.i, q.x, q.y]); load(level); back.forEach(([i, x, y], k) => setTimeout(() => flyBack(i, x, y), k * 90)); };
-$('release').onclick = () => { if (!released) release(); };
+$('release').onclick = () => { if (!released) release(); else if (!won && performance.now() - (relT || 0) > 4000) { released = false; updateUI(); release(); } };
 $('mLive').onclick = () => { const was = mode === 'blind'; mode = 'live'; store.set('mode', mode); load(level); if (was) unlockSnap(200); say(`Trening: od razu widzisz, jak się przechyla. Za poziom ${SCORE.live} monet.`, 3200); };
 $('mBlind').onclick = () => { mode = 'blind'; store.set('mode', mode); load(level); say(`Mistrz: do zgarnięcia aż ${SCORE.blind} monet! Ale za każde krzywe puszczenie −${SCORE.fail}.`, 4200); };
 
@@ -2240,7 +2244,7 @@ $('feedSay').addEventListener('click', e => { const a = F.act; if (F.state !== '
   if ((a.kind === 'joke' || a.kind === 'riddle') && !a.shown) a.reveal = true;
   const b = e.target.closest('.qa button'); if (a.kind === 'quiz' && b && a.ansT == null) {
     const ok = (b.dataset.a === '1') === a.q[1]; a.ok = ok; a.ansT = (performance.now() - F.t0) / 1000;
-    if (ok) { store.set('pantry', pantry() + 5); feedUI(); bump('quizOk'); checkStickers(); sfx('win', () => tone(880, .2, 'sine', .06)); setTimeout(() => sfx('laugh', () => monkeySay('cheer')), 200); }
+    if (ok) { store.set('pantry', pantry() + 5); feedUI(); bump('quizOk'); checkStickers(); sfx('win', () => tone(880, .2, 'sine', .06)); setTimeout(() => monkeySay('cheer'), 200); }
     else { sfx('nope', () => tone(220, .14, 'triangle', .06)); monkeySay('oh'); }
     bubble('quiz', `${esc(glue(a.q[0]))}<span class="verdict">${ok ? 'Brawo, dobrze! +5 <span class="cIcon" style="width:18px;height:18px;vertical-align:-4px">' + COIN + '</span>' : 'Pudło! To ' + (a.q[1] ? 'prawda' : 'fałsz') + '.'} ${esc(glue(a.q[2]))}</span>`); } });
 $('feed').addEventListener('pointerdown', e => { if (e.target === $('feed')) closeFeed(); });
@@ -2686,7 +2690,7 @@ function settingsHTML() {
     ${canInstall() ? `<button class="btn parentBtn instBtn instLink" id="instApp" data-how="setHow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7 V14 M8.8 11 L12 14.2 L15.2 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zainstaluj grę na telefonie</button>
     <p class="hint instHow" id="setHow" hidden></p>` : ''}
     <button class="btn parentBtn" id="toParent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11 V8 a5 5 0 0 1 10 0 V11" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></svg>Strefa rodzica</button>
-    <h3>Wersja gry</h3><div class="grp"><div class="updRow"><span>Wersja <b>${VERSION}</b></span><button class="btn mini" id="updChk">Sprawdź</button></div><p class="hint" id="updMsg">Gra sama sprawdza nowe wersje i daje znać, gdy jest aktualizacja.</p></div>`;
+    <h3>Wersja gry</h3><div class="grp"><div class="updRow"><span>Wersja <b>${VERSION}</b></span><button class="btn mini" id="updChk">Sprawdź</button></div><p class="hint" id="updMsg">Gra sama sprawdza nowe wersje i daje znać, gdy jest aktualizacja.</p>${(() => { try { const e = JSON.parse(localStorage.getItem('rownowaga4.lastErr')); return e ? `<p class="hint" style="font-size:10px;opacity:.6;word-break:break-all">Ostatni błąd: ${esc(e)}</p>` : ''; } catch { return ''; } })()}</div>`;
 }
 // ---------- strefa rodzica ----------
 let gateAns = 0, gateThen = null;
