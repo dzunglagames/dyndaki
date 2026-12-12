@@ -393,6 +393,7 @@
   #sleep .btn{margin:6px auto 0;display:block;min-width:220px} #sleepOpts .btn{margin-top:8px}
 
 
+  #mstFx{position:fixed;inset:0;z-index:70;pointer-events:none;display:none} #mstFx.show{display:block;pointer-events:auto} #mstFx svg{width:100%;height:100%;display:block}
   /* ---------- ŚWIĄTECZNE WYZWANIE ---------- */
   #xbg,#snow,#xsky{display:none} html.xmas #xbg{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0} html.xmas #bgsvg{display:none}
   html.xmas #snow,html.xmas #xsky{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -510,7 +511,14 @@
   #feedPick button[aria-pressed="true"]{background:var(--pb);border-color:var(--pd);box-shadow:0 3px 0 var(--pd)}
   #pAny{--pb:#DFF5D8;--pd:#3A9A2C} #pJoke{--pb:#FFE680;--pd:#C08A00} #pFact{--pb:#D3ECFF;--pd:#2C86D0} #pTrick{--pb:#E9DDFF;--pd:#7A5BD6} #pRiddle{--pb:#CFF5EC;--pd:#1E9A85} #pQuiz{--pb:#FFD9EC;--pd:#D6457F}
   #feed .card{max-height:calc(100dvh - 12px);overflow-y:auto}
-  #feedScene{display:block;width:100%;height:auto;touch-action:none;margin-top:4px;border-radius:20px;background:linear-gradient(180deg,#BFE6F4 0%,#DDF3FA 62%,#9BCB62 63%,#7DB44F 100%)}
+  #feedScene{display:block;width:100%;height:auto;touch-action:none;margin-top:4px;border-radius:22px;clip-path:inset(0 round 22px);background:#BFE6F4;box-shadow:0 4px 0 rgba(36,50,58,.12),inset 0 0 0 3px rgba(255,255,255,.6);cursor:grab}
+  #feedSay.pop{animation:sayPop .42s cubic-bezier(.2,1.5,.4,1)} @keyframes sayPop{0%{transform:scale(.82);opacity:.3}100%{transform:scale(1);opacity:1}}
+  #feedPick button.bnc svg{animation:chipB .5s cubic-bezier(.2,1.6,.4,1)} @keyframes chipB{0%{transform:scale(.6) rotate(-14deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1)}}
+  #feedPick button[aria-pressed="true"] svg{filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+  #belly .dots span.new{animation:bellyPop .7s cubic-bezier(.2,1.6,.4,1)} @keyframes bellyPop{0%{transform:scale(.2) rotate(-40deg)}60%{transform:scale(1.55) rotate(10deg)}100%{transform:scale(1.1)}}
+  #feedGive{position:relative;overflow:hidden} #feedGive:not([aria-disabled="true"])::after{content:'';position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0));transform:skewX(-20deg);animation:xShine 3.2s ease-in-out infinite;pointer-events:none}
+  .fdCost{position:fixed;z-index:60;transform:translate(-50%,0);font-weight:900;font-size:20px;color:#C62F1D;text-shadow:0 2px 0 #fff,0 0 6px #fff;display:flex;align-items:center;gap:4px;pointer-events:none;animation:fdCost 1.2s ease-out forwards} .fdCost .cIcon{width:20px;height:20px;display:inline-block} @keyframes fdCost{0%{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1;transform:translate(-50%,-14px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+  html.rm #feedSay.pop,html.rm #feedPick button.bnc svg,html.rm #belly .dots span.new,html.rm #feedGive::after{animation:none}
   #belly{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:800;color:#3C4B53}
   #belly .dots{display:flex;gap:3px}
   #belly .dots span{width:26px;height:26px;opacity:.28;filter:grayscale(1);transition:transform .3s,opacity .3s}
@@ -520,7 +528,18 @@
   #winFeed{position:relative;width:100%;margin-top:12px;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:22px;padding:8px 12px 10px 8px;cursor:pointer;font-family:inherit;
     background:linear-gradient(180deg,#FFD27A,#FF9F45);color:#3D1A00;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.1),0 5px 0 #C0561B,0 8px 16px rgba(192,86,27,.3)}
   #winFeed:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 2px 0 #C0561B}
-  #winFeed svg.wm{width:58px;height:58px;flex:none;background:#fff;border-radius:50%;border:3px solid #C0561B;animation:wfWiggle 2.6s ease-in-out .9s infinite;transform-origin:50% 90%}
+  #winFeed{overflow:visible;padding-left:4px;margin-top:34px;animation:wfGlow 2s ease-in-out infinite}
+  @keyframes wfGlow{0%,100%{box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.1),0 5px 0 #C0561B,0 8px 16px rgba(192,86,27,.3)}50%{box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.1),0 5px 0 #C0561B,0 0 26px 6px rgba(255,190,60,.75)}}
+  #winFeed::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.55) 0 2px,transparent 3px),radial-gradient(circle at 78% 18%,rgba(255,255,255,.6) 0 1.6px,transparent 2.6px),radial-gradient(circle at 92% 78%,rgba(255,255,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 46% 86%,rgba(255,255,255,.45) 0 1.4px,transparent 2.4px);pointer-events:none}
+  #winFeed::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%) no-repeat;background-size:260% 100%;animation:wfShine 3.4s ease-in-out infinite;pointer-events:none}
+  @keyframes wfShine{0%,55%{background-position:120% 0}85%,100%{background-position:-60% 0}}
+  #winFeed .wmW{position:relative;flex:none;width:84px;height:70px}
+  #winFeed svg.wm{position:absolute;left:-4px;bottom:-12px;width:100px;height:116px;filter:drop-shadow(0 3px 2px rgba(120,50,0,.35))}
+  #winFeed .wfSay{position:absolute;left:58px;top:-40px;z-index:2;background:#fff;color:#C0561B;font-size:12.5px;font-weight:900;white-space:nowrap;padding:3px 9px;border-radius:12px;border:2.5px solid #C0561B;box-shadow:0 2px 0 rgba(120,50,0,.25);animation:wfSay .5s cubic-bezier(.2,1.6,.4,1)}
+  #winFeed .wfSay::after{content:'';position:absolute;left:8px;bottom:-7px;width:9px;height:9px;background:#fff;border-right:2.5px solid #C0561B;border-bottom:2.5px solid #C0561B;transform:rotate(45deg)}
+  @keyframes wfSay{0%{transform:scale(.4) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
+  #winFeed .n{animation:wfN 1.6s ease-in-out infinite} @keyframes wfN{0%,100%{transform:rotate(5deg) scale(1)}50%{transform:rotate(-4deg) scale(1.12)}}
+  html.rm #winFeed,html.rm #winFeed::after,html.rm #winFeed .n,html.rm #winFeed .wfSay{animation:none}
   #winFeed .t{display:block;font-size:19px;font-weight:900;line-height:1.1}
   #winFeed .s{display:block;margin-top:2px;font-size:13px;font-weight:800;line-height:1.25;color:#5A2A00}
   #winFeed .n{position:absolute;top:-10px;right:-4px;display:flex;align-items:center;gap:2px;background:#C62F1D;color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:3px 9px 3px 4px;box-shadow:0 3px 0 #7E1A0E;transform:rotate(5deg)}
@@ -664,6 +683,7 @@
 <div class="sheet" id="pack" role="dialog" aria-modal="true" aria-labelledby="packT"><div class="card"><button class="xClose" id="packX" aria-label="Zamknij plecak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
   <h2 id="packT">Plecak</h2><p class="hint">Podpowiedzi zdobywasz za postępy w grze. Każdy gracz ma swój plecak.</p><div id="packList"></div></div></div>
 <div id="stickToast" aria-live="polite"></div>
+<div id="mstFx" aria-hidden="true"></div>
 <div class="sheet" id="xIntro" role="dialog" aria-modal="true" aria-labelledby="xiT"><div class="card xCard"><button class="xClose" id="xiX" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button><div id="xiBody"></div></div></div>
 <div id="updBar" class="vCard" role="alert" hidden><span class="vAv" id="updAv"></span><span class="vTx"><b>Nowa wersja gry!</b><span>Dynduś ma dla ciebie nowości.</span></span><button class="btn go" id="updGo">Włącz</button></div>
 <div id="newsCard" class="vCard nCard" role="dialog" aria-modal="false" aria-labelledby="newsT" hidden><div class="nTop"><span class="vAv" id="newsAv"></span><b id="newsT"></b></div><ul id="newsX"></ul><button class="btn go" id="newsOk">Super, dzięki!</button></div>
@@ -725,7 +745,7 @@
   <div class="row"><svg class="monk" viewBox="-46 -48 92 92" id="winMonk"></svg>
     <div style="flex:1"><h2 id="winTitle">Równowaga!</h2><div class="bigscore"><span class="cIcon big"></span><span id="winScore">+100</span></div></div></div>
   <div id="winBreak"></div>
-  <button id="winFeed"><svg class="wm" viewBox="-40 -40 80 80" id="winFeedMonk" aria-hidden="true"></svg><span><span class="t">Nakarm Dyndusia!</span><span class="s">Kup banana za monety – opowie kawał, zdradzi ciekawostkę albo zrobi sztuczkę</span></span><span class="n" id="winFeedN"></span></button>
+  <button id="winFeed"><span class="wmW"><svg class="wm" viewBox="-32 -46 76 88" id="winFeedMonk" aria-hidden="true"></svg><span class="wfSay" id="wfSay">Banan?</span></span><span><span class="t">Nakarm Dyndusia!</span><span class="s">Kup banana za monety – opowie kawał, zdradzi ciekawostkę albo zrobi sztuczkę</span></span><span class="n" id="winFeedN"></span></button>
   <button class="btn" id="winMaster" hidden style="width:100%;margin-top:12px;font-size:17px;background:linear-gradient(180deg,#FFE07A,#FFC84A);color:#3D2200;text-shadow:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 4px 0 #B07A00">Zagraj jako Mistrz · premia ×3</button>
   <div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" id="winRetry" style="flex:1">Jeszcze raz</button><button class="btn solid" id="winNext" style="flex:2">Dalej</button></div>
 </div></div>
@@ -1187,6 +1207,40 @@ const SANTA_HAT = `<g class="sHat"><path d="M -18 -19 C -12 -42, 12 -50, 31 -37 
 const XSTAR = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10 L2.9 -3.2 L10 -3.1 L4.4 1.4 L6.4 8.6 L0 4.4 L-6.4 8.6 L-4.4 1.4 L-10 -3.1 L-2.9 -3.2 Z" fill="#FFD23F" stroke="#B08000" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const XBONUS = 500;   // pula za ukończenie całego Świątecznego wyzwania
 const XITEMS = { hat: { name: 'Czapka Mikołaja dla Dyndusia', get svg() { return `<svg viewBox="-42 -58 84 98" aria-hidden="true">${monkeySVG('cheer', [0, .2], 1, { hat: true })}</svg>`; } } };
+// ---------- Tryb Mistrza 0.30.0: metamorfoza Dyndusia w ninja ----------
+const NJ_BAND = `<g class="njB"><path d="M -21.5 -13 C -14 -27, 14 -27, 21.5 -13 L 22 -7 C 14 -19, -14 -19, -22 -7 Z" fill="#D62F35" stroke="#7E141A" stroke-width="1.3" stroke-linejoin="round"/><path d="M -19 -12.5 C -12 -23.5, 12 -23.5, 19 -12.5" stroke="#FF7A7F" stroke-width="1.4" fill="none" opacity=".75"/><path d="M -21 -9 C -13 -20.5, 13 -20.5, 21 -9" stroke="#8E1A20" stroke-width="1" fill="none" opacity=".7"/><circle cx="0" cy="-18.6" r="4.2" fill="#FFF3C4" stroke="#9A6A00" stroke-width="1"/><path d="M0 -22 L1 -19.4 L3.6 -19.3 L1.6 -17.7 L2.2 -15.2 L0 -16.6 L-2.2 -15.2 L-1.6 -17.7 L-3.6 -19.3 L-1 -19.4 Z" fill="#FFC21A" stroke="#9A6A00" stroke-width=".6"/></g>`;
+function njTails(t) { const w1 = RM ? 0 : Math.sin(t * 9) * 3, w2 = RM ? 0 : Math.sin(t * 9 + 1.3) * 3.6;
+  return `<path d="M 18 -15 C 28 -19, 34 ${(-15 + w1).toFixed(1)}, 46 ${(-14 + w1 * 1.7).toFixed(1)} L 45 ${(-8 + w1 * 1.7).toFixed(1)} C 34 ${(-9 + w1).toFixed(1)}, 27 -11, 18 -9 Z" fill="#D62F35" stroke="#7E141A" stroke-width="1.2" stroke-linejoin="round"/><path d="M 18 -11 C 27 -9, 32 ${(-3 + w2).toFixed(1)}, 41 ${(1 + w2 * 1.5).toFixed(1)} L 37 ${(5 + w2 * 1.5).toFixed(1)} C 30 ${(1 + w2).toFixed(1)}, 25 -4, 17 -6 Z" fill="#B8232A" stroke="#7E141A" stroke-width="1.2" stroke-linejoin="round"/><circle cx="19" cy="-11" r="3.2" fill="#B8232A" stroke="#7E141A" stroke-width="1.1"/>`; }
+let mstT = 0, mstRun = false;
+function mstMorph() { if (RM) { mstSfx(); return; } const el = $('mstFx'); mstT = performance.now(); mstRun = true; el.classList.add('show'); mstSfx(); requestAnimationFrame(mstLoop); }
+function mstSfx() { try { sfx('whoosh'); } catch {} tone(70, .35, 'sine', .22); tone(55, .5, 'sine', .18, .12);
+  [420, 330, 250, 180, 130].forEach((f, k) => tone(f, .07, 'triangle', .05, .33 + k * .035));
+  [1568, 2349, 3136, 2093].forEach((f, k) => tone(f, .7 - k * .1, 'sine', .035, .5 + k * .015));
+  [[90, .62], [70, .78], [90, .94], [60, 1.1]].forEach(([f, d]) => tone(f, .22, 'sine', .24, d)); tone(196, .9, 'triangle', .05, 1.1); tone(294, .9, 'triangle', .04, 1.1); }
+function mstLoop(now) { if (!mstRun) return; const t = (now - mstT) / 1000, el = $('mstFx'), cl = v => Math.max(0, Math.min(1, v)), ez = v => 1 - Math.pow(1 - v, 3);
+  if (t > 2.3) { mstRun = false; el.classList.remove('show'); el.innerHTML = ''; return; }
+  const fadeIn = cl(t / .2), fadeOut = 1 - cl((t - 1.9) / .4), A = Math.min(fadeIn, fadeOut), W = 400, H = 700, cx = 200, cy = 330;
+  let s = `<rect width="${W}" height="${H}" fill="#070B22" opacity="${(.9 * A).toFixed(2)}"/>`;
+  // promienie
+  let rays = ''; for (let k = 0; k < 18; k++) { const a = k * Math.PI / 9 + t * .9; rays += `<path d="M ${cx} ${cy} L ${(cx + 700 * Math.cos(a - .06)).toFixed(0)} ${(cy + 700 * Math.sin(a - .06)).toFixed(0)} L ${(cx + 700 * Math.cos(a + .06)).toFixed(0)} ${(cy + 700 * Math.sin(a + .06)).toFixed(0)} Z" fill="${k % 2 ? '#FFC21A' : '#3B5BD6'}"/>`; }
+  s += `<g opacity="${(.32 * A * cl((t - .45) / .2)).toFixed(2)}">${rays}</g>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="170" fill="url(#mstGlow)" opacity="${(A * cl((t - .45) / .3)).toFixed(2)}"/>`;
+  // Dynduś
+  const pre = t < .45, k2 = cl((t - .45) / .45), sc = pre ? 2.3 + Math.sin(t * 40) * .05 * cl(t / .3) : 2.6 + (1 - ez(k2)) * .6, rot = pre ? Math.sin(t * 30) * 4 * cl(t / .3) : (1 - ez(k2)) * -360;
+  const mk = pre ? monkeySVG('oh', [0, 0], t) : `${monkeySVG('calm', [.2, 0], t, { ninja: true })}`;
+  if (!(t > .38 && t < .5)) s += `<g transform="translate(${cx},${cy + (pre ? 0 : (1 - ez(k2)) * -40)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(2)})" opacity="${A.toFixed(2)}">${mk}</g>`;
+  // dym
+  if (t > .3 && t < 1.2) { const p = cl((t - .3) / .9); for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6 + q * .2, r = 30 + ez(p) * (90 + (q % 3) * 25); s += `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r * .8).toFixed(1)}" r="${(34 + (q % 4) * 8) * (1 - p * .5)}" fill="${q % 2 ? '#E8ECF6' : '#C9D2E6'}" opacity="${((1 - p) * .95).toFixed(2)}"/>`; } }
+  if (t > .42 && t < .62) s += `<rect width="${W}" height="${H}" fill="#fff" opacity="${(1 - (t - .42) / .2).toFixed(2)}"/>`;
+  // shurikeny i iskry
+  if (t > .5) { const p = cl((t - .5) / 1.3); for (let q = 0; q < 2; q++) { const x = q ? W + 40 - p * (W + 80) : -40 + p * (W + 80), y = q ? 150 + p * 40 : 520 - p * 50; s += `<g transform="translate(${x.toFixed(0)},${y.toFixed(0)}) rotate(${(t * 900).toFixed(0)})" opacity="${A.toFixed(2)}"><path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" fill="#C9D2E6" stroke="#4A5578" stroke-width="1.6"/><circle r="3.2" fill="#4A5578"/></g>`; }
+    for (let q = 0; q < 16; q++) { const a = q * .3927, r = 60 + ez(p) * 190, sz = 7 * (1 - p); if (sz > .3) s += `<path transform="translate(${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}) rotate(${(t * 300).toFixed(0)})" d="M0 ${-sz} Q0 0 ${sz} 0 Q0 0 0 ${sz} Q0 0 ${-sz} 0 Q0 0 0 ${-sz}Z" fill="${q % 2 ? '#FFC21A' : '#fff'}"/>`; } }
+  // napis
+  if (t > .62) { const p = cl((t - .62) / .22), tsc = 2.6 - ez(p) * 1.6, sh = p < 1 ? 0 : Math.max(0, 1 - (t - .84) / .25) * Math.sin(t * 90) * 5;
+    s += `<g transform="translate(${(cx + sh).toFixed(1)},${cy + 175}) scale(${tsc.toFixed(2)})" opacity="${(A * cl(p * 2)).toFixed(2)}"><text text-anchor="middle" font-size="34" font-weight="900" font-family="inherit" fill="#FFC21A" stroke="#3B1B00" stroke-width="8" paint-order="stroke" letter-spacing="1">TRYB MISTRZA!</text></g>`;
+    s += `<text x="${cx}" y="${cy + 214}" text-anchor="middle" font-size="19" font-weight="800" font-family="inherit" fill="#fff" opacity="${(A * cl((t - .9) / .25)).toFixed(2)}">Wieszasz w ciemno · premia ×3</text>`; }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="mstGlow"><stop offset="0" stop-color="#FFE68A" stop-opacity=".75"/><stop offset=".5" stop-color="#3B5BD6" stop-opacity=".25"/><stop offset="1" stop-color="#3B5BD6" stop-opacity="0"/></radialGradient></defs>${s}</svg>`;
+  requestAnimationFrame(mstLoop); }
 function monkeySVG(mood, look, t, opts = {}) {
   const bob = RM ? 0 : Math.sin(t * 2.2) * 1.2, jump = opts.jump || 0, y0 = -jump + (mood === 'cheer' && !RM ? -Math.abs(Math.sin(t * 10)) * 6 : 0) + bob * .5;
   const lx = look[0] * 2.6, ly = look[1] * 2, blink = (t % 3.7) < .12, E = '#2A1A10', skin = '#F6D6B0';
@@ -1210,7 +1264,8 @@ function monkeySVG(mood, look, t, opts = {}) {
   else if (mood === 'worried' || mood === 'oh') mouth = `<ellipse cx="0" cy="10" rx="3.6" ry="4.4" fill="#7A1F14"/>`;
   else if (mood === 'sad') mouth = `<path d="M -6 12 Q 0 6 6 12" stroke="${E}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
   else mouth = `<path d="M -6 8 Q 0 12 6 8" stroke="${E}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  return `<g transform="translate(0,${y0.toFixed(1)}) scale(1,${sq})">${tail}
+  const nj = opts.ninja && !opts.sleep;
+  return `<g transform="translate(0,${y0.toFixed(1)}) scale(1,${sq})">${tail}${nj ? njTails(t) : ''}
     <circle cx="-23" cy="-6" r="8" fill="url(#mFur)" stroke="${E}" stroke-width="1.4"/><circle cx="23" cy="-6" r="8" fill="url(#mFur)" stroke="${E}" stroke-width="1.4"/>
     <circle cx="-23" cy="-6" r="4.2" fill="${skin}"/><circle cx="23" cy="-6" r="4.2" fill="${skin}"/>
     <ellipse cx="0" cy="2" rx="23" ry="25" fill="url(#mFur)" stroke="${E}" stroke-width="1.6"/>
@@ -1218,7 +1273,7 @@ function monkeySVG(mood, look, t, opts = {}) {
     <path d="M 0 16 C -19 16, -20 -6, -9 -8 C -4 -9, 0 -5, 0 -4 C 0 -5, 4 -9, 9 -8 C 20 -6, 19 16, 0 16 Z" fill="${skin}"/>
     <ellipse cx="0" cy="21" rx="9" ry="4" fill="${skin}" opacity=".9"/>
     <ellipse cx="-13" cy="5" rx="3.4" ry="2.2" fill="#F29B8B" opacity=".7"/><ellipse cx="13" cy="5" rx="3.4" ry="2.2" fill="#F29B8B" opacity=".7"/>
-    ${eye(-7)}${eye(7)}${brows}${(opts.hat ?? HAT()) ? SANTA_HAT : ''}<ellipse cx="-2" cy="3" rx="1.3" ry="1" fill="${E}"/><ellipse cx="2" cy="3" rx="1.3" ry="1" fill="${E}"/>${mouth}${hands}</g>`;
+    ${eye(-7)}${eye(7)}${nj ? NJ_BAND : ''}${brows}${(opts.hat ?? HAT()) ? SANTA_HAT : ''}<ellipse cx="-2" cy="3" rx="1.3" ry="1" fill="${E}"/><ellipse cx="2" cy="3" rx="1.3" ry="1" fill="${E}"/>${mouth}${hands}</g>`;
 }
 // Typografia: krótkie słowa i liczby nie zostają na końcu wiersza (twarda spacja do następnego słowa).
 const GLUE_RE = /(?<=^|[\s („"«–-])(a|i|o|u|w|z|do|na|po|za|od|ze|we|ku|to|że|by|bo|co|czy|nie|lub|ani|aż|\d+[.,]?\d*)[ ]+/giu;
@@ -1338,7 +1393,7 @@ function render(now) {
   // małpka na gałęzi + dymek
   const left = true, mx = left ? VX0 + 48 : VX0 + VW - 48, my = BRANCH_Y - 38, mood = monkeyMood(now);
   const look = drag ? norm(drag.rx - mx, drag.ry - my) : norm(ROOT.x - mx, ROOT.y - my);
-  s += `<g transform="translate(${mx},${my}) scale(${left ? 1.25 : -1.25},1.25)">${monkeySVG(mood, [look[0] * (left ? 1 : -1), look[1]], t, { jump: monkey.jump })}</g>`;
+  s += `<g transform="translate(${mx},${my}) scale(${left ? 1.25 : -1.25},1.25)">${monkeySVG(mood, [look[0] * (left ? 1 : -1), look[1]], t, { jump: monkey.jump, ninja: isBlind() })}</g>`;
   s += bubbleSVG(bubbleText(), mx, my, left ? 1 : -1);
   // efekty
   for (const q of particles) s += q.k === 'leaf' ? `<use href="#leafS" fill="${q.c}" opacity="${Math.max(0, q.life).toFixed(2)}" transform="translate(${q.x.toFixed(1)},${q.y.toFixed(1)}) rotate(${q.r.toFixed(0)}) scale(.15)"/>`
@@ -1549,7 +1604,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.29.2';
+const VERSION = '0.30.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -1788,12 +1843,13 @@ $('prev').onclick = () => { if (level > 0) { const was = level; load(level - 1);
 $('next').onclick = () => { const was = level; load(level + 1); if (level !== was) navSfx(1); };
 $('winNext').onclick = () => { if (XM && level >= SET.length - 1) exitXmas(); else load(level + 1); };
 $('winRetry').onclick = () => load(level);
-$('winMaster').onclick = () => { mode = 'blind'; store.set('mode', mode); load(level); say('Mistrz gra w ciemno. Zawieś wszystkie owoce i puść!', 3500); };
+$('winMaster').onclick = () => { if (mode !== 'blind') mstMorph(); mode = 'blind'; store.set('mode', mode); load(level); say('Mistrz gra w ciemno. Zawieś wszystkie owoce i puść!', 3500); };
 $('undo').onclick = undo;
 $('reset').onclick = () => { const back = geo.placed.map(q => [q.i, q.x, q.y]); load(level); back.forEach(([i, x, y], k) => setTimeout(() => flyBack(i, x, y), k * 90)); };
 $('release').onclick = () => { if (!released) release(); else if (!won && performance.now() - (relT || 0) > 4000) { released = false; updateUI(); release(); } };
-$('mLive').onclick = () => { const was = mode === 'blind'; mode = 'live'; store.set('mode', mode); load(level); if (was) unlockSnap(200); say(`Trening: od razu widzisz, jak się przechyla. Za poziom ${SCORE.live} monet.`, 3200); };
-$('mBlind').onclick = () => { mode = 'blind'; store.set('mode', mode); load(level); say(`Mistrz: do zgarnięcia aż ${SCORE.blind} monet! Ale za każde krzywe puszczenie −${SCORE.fail}.`, 4200); };
+$('mLive').onclick = () => { const was = mode === 'blind'; if (was) { tone(784, .08, 'sine', .05); tone(523, .12, 'sine', .05, .08); try { sfx('whoosh'); } catch {} } mode = 'live'; store.set('mode', mode); load(level); if (was) unlockSnap(200); say(`Trening: od razu widzisz, jak się przechyla. Za poziom ${SCORE.live} monet.`, 3200); };
+$('mstFx').addEventListener('pointerdown', () => { if (mstT && performance.now() - mstT > 700) mstT = performance.now() - 1900; });
+$('mBlind').onclick = () => { if (mode !== 'blind') mstMorph(); mode = 'blind'; store.set('mode', mode); load(level); say(`Mistrz: do zgarnięcia aż ${SCORE.blind} monet! Ale za każde krzywe puszczenie −${SCORE.fail}.`, 4200); };
 
 const COIN = `<svg viewBox="-20 -20 40 40"><circle r="16.5" fill="#E8A916" stroke="#5A3A00" stroke-width="2.6"/><circle r="12.5" fill="#FFD84D" stroke="#C98A00" stroke-width="1.6"/><path d="M -6 5 C -6 -4, 1 -9, 7 -8 C 7 -1, 2 6, -6 5 Z" fill="#E8A916" stroke="#8A5A00" stroke-width="1.4" stroke-linejoin="round"/><path d="M -6 5 L 4 -5" stroke="#8A5A00" stroke-width="1.2"/><path d="M -10 -6 A 12 12 0 0 1 -2 -12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 const BANANA = `<svg viewBox="-20 -20 40 40"><path d="M-12 -10 C -14 6, -2 16, 14 12 C 6 8, -4 2, -6 -12 Z" fill="#FFD000" stroke="#4A2A00" stroke-width="2.6" stroke-linejoin="round"/><path d="M-9 -6 C -9 4, -1 10, 8 10" stroke="#FFF3A6" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-12 -10 l -2 -4 l 6 0 Z" fill="#4A2A00"/></svg>`;
@@ -2211,7 +2267,7 @@ const TRICK_TXT = { salto: 'Uwaga… salto!', juggle: 'Patrz, żongluję owocami
 const CAT = { riddle: 'Zagadka', quiz: 'Prawda czy fałsz?', joke: 'Kawał', fact: 'Ciekawostka', trick: 'Sztuczka', finale: 'Pełny brzuszek!', eat: 'Mniam!' };
 const ICONS = {"joke": "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"11.5\" fill=\"#FFD23F\" stroke=\"#24323A\" stroke-width=\"1.8\"/><path d=\"M8 11.5 q2 -2.4 4 0 M16 11.5 q2 -2.4 4 0\" stroke=\"#24323A\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M7.5 15 H20.5 Q20 22 14 22 Q8 22 7.5 15 Z\" fill=\"#7A1F14\" stroke=\"#24323A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M10.5 19.5 Q14 18 17.5 19.5\" stroke=\"#F27A6B\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M3.5 12 q-1.5 3 0.5 4.5 q2 -1.5 -0.5 -4.5 Z M24.5 12 q1.5 3 -0.5 4.5 q-2 -1.5 0.5 -4.5 Z\" fill=\"#5BB8E8\"/></svg>", "fact": "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><path d=\"M14 3.5 C 8.5 3.5 5.5 7.5 5.5 11.5 C 5.5 15 8 16.5 9.5 18.5 V20.5 H18.5 V18.5 C 20 16.5 22.5 15 22.5 11.5 C 22.5 7.5 19.5 3.5 14 3.5 Z\" fill=\"#FFE45C\" stroke=\"#24323A\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M11.5 15 L13 11.5 L14 14 L15 11.5 L16.5 15\" stroke=\"#C08A00\" stroke-width=\"1.5\" fill=\"none\" stroke-linejoin=\"round\"/><rect x=\"9.5\" y=\"20.5\" width=\"9\" height=\"3\" rx=\"1\" fill=\"#9FB2BA\" stroke=\"#24323A\" stroke-width=\"1.5\"/><path d=\"M11.5 24.5 H16.5\" stroke=\"#24323A\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M2 11 H3.5 M24.5 11 H26 M5 4 L6 5 M23 4 L22 5\" stroke=\"#C08A00\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>", "trick": "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><path d=\"M5 23 L15.5 12.5\" stroke=\"#24323A\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M5 23 L15.5 12.5\" stroke=\"#7A5BD6\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M19 3 L20.6 7.4 L25 9 L20.6 10.6 L19 15 L17.4 10.6 L13 9 L17.4 7.4 Z\" fill=\"#FFC84A\" stroke=\"#24323A\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M8 6 L8.7 7.8 L10.5 8.5 L8.7 9.2 L8 11 L7.3 9.2 L5.5 8.5 L7.3 7.8 Z M23 18 L23.6 19.4 L25 20 L23.6 20.6 L23 22 L22.4 20.6 L21 20 L22.4 19.4 Z\" fill=\"#FF7AB8\"/></svg>", "any": "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><rect x=\"4\" y=\"12\" width=\"20\" height=\"13\" rx=\"2.5\" fill=\"#E5533D\" stroke=\"#24323A\" stroke-width=\"1.8\"/><rect x=\"2.5\" y=\"8\" width=\"23\" height=\"6\" rx=\"2\" fill=\"#FF7A5C\" stroke=\"#24323A\" stroke-width=\"1.8\"/><path d=\"M14 8 V25\" stroke=\"#FFD23F\" stroke-width=\"3.2\"/><path d=\"M14 8 C 10 2, 5 4, 8 7.5 Z M14 8 C 18 2, 23 4, 20 7.5 Z\" fill=\"#FFD23F\" stroke=\"#24323A\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>", "finale": "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><path d=\"M4 21 L3 8 L9.5 13 L14 5 L18.5 13 L25 8 L24 21 Z\" fill=\"#FFC84A\" stroke=\"#24323A\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"21\" width=\"20\" height=\"3.5\" rx=\"1.2\" fill=\"#E0A526\" stroke=\"#24323A\" stroke-width=\"1.6\"/><circle cx=\"14\" cy=\"16\" r=\"2\" fill=\"#E5533D\"/></svg>", "eat": "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><path d=\"M5 6 C 3 16, 10 24, 23 22 C 16 19, 10 14, 10 5 Z\" fill=\"#FFD000\" stroke=\"#24323A\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M5 6 L 4 3 L 9 3.5 Z\" fill=\"#6B4A1E\"/></svg>", "riddle": "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><path d=\"M5 4 H23 Q26 4 26 7 V17 Q26 20 23 20 H13 L8 25 V20 H5 Q2 20 2 17 V7 Q2 4 5 4 Z\" fill=\"#7EE0C8\" stroke=\"#24323A\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M10.5 9.5 Q11 6.5 14 6.5 Q17.5 6.5 17.5 9.3 Q17.5 11.2 15 12.2 Q14 12.7 14 14\" stroke=\"#24323A\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"17\" r=\"1.5\" fill=\"#24323A\"/></svg>", "quiz": "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"5\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#7CD86A\" stroke=\"#24323A\" stroke-width=\"1.8\"/><path d=\"M4.5 14 L7 16.5 L11 11\" stroke=\"#fff\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14.5\" y=\"5\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#FF7A6B\" stroke=\"#24323A\" stroke-width=\"1.8\"/><path d=\"M17.5 11 L23.5 17 M23.5 11 L17.5 17\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg>"};
 const DUR = { nose: 3.6, drum: 3.2, bubbles: 3.6, magic: 3.2, headstand: 3.2, sing: 3.6, joke: 7, fact: 5, salto: 2.4, juggle: 3.4, dance: 3.4, slip: 3.8, hat: 3.2, finale: 4.5 };
-const F = { open: false, state: 'idle', t0: 0, act: null, drag: null, fly: null, opener: null, conf: [], bag: [], jk: shuffle([...JOKES.keys()]), fc: shuffle([...FACTS.keys()]), tr: shuffle([...TRICKS]) };
+const F = { open: false, state: 'idle', t0: 0, act: null, drag: null, fly: null, opener: null, conf: [], pt: [], peels: [], tk: [], tickle: 0, giggle: 0, hov: null, last: 0, trail: 0, lastBelly: -1, bag: [], jk: shuffle([...JOKES.keys()]), fc: shuffle([...FACTS.keys()]), tr: shuffle([...TRICKS]) };
 const MOUTH = { x: 160, y: 139 }, PILE = { x: 268, y: 176 }, MX = 160, MY = 118, MS = 2.1;
 const bellyN = () => store.get('belly', 0);
 const canFeed = () => pantry() >= FEED_COST && bellyN() < BELLY_MAX;
@@ -2234,9 +2290,9 @@ function nextAct() {
 }
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // Chmurka małpki: cat = kategoria (kolor i ikona nagłówka), body = HTML treści
-function bubble(cat, body) { const el = $('feedSay'); el.dataset.c = cat || ''; el.innerHTML = (cat && CAT[cat] ? `<div class="hd"><span class="ic">${ICONS[cat]}</span>${CAT[cat]}</div>` : '') + body; }
+function bubble(cat, body) { const el = $('feedSay'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); el.dataset.c = cat || ''; el.innerHTML = (cat && CAT[cat] ? `<div class="hd"><span class="ic">${ICONS[cat]}</span>${CAT[cat]}</div>` : '') + body; }
 function pickUI() { document.querySelectorAll('#feedPick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === pick)); }
-document.querySelectorAll('#feedPick button').forEach(b => b.onclick = () => { pick = b.dataset.k; store.set('feedPick', pick); pickUI(); tone(700, .05, 'sine', .04);
+document.querySelectorAll('#feedPick button').forEach(b => b.onclick = () => { pick = b.dataset.k; store.set('feedPick', pick); pickUI(); tone(700, .05, 'sine', .04); tone(1050, .06, 'sine', .035, .06); b.classList.remove('bnc'); void b.offsetWidth; b.classList.add('bnc'); F.hop = performance.now();
   if (F.state === 'idle') bubble('', { any: 'Niespodzianka! Sam wybiorę, czym cię zaskoczyć.', joke: 'Kawał? Mam ich pełną kieszeń!', fact: 'Ciekawostka? Uwielbiam! Zakładam okulary.', trick: 'Sztuczka? Patrz uważnie, będzie widowisko!', riddle: 'Zagadka? Dobra, ale nie podpowiadam!', quiz: 'Quiz! Powiem coś o dżungli, a ty zgadnij: prawda czy fałsz?' }[pick]); });
 function feedSay(html) { bubble('', html); }
 function feedUI() {
@@ -2245,7 +2301,7 @@ function feedUI() {
   $('feedBtn').classList.toggle('ready', canFeed() && !F.open);
   $('feedBtn').setAttribute('aria-label', `Masz ${p} ${plM(p)}. Kup banany i nakarm Dyndusia`);
   $('feedInfo').innerHTML = `Masz <b>${p}</b> <span class="cIcon" style="width:18px;height:18px;vertical-align:-4px">${COIN}</span> ${plM(p)}. <b>1 banan = ${FEED_COST}</b> <span class="cIcon" style="width:18px;height:18px;vertical-align:-4px">${COIN}</span>, więc stać cię na ${n} ${plB(n)}.`;
-  $('belly').querySelector('.dots').innerHTML = Array.from({ length: BELLY_MAX }, (_, k) => `<span class="${k < b ? 'full' : ''}">${BANANA}</span>`).join('');
+  if (F.lastBelly !== b) { $('belly').querySelector('.dots').innerHTML = Array.from({ length: BELLY_MAX }, (_, k) => `<span class="${k < b ? 'full' : ''}${k === b - 1 && F.lastBelly >= 0 && b > F.lastBelly ? ' new' : ''}">${BANANA}</span>`).join(''); F.lastBelly = b; }
   $('bellyTxt').textContent = `${b} z ${BELLY_MAX}`;
   const busy = F.state !== 'idle', g = $('feedGive');
   g.innerHTML = busy ? (F.act && F.act.kind === 'quiz' && F.act.ansT == null ? 'Odpowiedz Dyndusiowi' : F.act && (F.act.kind === 'riddle' || F.act.kind === 'joke') && !F.act.shown ? 'Stuknij chmurkę' : 'Chwileczkę…') : b >= BELLY_MAX ? 'Brzuszek pełny' : p < FEED_COST ? 'Za mało monet' : `Daj banana · ${FEED_COST} <span class="cIcon" style="width:22px;height:22px;vertical-align:-5px">${COIN}</span>`;
@@ -2258,7 +2314,7 @@ function idleLine() {
   return ['Banan? Dla mnie? Przeciągnij go do mojej buzi!', 'Mniam, czuję banany! Daj jednego, to coś ci pokażę.', 'Kup mi banana za monety, to opowiem kawał albo zrobię sztuczkę!'][Math.floor(Math.random() * 3)];
 }
 function openFeed() {
-  F.open = true; F.opener = document.activeElement; F.state = 'idle'; F.act = null; F.drag = null; F.fly = null; F.conf = [];
+  F.open = true; F.opener = document.activeElement; F.state = 'idle'; F.act = null; F.drag = null; F.fly = null; F.conf = []; F.pt = []; F.peels = []; F.last = 0; F.lastBelly = -1;
   feedSay(idleLine()); pickUI(); feedUI(); $('feed').classList.add('show'); $('feedGive').focus();
   monkeySay('happy'); requestAnimationFrame(feedLoop);
   requestAnimationFrame(() => { const c = $('feed').querySelector('.card'); if (c) c.scrollTop = 0; });
@@ -2267,17 +2323,22 @@ function closeFeed() { F.open = false; F.state = 'idle'; $('feed').classList.rem
 function give(x0, y0) {
   if (F.state !== 'idle') return;
   if (!canFeed()) { feedSay(idleLine()); monkeySay('oh'); sfx('nope', () => tone(220, .12, 'triangle', .05)); return; }
-  store.set('pantry', pantry() - FEED_COST);
+  store.set('pantry', pantry() - FEED_COST); try { const r = $('feedGive').getBoundingClientRect(), d = document.createElement('div'); d.className = 'fdCost'; d.innerHTML = `−${FEED_COST} <span class="cIcon">${COIN}</span>`; d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = r.top + 'px'; fxLayer().appendChild(d); setTimeout(() => d.remove(), 1300); } catch {}
   F.fly = { x0, y0 }; F.state = 'fly'; F.t0 = performance.now(); feedUI();
 }
 function startEat() {
   F.state = 'eat'; F.t0 = performance.now(); bubble('eat', 'Mniam, mniam, mniam…');
+  fdFx('crumb', MOUTH.x, MOUTH.y, 10, { a: -Math.PI / 2, sp: 2.2, v: 90, g: 260, life: .9, col: ['#FFE680', '#F5C542', '#FFF3A6'] }); fdFx('heart', MOUTH.x + 44, MOUTH.y - 50, 3, { a: -Math.PI / 2, sp: 1.2, v: 55, life: 1.4, col: ['#FF5A7A', '#FF8AB3', '#FF4D57'] });
+  ['Mniam!', 'Pycha!', 'Mmm!'].forEach((w, k) => setTimeout(() => F.open && fdFx('txt', MX + (k - 1) * 70, 64 - k * 4, 1, { a: -Math.PI / 2, sp: 0, v: 26, life: 1.1, col: ['#E5333A', '#F07A1A', '#C2185B'][k], txt: w, s: 1.1 }), k * 380));
+  F.peels.push({ x0: MOUTH.x, y0: MOUTH.y, x1: Math.random() < .5 ? 92 + Math.random() * 18 : 214 + Math.random() * 18, y1: 196 + Math.random() * 6, t0: performance.now() + 900, r: Math.random() * 60 - 30 }); if (F.peels.length > 6) F.peels.shift();
+  setTimeout(() => F.open && tone(330, .08, 'triangle', .05), 900);
   sfx('eat', () => { for (let k = 0; k < 6; k++) tone(150 + Math.random() * 90, .07, 'square', .045, .05 + k * .19); });
   const b = bellyN() + 1; store.set('belly', b); feedUI(); bump('bananas'); checkStickers();
 }
 function startAct(kind) {
   F.act = kind === 'finale' ? { kind: 'finale' } : nextAct(); F.state = 'act'; feedUI(); F.t0 = performance.now(); F.conf = [];
-  const a = F.act;
+  const a = F.act, cc = { joke: '#FFC21A', fact: '#2C86D0', riddle: '#1E9A85', quiz: '#D6457F', finale: '#F07A1A' }[a.kind] || '#7A5BD6';
+  fdFx('ring', MX, MY - 6, 1, { v: 0, life: .7, col: cc, s: 1.4 }); fdFx('star', MX, MY - 10, 12, { v: 110, life: .9, col: [cc, '#FFE14D', '#fff'], s: 1.2 }); tone(660, .07, 'sine', .04); tone(990, .1, 'sine', .04, .07);
   if (a.kind === 'joke') { a.rt = Math.max(3, a.j[0].length * .055); bubble('joke', `${esc(glue(a.j[0]))}<span class="guess">Zgadniesz? <i>…</i> Stuknij chmurkę, żeby poznać odpowiedź</span>`); a.shown = false; monkeySay('oh'); }
   else if (a.kind === 'riddle') { a.rt = Math.max(4, a.j[0].length * .06); bubble('riddle', `${esc(glue(a.j[0]))}<span class="guess">Wiesz? <i>…</i> Stuknij chmurkę, żeby poznać odpowiedź</span>`); a.shown = false; monkeySay('oh'); }
   else if (a.kind === 'quiz') { bubble('quiz', `${esc(glue(a.q[0]))}<div class="qa"><button class="yes" data-a="1">Prawda</button><button class="no" data-a="0">Fałsz</button></div>`); monkeySay('oh'); }
@@ -2292,34 +2353,99 @@ function endAct() {
   if (bellyN() >= BELLY_MAX) feedSay(idleLine());
   feedUI();
 }
+// ---------- karmienie 0.30.0: piknik w dżungli, cząsteczki, łaskotki, skórki, brzuszek ----------
+const FEED_BG = (() => {
+  const bump = (y, amp, step, col, seed) => { let x = -10, d = `M -10 215 L -10 ${y}`, k = seed; while (x < 330) { const w = step * (.75 + ((k * 37) % 10) / 20), h = amp * (.6 + ((k * 53) % 10) / 14); d += ` Q ${(x + w * .1).toFixed(0)} ${(y - h).toFixed(0)} ${(x + w / 2).toFixed(0)} ${(y - h).toFixed(0)} Q ${(x + w * .9).toFixed(0)} ${(y - h).toFixed(0)} ${(x + w).toFixed(0)} ${y}`; x += w; k++; } return `<path d="${d} L 330 215 Z" fill="${col}"/>`; };
+  const flower = (x, y, c, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="2.2" fill="#FFD23F"/></g>`;
+  const mush = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-3" y="-8" width="6" height="9" rx="2" fill="#FFF3DC" stroke="#8A6A4A" stroke-width="1"/><path d="M -10 -7 Q 0 -20 10 -7 Z" fill="#E5484D" stroke="#8A2A20" stroke-width="1"/><circle cx="-4" cy="-11" r="1.6" fill="#fff"/><circle cx="3" cy="-13" r="1.3" fill="#fff"/><circle cx="5" cy="-9" r="1.1" fill="#fff"/></g>`;
+  const palm = (x, y, h, c) => { let o = `<g fill="${c}"><path d="M ${x - 2} ${y} Q ${x + 3} ${y - h / 2} ${x + 4} ${y - h} L ${x + 6} ${y - h} Q ${x + 5} ${y - h / 2} ${x + 2} ${y} Z"/>`; for (const a of [-160, -120, -80, -40, -5]) { const r = a * Math.PI / 180, L = 22, ex = x + 5 + L * Math.cos(r), ey = y - h + L * Math.sin(r) + 8; o += `<path d="M ${x + 5} ${y - h} Q ${(x + 5 + L * .5 * Math.cos(r)).toFixed(1)} ${(y - h + L * .5 * Math.sin(r) - 5).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} Q ${(x + 5 + L * .45 * Math.cos(r)).toFixed(1)} ${(y - h + L * .45 * Math.sin(r) + 2).toFixed(1)} ${x + 5} ${y - h} Z"/>`; } return o + '</g>'; };
+  return `<defs><linearGradient id="fdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD0F4"/><stop offset=".55" stop-color="#C6EDF7"/><stop offset="1" stop-color="#EDF9EE"/></linearGradient>
+    <radialGradient id="fdSun" cx="40" cy="26" r="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6C4" stop-opacity=".95"/><stop offset=".3" stop-color="#FFF3B8" stop-opacity=".35"/><stop offset="1" stop-color="#FFF3B8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fdGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93D16A"/><stop offset="1" stop-color="#5EA843"/></linearGradient>
+    <pattern id="fdChk" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#FFF7EE"/><rect width="8" height="5" fill="#F05A5F"/><rect x="8" y="5" width="8" height="5" fill="#F05A5F"/><rect width="16" height="10" fill="none" stroke="#fff" stroke-width=".4" opacity=".6"/></pattern>
+    <linearGradient id="fdBsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99A52"/><stop offset="1" stop-color="#A8672C"/></linearGradient></defs>
+    <rect width="320" height="215" fill="url(#fdSky)"/><rect width="320" height="215" fill="url(#fdSun)"/><circle cx="40" cy="26" r="14" fill="#FFF8D6"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="236" cy="34" rx="22" ry="7"/><circle cx="228" cy="30" r="8"/><circle cx="242" cy="27" r="10"/><ellipse cx="120" cy="52" rx="15" ry="5" opacity=".7"/><circle cx="116" cy="49" r="6" opacity=".7"/><circle cx="125" cy="47" r="7" opacity=".7"/></g>
+    ${bump(138, 16, 34, '#B9E2BC', 2)}${palm(54, 140, 42, '#A3D6A6')}${palm(250, 142, 36, '#A3D6A6')}
+    ${bump(160, 14, 28, '#86C77E', 5)}
+    ${flower(22, 156, '#FF7EB6', .9)}${flower(76, 158, '#FFFFFF', .7)}${flower(232, 156, '#FFB347', .8)}${flower(300, 158, '#FF7EB6', .75)}
+    <path d="M -10 178 Q 80 166 160 172 Q 240 166 330 176 L 330 215 L -10 215 Z" fill="url(#fdGr)"/>
+    <g stroke="#4E9A3A" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M 12 196 l -3 -8 M 15 196 l 0 -9 M 18 196 l 3 -7"/><path d="M 300 204 l -3 -8 M 303 204 l 0 -9 M 306 204 l 3 -7"/><path d="M 96 207 l -2 -6 M 99 207 l 1 -7"/></g>
+    ${mush(34, 200, 1)}${mush(48, 204, .7)}${flower(84, 202, '#FFE14D', .7)}${flower(222, 206, '#FF7EB6', .6)}
+    <g transform="translate(160,196)"><ellipse rx="86" ry="15" fill="rgba(60,90,40,.25)" transform="translate(2,3)"/><ellipse rx="86" ry="15" fill="url(#fdChk)" stroke="#D84A50" stroke-width="1.2"/></g>`;
+})();
+function feedVines(T) { const sw = a => RM ? 0 : Math.sin(T * 1.3 + a) * 3; let o = '';
+  for (const [x, L, ph, dir] of [[10, 74, 0, 1], [30, 44, 1.7, -1], [310, 64, 2.4, -1], [292, 36, 3.6, 1]]) {
+    o += `<g transform="rotate(${sw(ph).toFixed(2)} ${x} 0)"><path d="M ${x} -2 Q ${x + 6 * dir} ${L / 2} ${x} ${L}" stroke="#4E8A3A" stroke-width="2.4" fill="none"/>`;
+    for (let k = 1; k <= Math.floor(L / 13); k++) { const y = k * 13, s = k % 2 ? 1 : -1; o += `<path transform="translate(${x + 2 * dir},${y}) rotate(${s * 55})" d="M0 0 Q5 -4 0 -12 Q-5 -4 0 0Z" fill="${k % 3 ? '#5FAE4C' : '#78C25E'}"/>`; }
+    o += '</g>'; }
+  return o; }
+function feedAmbient(T) { let o = '';
+  for (let k = 0; k < 7; k++) { const x = 40 + k * 40 + Math.sin(T * .6 + k * 1.9) * 18, y = 70 + Math.cos(T * .8 + k * 1.3) * 26 + (k % 3) * 10, a = .35 + .5 * Math.abs(Math.sin(T * 1.7 + k)); o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#FFF6B0" opacity="${(a * .35).toFixed(2)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4" fill="#FFFBE0" opacity="${a.toFixed(2)}"/>`; }
+  const c = (T % 18) / 18; if (c < .55 && !RM) { const p = c / .55, bx = -20 + p * 360, by = 46 + Math.sin(p * 9) * 14, fl = Math.abs(Math.sin(T * 16)) * .7 + .3;
+    o += `<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${(.42 * fl).toFixed(2)},.42)">${critSprite('butterfly', T, { dir: 1 })}</g>`; }
+  const l = (T % 11) / 11; if (l < .5 && !RM) { const p = l / .5, lx = 250 - p * 60 + Math.sin(p * 12) * 12, ly = -6 + p * 180; o += `<path transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${(p * 540).toFixed(0)})" d="M0 -5 Q4 0 0 5 Q-4 0 0 -5Z" fill="#6CBF57" opacity="${(1 - p * .6).toFixed(2)}"/>`; }
+  return o; }
+// cząsteczki
+function fdFx(kind, x, y, n, o = {}) { if (RM && n > 3) n = 3; for (let k = 0; k < n; k++) { const a = o.a != null ? o.a + (Math.random() - .5) * (o.sp || 1) : Math.random() * Math.PI * 2, v = (o.v || 60) * (.5 + Math.random() * .8);
+  F.pt.push({ kind, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v + (o.vy || 0), g: o.g != null ? o.g : 0, life: o.life || 1, max: o.life || 1, col: Array.isArray(o.col) ? o.col[k % o.col.length] : (o.col || '#FFD23F'), s: o.s || 1, r: Math.random() * 360, txt: o.txt }); } }
+function fdFxDraw(dt) { let o = '';
+  F.pt = F.pt.filter(p => (p.life -= dt) > 0);
+  for (const p of F.pt) { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 260; const a = Math.min(1, p.life / p.max * 1.6), k = 1 - p.life / p.max;
+    if (p.kind === 'heart') o += `<path transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${(p.s * (.25 + Math.min(k * 3, 1) * .12)).toFixed(2)})" d="M0 22 C -12 14 -24 6 -24 -6 C -24 -15 -16 -20 -10 -20 C -5 -20 -2 -17 0 -13 C 2 -17 5 -20 10 -20 C 16 -20 24 -15 24 -6 C 24 6 12 14 0 22Z" fill="${p.col}" stroke="#fff" stroke-width="3" opacity="${a.toFixed(2)}"/>`;
+    else if (p.kind === 'star') { const s = 5 * p.s * (1 - k * .5); o += `<path transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.r.toFixed(0)})" d="M0 ${-s} Q0 0 ${s} 0 Q0 0 0 ${s} Q0 0 ${-s} 0 Q0 0 0 ${-s}Z" fill="${p.col}" opacity="${a.toFixed(2)}"/>`; }
+    else if (p.kind === 'crumb') o += `<ellipse cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" rx="${(2.2 * p.s).toFixed(1)}" ry="${(1.6 * p.s).toFixed(1)}" fill="${p.col}" opacity="${a.toFixed(2)}"/>`;
+    else if (p.kind === 'conf') o += `<rect x="-3" y="-1.6" width="6" height="3.2" rx=".8" fill="${p.col}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.r.toFixed(0)})" opacity="${a.toFixed(2)}"/>`;
+    else if (p.kind === 'ring') o += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(10 + k * 70 * p.s).toFixed(1)}" fill="none" stroke="${p.col}" stroke-width="${(5 * (1 - k)).toFixed(1)}" opacity="${(1 - k).toFixed(2)}"/>`;
+    else if (p.kind === 'txt') { const sc = k < .15 ? .5 + k / .15 * .7 : 1.2 - Math.min(.2, (k - .15)); o += `<text transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${sc.toFixed(2)}) rotate(${(Math.sin(p.r / 40) * 6).toFixed(1)})" text-anchor="middle" font-size="${(17 * p.s).toFixed(0)}" font-weight="900" fill="${p.col}" stroke="#fff" stroke-width="4" paint-order="stroke" font-family="inherit" opacity="${a.toFixed(2)}">${p.txt}</text>`; } }
+  return o; }
+function fdPeels(now) { let o = '';
+  for (const p of F.peels) { const k = Math.min(1, (now - p.t0) / 750), x = p.x0 + (p.x1 - p.x0) * k, y = p.y0 + (p.y1 - p.y0) * k - Math.sin(k * Math.PI) * 70, r = k < 1 ? k * 720 : p.r;
+    if (k >= 1 && !p.landed) { p.landed = true; tone(260, .06, 'triangle', .04); fdFx('star', p.x1, p.y1, 3, { v: 30, life: .5, col: '#FFE680' }); }
+    o += peelSVG(x, y, r, .8); }
+  return o; }
+const BASKET = { back: `<path d="M -26 -2 Q 0 -10 26 -2" stroke="#8A5226" stroke-width="3" fill="none"/>`, front: `<path d="M -27 -2 L -21 22 Q 0 28 21 22 L 27 -2 Q 0 6 -27 -2 Z" fill="url(#fdBsk)" stroke="#6E3E18" stroke-width="1.6" stroke-linejoin="round"/><path d="M -24 6 Q 0 13 24 6 M -22 14 Q 0 20 22 14" stroke="#8A5226" stroke-width="1.6" fill="none"/><path d="M -14 0 L -11 24 M -4 3 L -3 26 M 6 3 L 5 26 M 15 0 L 12 24" stroke="#C88540" stroke-width="1.3" opacity=".8"/><path d="M -27 -2 Q 0 6 27 -2" stroke="#F2C27A" stroke-width="2" fill="none"/>` };
+function fdTickle(p) { const now = performance.now(); F.tk = F.tk.filter(t => now - t < 2200); F.tk.push(now); F.tickle = now;
+  fdFx('heart', p.x, p.y - 10, 2, { a: -Math.PI / 2, sp: 1.4, v: 50, life: 1.1, col: ['#FF5A7A', '#FF8AB3'] });
+  [880, 1046, 1318].forEach((f, k) => tone(f + Math.random() * 60, .07, 'sine', .04, k * .07));
+  if (F.tk.length >= 5) { F.tk = []; F.giggle = now; monkeySay('cheer'); feedSay('Ha ha ha! Przestań, łaskocze! Ha ha!'); fdFx('conf', MX, MY - 30, 18, { a: -Math.PI / 2, sp: 2.4, v: 120, g: 160, life: 1.6, col: ['#FF7A1A', '#F0207A', '#FFD000', '#4CD12E', '#2C86D0'] });
+    [523, 659, 784, 659, 523, 784, 1046].forEach((f, k) => tone(f, .09, 'square', .03, k * .09)); }
+  else feedSay(['Hi hi, łaskocze!', 'Hej, to łaskocze! Hi hi!', 'He he he!', 'Jeszcze raz! Hi hi!'][Math.floor(Math.random() * 4)] + (canFeed() && F.tk.length < 2 ? ' Ale banan byłby lepszy…' : '')); }
 function peelSVG(x, y, r = 0, s = 1) {
   return `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><path d="M0 -4 C -4 -10, -14 -10, -18 2 C -10 -2, -4 0, 0 4 C 4 0, 10 -2, 18 2 C 14 -10, 4 -10, 0 -4 Z" fill="#FFD000" stroke="#4A2A00" stroke-width="2" stroke-linejoin="round"/><path d="M0 -4 C -1 -10, 1 -14, 0 -16" stroke="#4A2A00" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M -2 4 C -2 12, 2 12, 2 4" fill="#FFF3A6" stroke="#4A2A00" stroke-width="1.6"/></g>`;
 }
 function feedLoop(now) {
   if (!F.open) return;
-  const T = now / 1000, t = (now - F.t0) / 1000, cl = v => Math.max(0, Math.min(1, v)), ez = v => v * v * (3 - 2 * v);
+  const T = now / 1000, t = (now - F.t0) / 1000, cl = v => Math.max(0, Math.min(1, v)), ez = v => v * v * (3 - 2 * v), dt = F.last ? Math.min(.05, (now - F.last) / 1000) : .016; F.last = now;
   let x = MX, y = MY, rot = 0, sx = MS, sy = MS, mood = 'calm', look = [0, .3], over = '', front = '', back = '';
   const banana = (bx, by, r = 0, sc = 1) => `<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${r.toFixed(0)}) scale(${sc.toFixed(2)})">${fruitSVG('banana', 1)}</g>`;
   if (F.state === 'idle') {
     mood = canFeed() ? 'happy' : bellyN() >= BELLY_MAX ? 'happy' : 'sad';
-    if (F.drag) { const dx = F.drag.x - MOUTH.x, dy = F.drag.y - MOUTH.y, d = Math.hypot(dx, dy); look = [dx / (d + 40), dy / (d + 40)]; if (d < 90) mood = 'oh'; }
+    const brth = RM ? 0 : Math.sin(T * 2.4) * .018; sy = MS * (1 + brth); sx = MS * (1 - brth * .5);
+    if (F.drag) { const dx = F.drag.x - MOUTH.x, dy = F.drag.y - MOUTH.y, d = Math.hypot(dx, dy); look = [dx / (d + 40), dy / (d + 40)]; if (d < 120) mood = 'oh';
+      x = MX + Math.max(-9, Math.min(9, dx * .07)); rot = Math.max(-7, Math.min(7, dx * .05));
+      if (d < 120 && !RM) { const g = (T % .8) / .8; front += `<circle cx="${MOUTH.x}" cy="${MOUTH.y}" r="${(12 + g * 18).toFixed(1)}" fill="none" stroke="#FFD23F" stroke-width="3" opacity="${((1 - g) * (1 - d / 120)).toFixed(2)}"/>`; }
+      if (!RM && now - F.trail > 45) { F.trail = now; fdFx('star', F.drag.x + (Math.random() - .5) * 14, F.drag.y + (Math.random() - .5) * 14, 1, { v: 12, life: .5, col: ['#FFE14D', '#fff'], s: .8 }); } }
+    else if (F.hov && now - F.hov.t < 1600) { const dx = F.hov.x - MX, dy = F.hov.y - MY, d = Math.hypot(dx, dy); look = [dx / (d + 30), dy / (d + 30)]; }
     else if (canFeed()) look = [.7, .4];
+    if (now - F.tickle < 650 && !RM) { const k = (now - F.tickle) / 650; rot = Math.sin(k * 28) * 9 * (1 - k); sx = MS * (1 + Math.sin(k * 20) * .05 * (1 - k)); mood = 'cheer'; }
+    if (now - F.giggle < 1400 && !RM) { const k = (now - F.giggle) / 1400; rot = k * 360; y = MY - Math.sin(k * Math.PI) * 40; mood = 'cheer'; }
+    if (F.hop && now - F.hop < 400 && !RM) { const k = (now - F.hop) / 400; y = MY - Math.sin(k * Math.PI) * 14; }
+    if (F.shake && now - F.shake < 500 && !RM) x += Math.sin((now - F.shake) / 25) * 4 * (1 - (now - F.shake) / 500);
   } else if (F.state === 'fly') {
     const p = cl(t / .5), e = ez(p), bx = F.fly.x0 + (MOUTH.x - F.fly.x0) * e, by = F.fly.y0 + (MOUTH.y - F.fly.y0) * e - Math.sin(p * Math.PI) * 50;
     mood = 'oh'; look = [(bx - MX) / 120, (by - MY) / 120]; front += banana(bx, by, p * 360, 1 - p * .4);
     if (p >= 1) startEat();
   } else if (F.state === 'eat') {
-    const c = Math.sin(t * 34); sy = MS * (1 + c * .025); y = MY - Math.abs(c) * 2; mood = 'happy'; look = [0, 0];
+    const c = Math.sin(t * 34), gl = t < .22 ? Math.sin(t / .22 * Math.PI) : 0; sy = MS * (1 + c * .025 + gl * .09); sx = MS * (1 - gl * .06); y = MY - Math.abs(c) * 2 - gl * 6; mood = 'happy'; look = [0, 0];
     over += `<ellipse cx="0" cy="11.5" rx="9.5" ry="6.5" fill="#F6D6B0"/><ellipse cx="-11" cy="10" rx="${6.5 + c}" ry="${5.5 + c * .6}" fill="#F6D6B0" stroke="#C99E77" stroke-width=".8"/><ellipse cx="11" cy="10" rx="${6.5 - c}" ry="${5.5 - c * .6}" fill="#F6D6B0" stroke="#C99E77" stroke-width=".8"/><path d="M -4 11 Q 0 ${12 + c * 2} 4 11" stroke="#2A1A10" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-    if (t < .5) front += peelSVG(MOUTH.x + 4, MOUTH.y + 2 + t * 10, 0, 1 - t);
-    const words = ['Mniam!', 'Mniam!', 'Pycha!'];
-    for (let k = 0; k < 3; k++) { const tt = t - k * .4; if (tt > 0 && tt < 1) front += `<text x="${MX + (k - 1) * 60}" y="${60 - tt * 30}" text-anchor="middle" font-size="16" font-weight="900" fill="#B0261B" opacity="${(1 - tt).toFixed(2)}" font-family="inherit">${words[k]}</text>`; }
+    if (!RM && Math.random() < dt * 9) fdFx('crumb', MOUTH.x + (Math.random() - .5) * 16, MOUTH.y + 4, 1, { a: -Math.PI / 2, sp: 2.4, v: 60, g: 260, life: .7, col: ['#FFE680', '#F5C542'] });
     if (t > 1.4) startAct();
   } else if (F.state === 'act') {
     const a = F.act, k = a.kind;
     if (k === 'joke' || k === 'riddle') {
       if (!a.reveal) { mood = 'point'; look = [-.3, -.2]; }
-      else { if (!a.shown) { a.shown = true; a.rt = t; bubble(k, `${esc(glue(a.j[0]))}<span class="punch">${k === 'riddle' ? 'To… ' : ''}${esc(glue(a.j[1]))}</span>`); feedUI(); setTimeout(() => k === 'joke' ? sfx('laugh', () => monkeySay('cheer')) : (sfx('tada', () => tone(784, .2, 'sine', .06)), monkeySay('happy')), 150); }
+      else { if (!a.shown) { a.shown = true; a.rt = t; fdFx('conf', MX, MY - 40, 20, { a: -Math.PI / 2, sp: 2.6, v: 130, g: 170, life: 1.6, col: ['#FF7A1A', '#F0207A', '#FFD000', '#4CD12E', '#2C86D0'] }); bubble(k, `${esc(glue(a.j[0]))}<span class="punch">${k === 'riddle' ? 'To… ' : ''}${esc(glue(a.j[1]))}</span>`); feedUI(); setTimeout(() => k === 'joke' ? sfx('laugh', () => monkeySay('cheer')) : (sfx('tada', () => tone(784, .2, 'sine', .06)), monkeySay('happy')), 150); }
         mood = 'cheer'; rot = RM ? 0 : Math.sin(t * 14) * 4; y = MY - (RM ? 0 : Math.abs(Math.sin(t * 9)) * 6);
         const tt = t - a.rt; if (tt < 2 && k === 'riddle') for (let q = 0; q < 4; q++) { const an = q * 1.57 + tt * 2; front += `<text x="${(MX + Math.cos(an) * 60).toFixed(1)}" y="${(MY - 20 + Math.sin(an) * 40).toFixed(1)}" font-size="18" fill="#FFC84A" stroke="#B07A00" stroke-width=".8" text-anchor="middle" opacity="${(1 - tt / 2).toFixed(2)}">★</text>`; }
         if (tt < 2 && k === 'joke') for (let q = 0; q < 3; q++) front += `<text x="${MX + 60 + q * 14}" y="${70 - q * 16 - tt * 10}" font-size="${14 + q * 2}" font-weight="900" fill="#5B3FB0" opacity="${(1 - tt / 2).toFixed(2)}" font-family="inherit">ha</text>`; }
@@ -2386,16 +2512,18 @@ function feedLoop(now) {
     }
     if (t > (k === 'riddle' || k === 'joke' ? (a.shown ? a.rt + 4 : 1e9) : k === 'quiz' ? (a.ansT == null ? 1e9 : a.ansT + Math.max(4, a.q[2].length / 11)) : k === 'fact' ? Math.max(DUR.fact, (a.f[0].length + a.f[1].length) / 11) : DUR[k] * (RM ? .8 : 1))) endAct();
   }
-  // kiść bananów do przeciągania
+  { const bb = bellyN(); if (bb > 0 && !(F.state === 'act' && F.act && (F.act.kind === 'magic'))) over = `<ellipse cx="0" cy="18" rx="${(7 + bb * 1.2).toFixed(1)}" ry="${(4.5 + bb * .9).toFixed(1)}" fill="#F6D6B0" stroke="#D9B48C" stroke-width=".8"/><path d="M -2 ${(18 + bb * .3).toFixed(1)} q 2 1.6 4 0" stroke="#C99E77" stroke-width="1" fill="none"/>` + over; }
+  // kiść bananów w koszyku do przeciągania
   let pile = '';
   const n = Math.min(3, Math.floor(pantry() / FEED_COST) - (F.drag ? 1 : 0));
   [[0, 6, -20], [16, 10, 10], [-14, 12, -40]].slice(0, Math.max(0, n)).forEach(([dx, dy, r]) => pile += banana(PILE.x + dx, PILE.y + dy, r, 1.05));
   if (canFeed() && F.state === 'idle' && !F.drag && !RM) { const g = (T % 1.6) / 1.6; pile += `<circle cx="${PILE.x}" cy="${PILE.y + 6}" r="${22 + g * 16}" fill="none" stroke="#fff" stroke-width="3" opacity="${(1 - g).toFixed(2)}"/>`; }
   const cnt = Math.floor(pantry() / FEED_COST);
-  pile += `<g transform="translate(${PILE.x + 22},${PILE.y + 22})"><rect x="-18" y="-11" width="36" height="22" rx="11" fill="#24323A"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="inherit">×${cnt}</text></g>`;
+  pile = `<g transform="translate(${PILE.x},${PILE.y + 12})">${BASKET.back}</g>` + pile + `<g transform="translate(${PILE.x},${PILE.y + 12})">${BASKET.front}</g>`;
+  pile += `<g transform="translate(${PILE.x + 24},${PILE.y - 18})"><rect x="-17" y="-11" width="34" height="22" rx="11" fill="#24323A" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="inherit">×${cnt}</text></g>`;
   if (F.drag) front += banana(F.drag.x, F.drag.y, -20, 1.25);
-  const shadow = `<ellipse cx="${x}" cy="196" rx="${46 - (MY - y) * .25}" ry="7" fill="rgba(40,70,30,.25)"/>`;
-  $('feedScene').innerHTML = back + shadow + pile + `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sx.toFixed(3)},${sy.toFixed(3)})">${monkeySVG(mood, look, T)}${over}</g>` + front;
+  const shadow = `<ellipse cx="${x}" cy="196" rx="${Math.max(18, 46 - (MY - y) * .25)}" ry="7" fill="rgba(40,70,30,.28)"/>`;
+  $('feedScene').innerHTML = FEED_BG + feedVines(T) + feedAmbient(T) + back + shadow + fdPeels(now) + pile + `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sx.toFixed(3)},${sy.toFixed(3)})">${monkeySVG(mood, look, T)}${over}</g>` + front + fdFxDraw(dt);
   requestAnimationFrame(feedLoop);
 }
 const fsc = $('feedScene');
@@ -2403,10 +2531,10 @@ const fpt = e => { const m = fsc.getScreenCTM().inverse(), q = new DOMPoint(e.cl
 fsc.addEventListener('pointerdown', e => { const p = fpt(e);
   if (F.state !== 'idle') return;
   if (Math.hypot(p.x - PILE.x, p.y - PILE.y - 6) < 40) { if (!canFeed()) return give(PILE.x, PILE.y); F.drag = p; fsc.setPointerCapture(e.pointerId); tone(700, .05, 'sine', .04); }
-  else if (Math.hypot(p.x - MX, p.y - MY) < 55) { monkeySay('happy'); feedSay(canFeed() ? 'Hi hi, łaskocze! Ale banan byłby lepszy…' : idleLine()); } });
-fsc.addEventListener('pointermove', e => { if (F.drag) F.drag = fpt(e); });
+  else if (Math.hypot(p.x - MX, p.y - MY) < 58) fdTickle(p); });
+fsc.addEventListener('pointermove', e => { const p = fpt(e); if (F.drag) F.drag = p; else F.hov = { x: p.x, y: p.y, t: performance.now() }; });
 fsc.addEventListener('pointerup', e => { if (!F.drag) return; const p = F.drag; F.drag = null;
-  if (Math.hypot(p.x - MOUTH.x, p.y - MOUTH.y) < 70) give(p.x, p.y); else feedSay('Do buzi, do buzi! Tutaj!'); });
+  if (Math.hypot(p.x - MOUTH.x, p.y - MOUTH.y) < 75) { give(p.x, p.y); tone(520, .06, 'sine', .05); } else { feedSay('Do buzi, do buzi! Tutaj!'); F.shake = performance.now(); } });
 fsc.addEventListener('pointercancel', () => F.drag = null);
 $('feedGive').onclick = () => { if ($('feedGive').getAttribute('aria-disabled') === 'true') { if (F.state === 'idle') { feedSay(idleLine()); sfx('nope', () => tone(220, .12, 'triangle', .05)); } return; } give(PILE.x, PILE.y); };
 $('feedClose').onclick = closeFeed; $('feedX').onclick = closeFeed;
@@ -2414,15 +2542,28 @@ $('feedSay').addEventListener('click', e => { const a = F.act; if (F.state !== '
   if ((a.kind === 'joke' || a.kind === 'riddle') && !a.shown) a.reveal = true;
   const b = e.target.closest('.qa button'); if (a.kind === 'quiz' && b && a.ansT == null) {
     const ok = (b.dataset.a === '1') === a.q[1]; a.ok = ok; a.ansT = (performance.now() - F.t0) / 1000;
-    if (ok) { const st0 = pantry(); store.set('pantry', st0 + 5); rewardFx({ coins: 5, start: st0, from: b }); feedUI(); bump('quizOk'); checkStickers(); sfx('win', () => tone(880, .2, 'sine', .06)); setTimeout(() => monkeySay('cheer'), 200); }
-    else { sfx('nope', () => tone(220, .14, 'triangle', .06)); monkeySay('oh'); }
+    if (ok) { fdFx('star', MX, MY - 20, 14, { v: 120, life: 1, col: ['#FFD23F', '#4CD12E', '#fff'], s: 1.3 }); fdFx('ring', MX, MY - 6, 1, { v: 0, life: .7, col: '#3A9A2C', s: 1.4 }); const st0 = pantry(); store.set('pantry', st0 + 5); rewardFx({ coins: 5, start: st0, from: b }); feedUI(); bump('quizOk'); checkStickers(); sfx('win', () => tone(880, .2, 'sine', .06)); setTimeout(() => monkeySay('cheer'), 200); }
+    else { sfx('nope', () => tone(220, .14, 'triangle', .06)); monkeySay('oh'); fdFx('txt', MX + 40, MY - 60, 1, { a: -Math.PI / 2, sp: 0, v: 20, life: 1.2, col: '#7A1645', txt: 'Ups!', s: 1.1 }); F.shake = performance.now(); }
     bubble('quiz', `${esc(glue(a.q[0]))}<span class="verdict">${ok ? 'Brawo, dobrze! +5 <span class="cIcon" style="width:18px;height:18px;vertical-align:-4px">' + COIN + '</span>' : 'Pudło! To ' + (a.q[1] ? 'prawda' : 'fałsz') + '.'} ${esc(glue(a.q[2]))}</span>`); } });
 $('feed').addEventListener('pointerdown', e => { if (e.target === $('feed')) closeFeed(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && F.open) closeFeed(); if (e.key === 'Escape' && $('rules').classList.contains('show')) closeRules(); if (e.key === 'Escape' && $('guide').classList.contains('show')) closeGuide(); });
 $('feedBtn').onclick = openFeed;
 $('winFeed').onclick = openFeed;
+const WF_SAY = ['Banan? Proszę!', 'Jestem głodny!', 'Mniam?', 'Mam nowy kawał!', 'Zrobię sztuczkę!', 'Burczy mi w brzuszku', 'Nakarmisz mnie?'];
+let wfRun = false, wfLast = 0, wfSayT = 0, wfK = 0;
+function wfLoop(now) { if (!$('win').classList.contains('show') || $('winFeed').hidden) { wfRun = false; return; }
+  if (now - wfLast > 33) { wfLast = now; const T = now / 1000, c = T % 4.2, by = Math.sin(T * 3) * 3, bx = 30 + Math.sin(T * 1.6) * 2;
+    let mood = 'happy', look = [.9, -.1], ox = 0, oy = 0, rot = 0, extra = '';
+    if (c < 1.2) { mood = 'oh'; look = [.9, -.2]; rot = RM ? 0 : Math.sin(T * 12) * 2; }
+    else if (c < 2.2) { mood = 'cheer'; oy = RM ? 0 : -Math.abs(Math.sin((c - 1.2) * Math.PI * 2)) * 6; }
+    else if (c < 3.2) { mood = 'happy'; look = [0, .3]; extra = `<g transform="translate(0,18)"><ellipse cx="0" cy="0" rx="10" ry="6" fill="#F6D6B0"/><ellipse cx="${(Math.sin(T * 10) * 5).toFixed(1)}" cy="-1" rx="5.5" ry="4.6" fill="#8A5530" stroke="#2A1A10" stroke-width="1.3"/></g>`; }
+    else { mood = 'oh'; look = [.6, .4]; extra = `<path d="M 1 14 q 1 5 0 8" stroke="#9AD4F0" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`; }
+    const ban = `<g transform="translate(${bx.toFixed(1)},${(-24 + by).toFixed(1)}) rotate(${(Math.sin(T * 2.2) * 14).toFixed(1)}) scale(.62)">${fruitSVG('banana', 1)}</g><g fill="#FFF7B0">${[0, 1, 2].map(k => { const a = T * 2 + k * 2.1, r = 13; return `<circle cx="${(bx + Math.cos(a) * r).toFixed(1)}" cy="${(-24 + by + Math.sin(a) * r * .6).toFixed(1)}" r="${(1.2 + Math.abs(Math.sin(T * 3 + k)) * 1.2).toFixed(1)}"/>`; }).join('')}</g>`;
+    $('winFeedMonk').innerHTML = `<g transform="translate(${ox},${(10 + oy).toFixed(1)}) rotate(${rot.toFixed(1)})">${monkeySVG(mood, look, T)}${extra}</g>` + ban; }
+  if (now - wfSayT > 2600) { wfSayT = now; const el = $('wfSay'); el.textContent = WF_SAY[wfK++ % WF_SAY.length]; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+  requestAnimationFrame(wfLoop); }
 function winFeedUI() { const ok = canFeed(); $('winFeed').hidden = !ok; if (!ok) return;
-  $('winFeedMonk').innerHTML = monkeySVG('happy', [.5, .2], 1);
+  if (!wfRun) { wfRun = true; wfSayT = 0; requestAnimationFrame(wfLoop); }
   $('winFeedN').innerHTML = `<span class="bIcon">${BANANA}</span>×${Math.floor(pantry() / FEED_COST)}`;
   $('winFeed').setAttribute('aria-label', `Nakarm Dyndusia. Za banana opowie kawał, zdradzi ciekawostkę albo zrobi sztuczkę. Stać cię na ${Math.floor(pantry() / FEED_COST)} ${plB(Math.floor(pantry() / FEED_COST))}.`); }
 // Aplikacja w tle (telefon, zminimalizowana karta): cisza; po powrocie dźwięk wraca, jeśli był włączony.
@@ -2506,9 +2647,9 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
-const NEWS = ['Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
+const NEWS = ['Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
 // NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
-const NEWS_VER = '0.29.0';
+const NEWS_VER = '0.30.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
   if (last && newerVer(NEWS_VER, last)) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
 function showCard(id) { const c = $(id), av = c.querySelector('.vAv'); if (av && !av.innerHTML) av.innerHTML = avatarSVG('monkey'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('show'))); }
