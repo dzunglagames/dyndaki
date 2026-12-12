@@ -161,6 +161,13 @@
   #install .btn{min-height:44px;font-size:16px;padding:0 14px}
   #install #installX{border:0;background:none;font-size:26px;width:44px;height:44px;cursor:pointer;color:#46555D}
 
+  #lifeBtn{position:fixed;z-index:4;width:46px;height:46px;margin:-23px 0 0 -23px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #lifeBtn[hidden]{display:none}
+  #lifeBtn svg{width:46px;height:46px;display:block;filter:drop-shadow(0 3px 2px rgba(20,40,50,.35));animation:buoyW 4.2s ease-in-out infinite;transform-origin:50% 20%}
+  #lifeBtn span{position:absolute;left:50%;top:38px;transform:translateX(-50%);background:#F0412E;color:#fff;font-size:10.5px;font-weight:900;line-height:1;padding:3px 7px;border-radius:8px;border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.25);white-space:nowrap}
+  #lifeBtn:active svg{transform:scale(.9)}
+  @keyframes buoyW{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-12deg)}86%{transform:rotate(9deg)}93%{transform:rotate(-4deg)}}
+  html.rm #lifeBtn svg{animation:none}
   #infoBtn{position:fixed;right:max(8px, calc(50vw - 252px));bottom:calc(var(--footH, 78px) + 6px);z-index:5;width:46px;height:46px;border-radius:50%;padding:0;cursor:pointer;display:grid;place-items:center;overflow:visible;
     background:radial-gradient(circle at 50% 30%,#6CCBF5 0,#2E95DA 55%,#1A6DB3 100%);border:3px solid #fff;color:#fff;
     box-shadow:0 0 0 2px #135A93,0 3px 0 2px #135A93,0 7px 12px rgba(20,40,50,.32)}
@@ -756,7 +763,7 @@
 </div>
 <div id="toast"></div>
 <button class="panel" id="meBtn" aria-label="Panel gracza"></button>
-<span id="infoTip" hidden>Jak grać? Stuknij!</span><button class="panel" id="infoBtn" aria-label="Jak grać? Instrukcja"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12.6" cy="5.4" r="2.7" fill="currentColor"/><rect x="10.4" y="9.6" width="4.4" height="11.2" rx="2.2" fill="currentColor"/><rect x="8.2" y="9.6" width="5" height="3.2" rx="1.6" fill="currentColor"/></svg><svg class="cap" viewBox="0 0 27 24" aria-hidden="true"><path d="M5.5 11 V15.5 C5.5 17.8 9 19.2 13.5 19.2 S21.5 17.8 21.5 15.5 V11" fill="#2B3A4A"/><path d="M5.5 15.5 C5.5 17.8 9 19.2 13.5 19.2 S21.5 17.8 21.5 15.5" fill="none" stroke="#45566A" stroke-width="1.2"/><path d="M13.5 3 L26 8.6 L13.5 14.2 L1 8.6 Z" fill="#33475C" stroke="#1D2A38" stroke-width="1" stroke-linejoin="round"/><path d="M13.5 4.4 L22.5 8.6" stroke="#5B7189" stroke-width="1.1" stroke-linecap="round"/><circle cx="13.5" cy="8.6" r="1.4" fill="#FFC84A"/><g class="tas"><path d="M13.5 8.6 L21 9 V16" fill="none" stroke="#FFC84A" stroke-width="1.3" stroke-linecap="round"/><path d="M19.8 15.4 H22.2 L22.8 20 H19.2 Z" fill="#FFC84A" stroke="#E09A00" stroke-width=".7"/></g></svg></button>
+<button id="lifeBtn" hidden aria-label="Koła ratunkowe – pomoc w trybie Mistrz"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="#fff" stroke-width="11"/><circle cx="24" cy="24" r="17" fill="none" stroke="#F0412E" stroke-width="11" stroke-dasharray="13.35 13.35" transform="rotate(-22 24 24)"/><circle cx="24" cy="24" r="22.5" fill="none" stroke="#1F2B33" stroke-width="1.6" opacity=".55"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="#1F2B33" stroke-width="1.6" opacity=".55"/><path d="M8 13 C 14 9, 18 7.5, 24 7.5 M40 13 C 34 9, 30 7.5, 24 7.5" fill="none" stroke="#E9D9B5" stroke-width="1.8" stroke-linecap="round" opacity=".9"/><path d="M14 13 a 13 13 0 0 1 9 -4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg><span>Pomoc</span></button><span id="infoTip" hidden>Jak grać? Stuknij!</span><button class="panel" id="infoBtn" aria-label="Jak grać? Instrukcja"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12.6" cy="5.4" r="2.7" fill="currentColor"/><rect x="10.4" y="9.6" width="4.4" height="11.2" rx="2.2" fill="currentColor"/><rect x="8.2" y="9.6" width="5" height="3.2" rx="1.6" fill="currentColor"/></svg><svg class="cap" viewBox="0 0 27 24" aria-hidden="true"><path d="M5.5 11 V15.5 C5.5 17.8 9 19.2 13.5 19.2 S21.5 17.8 21.5 15.5 V11" fill="#2B3A4A"/><path d="M5.5 15.5 C5.5 17.8 9 19.2 13.5 19.2 S21.5 17.8 21.5 15.5" fill="none" stroke="#45566A" stroke-width="1.2"/><path d="M13.5 3 L26 8.6 L13.5 14.2 L1 8.6 Z" fill="#33475C" stroke="#1D2A38" stroke-width="1" stroke-linejoin="round"/><path d="M13.5 4.4 L22.5 8.6" stroke="#5B7189" stroke-width="1.1" stroke-linecap="round"/><circle cx="13.5" cy="8.6" r="1.4" fill="#FFC84A"/><g class="tas"><path d="M13.5 8.6 L21 9 V16" fill="none" stroke="#FFC84A" stroke-width="1.3" stroke-linecap="round"/><path d="M19.8 15.4 H22.2 L22.8 20 H19.2 Z" fill="#FFC84A" stroke="#E09A00" stroke-width=".7"/></g></svg></button>
 
 
 <!-- Panel gracza -->
@@ -1186,13 +1193,20 @@ function fitTitle() {
 addEventListener('resize', () => fitTitle());
 if (window.ResizeObserver) new ResizeObserver(() => fitTitle()).observe(document.getElementById('rulesBtn'));
 if (document.fonts) document.fonts.ready.then(() => fitTitle());
+function placeLife() { // koło ratunkowe w trybie Mistrz: pod prawym końcem belki, w ramie
+  const b = document.getElementById('lifeBtn'); if (!b) return;
+  const on = typeof isBlind === 'function' && isBlind() && !won && !released && !(document.getElementById('help') || {}).classList?.contains('show');
+  b.hidden = !on; if (!on) return;
+  const st = document.getElementById('stage'), m = st.getScreenCTM(); if (!m) return;
+  const pt = st.createSVGPoint(); pt.x = VX0 + VW - 40; pt.y = BRANCH_Y + 44; const r = pt.matrixTransform(m);
+  b.style.left = r.x.toFixed(1) + 'px'; b.style.top = r.y.toFixed(1) + 'px'; }
 function fitStage() {
   const st = document.getElementById('stage'), r = st.getBoundingClientRect();
   if (!r.width || !r.height) return;
   const xw = document.getElementById('xWrap'), a = document.getElementById('mLive').getBoundingClientRect(), z = (xw && !xw.hidden ? xw : document.getElementById('mBlind')).getBoundingClientRect(), target = z.right > a.left ? z.right - a.left + 8 : r.width;
   const w = Math.min(600, 720 * r.width / r.height, Math.max(390, 720 * target / r.height));
-  if (Math.abs(w - VW) < .5) return;
-  VW = w; VX0 = (390 - VW) / 2; st.setAttribute('viewBox', `${VX0.toFixed(1)} 0 ${VW.toFixed(1)} 720`); if (typeof fit === 'function' && LEVELS) fit();
+  if (Math.abs(w - VW) < .5) { placeLife(); return; }
+  VW = w; VX0 = (390 - VW) / 2; st.setAttribute('viewBox', `${VX0.toFixed(1)} 0 ${VW.toFixed(1)} 720`); if (typeof fit === 'function' && LEVELS) fit(); placeLife();
 }
 addEventListener('resize', fitStage); if (window.visualViewport) visualViewport.addEventListener('resize', fitStage);
 if (window.ResizeObserver) new ResizeObserver(() => fitStage()).observe(document.getElementById('stage'));
@@ -1391,7 +1405,7 @@ let xBadgeOn = false;
 function bubbleSVG(text, mx, my, side) {
   if (!text) return '';
   // większa chmurka: tyle szerokości, ile jest miejsca obok małpki, i większe litery
-  const room = side > 0 ? VX0 + VW - 10 - (mx + 44) : mx - 44 - (VX0 + 10), w = Math.max(206, Math.min(290, room - (xBadgeOn ? 40 : 0)));
+  const room = side > 0 ? VX0 + VW - 10 - (mx + 44) : mx - 44 - (VX0 + 10), w = Math.max(206, Math.min(290, room - (xBadgeOn ? 40 : 0) - (side > 0 && isBlind() && !won ? 30 : 0)));
   let fs = 17.5, lines = wrapText(text, Math.floor((w - 20) / (fs * .53)));
   if (lines.length > 2 && wrapText(text, 99).join(' ').length > lines.join(' ').length) { fs = 16; lines = wrapText(text, Math.floor((w - 20) / (fs * .53))); }
   const lh = fs * 1.18, h = 18 + lines.length * lh;
@@ -1723,7 +1737,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.33.1';
+const VERSION = '0.34.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -1859,9 +1873,13 @@ function crookedN() { return allRods(L().root).filter(([n, pa]) => !rodOK(n, pa)
 function showCrooked(ms) { rodFrom = performance.now(); rodUntil = rodFrom + ms; sfx('hint', () => { tone(520, .1, 'triangle', .07); tone(440, .14, 'triangle', .07, .12); }); buzz([20, 40, 20]); }
 function helpPackHTML() { const p = pack();
   return '<small>Z PLECAKA – ZA DARMO</small><div class="row3">' + ['lupa', 'pioro', 'lisc'].map(k => `<button class="hpk" data-hp="${k}" ${p[k] > 0 ? '' : 'disabled'} aria-label="${PACK_DEF[k].name}: ${p[k]}">${PACK_DEF[k].svg}<b>${PACK_DEF[k].short}</b><em>×${p[k]}</em></button>`).join('') + '</div>'; }
-function openHelp() {
-  $('helpSub').textContent = glue(`Minus ${SCORE.fail} monet. Bambusy znów są pod kłódką.`);
-  $('helpPot').textContent = potential(); $('helpSay').textContent = glue(HELP_SAY[Math.floor(Math.random() * HELP_SAY.length)]).replace(/ (\S+!)$/, '\u00a0$1');
+const HELP_MID = ['Utknąłeś? Mam kilka sposobów!', 'Coś nie pasuje? Pomogę!', 'Spokojnie, razem to rozgryziemy!'];
+function openHelp(mid) { // mid = otwarte przyciskiem koła w trakcie gry (bez pomyłki)
+  const says = mid ? HELP_MID : HELP_SAY;
+  $('help').querySelector('h2').textContent = mid ? 'Potrzebujesz pomocy?' : 'Ups, przechyliło się!';
+  $('helpSub').textContent = glue(mid ? 'Wybierz koło ratunkowe. Bambusy zostają pod kłódką.' : `Minus ${SCORE.fail} monet. Bambusy znów są pod kłódką.`);
+  $('lRetry').querySelector('b').textContent = mid ? 'Gram dalej' : 'Dam radę sam!'; $('lRetry').querySelector(':scope > span').textContent = mid ? 'Wracam do wieszania owoców' : 'Poprawiasz i puszczasz jeszcze raz';
+  $('helpPot').textContent = potential(); $('helpSay').textContent = glue(says[Math.floor(Math.random() * says.length)]).replace(/ (\S+!)$/, '\u00a0$1');
   $('helpPack').innerHTML = helpPackHTML();
   $('lPoint').disabled = !wrongFruit(); $('lRod').disabled = !crookedN();
   $('lHint').disabled = hints >= 2; $('lHint').querySelector(':scope > span').textContent = hints >= 2 ? 'Tukan już odleciał (najwyżej 2 razy)' : 'Jeden owoc sam wskoczy na miejsce';
@@ -1870,6 +1888,7 @@ function openHelp() {
 }
 function closeHelp() { $('help').classList.remove('show'); updateUI(); }
 $('lRetry').onclick = closeHelp; $('helpX').onclick = closeHelp;
+$('lifeBtn').onclick = () => { if (!isBlind() || won || released) return; tone(660, .07, 'triangle', .06); tone(880, .09, 'triangle', .05, .07); openHelp(true); };
 $('lRod').onclick = () => { rodHints++; closeHelp(); showCrooked(4000); floats.push({ text: '−' + SCORE.rod, x: 195, y: 590, t: performance.now(), c: '#FF6B57' }); say('Czerwony znak – ten bambus wisi krzywo!', 2600); };
 $('lPoint').onclick = () => { const w = wrongFruit(); if (!w) { closeHelp(); return; }
   points++; pointSlot = w; pointUntil = performance.now() + 4000; closeHelp(); floats.push({ text: '−' + SCORE.point, x: 195, y: 590, t: performance.now(), c: '#FF6B57' });
@@ -1961,7 +1980,7 @@ function load(i) {
   if (!XM && i === 1 && !store.get('rulesSeen', false)) setTimeout(() => { if (level === i && $('splash').hidden) openRules(); }, 1200);
 }
 function updateUI() {
-  undoUI();
+  undoUI(); try { placeLife(); } catch (e) {}
   const best = store.get(bestKey(), {}), b = best[level] || 0;
   $('lvlName').textContent = L().name;
   const hd = L().hard || 0; $('lvlSub').innerHTML = (hd ? `<span class="hardTag h${hd}">${chilis(hd)}<b>${HARD_N[hd]}</b></span> ` : '') + (XM ? `<span class="xTag" title="Święta">${XSTAR}</span> ` : '') + `Poziom ${level + 1}/${SET.length}` + (b ? ` · ★ ${b}` : '');
@@ -2805,9 +2824,9 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
-const NEWS = ['Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
+const NEWS = ['W trybie Mistrz w prawym górnym rogu ramki czeka koło ratunkowe „Pomoc” – możesz po nie sięgnąć w każdej chwili, nie tylko po pomyłce.', 'Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
 // NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
-const NEWS_VER = '0.33.0';
+const NEWS_VER = '0.34.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
   // karta nowości nigdy na ekranie startowym – czeka, aż gracz go zamknie (życzenie użytkownika)
   const showNews = n => { const sp = $('splash'); if ((sp && !sp.hidden) || (n < 6 && !ambStarted)) return setTimeout(() => showNews(n + 1), 600); setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 900); };
