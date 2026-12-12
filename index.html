@@ -1264,14 +1264,15 @@ function monkeySVG(mood, look, t, opts = {}) {
   else if (mood === 'worried' || mood === 'oh') mouth = `<ellipse cx="0" cy="10" rx="3.6" ry="4.4" fill="#7A1F14"/>`;
   else if (mood === 'sad') mouth = `<path d="M -6 12 Q 0 6 6 12" stroke="${E}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
   else mouth = `<path d="M -6 8 Q 0 12 6 8" stroke="${E}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  const nj = opts.ninja && !opts.sleep;
+  const nj = opts.ninja && !opts.sleep, bb = Math.max(0, Math.min(5, opts.belly || 0));
   return `<g transform="translate(0,${y0.toFixed(1)}) scale(1,${sq})">${tail}${nj ? njTails(t) : ''}
     <circle cx="-23" cy="-6" r="8" fill="url(#mFur)" stroke="${E}" stroke-width="1.4"/><circle cx="23" cy="-6" r="8" fill="url(#mFur)" stroke="${E}" stroke-width="1.4"/>
     <circle cx="-23" cy="-6" r="4.2" fill="${skin}"/><circle cx="23" cy="-6" r="4.2" fill="${skin}"/>
+    ${bb ? `<ellipse cx="0" cy="${(14 + bb * 1.1).toFixed(1)}" rx="${(17 + bb * 1.5).toFixed(1)}" ry="${(12 + bb * 1.2).toFixed(1)}" fill="url(#mFur)" stroke="${E}" stroke-width="1.6"/>` : ''}
     <ellipse cx="0" cy="2" rx="23" ry="25" fill="url(#mFur)" stroke="${E}" stroke-width="1.6"/>
     <path d="M -4 -22 q 3 -9 9 -5 q -4 1 -4 6 Z" fill="#6A4127"/>
     <path d="M 0 16 C -19 16, -20 -6, -9 -8 C -4 -9, 0 -5, 0 -4 C 0 -5, 4 -9, 9 -8 C 20 -6, 19 16, 0 16 Z" fill="${skin}"/>
-    <ellipse cx="0" cy="21" rx="9" ry="4" fill="${skin}" opacity=".9"/>
+    ${bb ? `<ellipse cx="0" cy="${(20 + bb * 1.2).toFixed(1)}" rx="${(9 + bb * 1.6).toFixed(1)}" ry="${(5 + bb * 1.3).toFixed(1)}" fill="${skin}"/><ellipse cx="${(-2 - bb * .4).toFixed(1)}" cy="${(17 + bb * .9).toFixed(1)}" rx="${(2.5 + bb * .5).toFixed(1)}" ry="${(1.4 + bb * .3).toFixed(1)}" fill="#fff" opacity=".45"/><path d="M -1.6 ${(21 + bb * 1.3).toFixed(1)} q 1.6 1.4 3.2 0" stroke="#C99E77" stroke-width="1" fill="none" stroke-linecap="round"/>` : `<ellipse cx="0" cy="21" rx="9" ry="4" fill="${skin}" opacity=".9"/>`}
     <ellipse cx="-13" cy="5" rx="3.4" ry="2.2" fill="#F29B8B" opacity=".7"/><ellipse cx="13" cy="5" rx="3.4" ry="2.2" fill="#F29B8B" opacity=".7"/>
     ${eye(-7)}${eye(7)}${nj ? NJ_BAND : ''}${brows}${(opts.hat ?? HAT()) ? SANTA_HAT : ''}<ellipse cx="-2" cy="3" rx="1.3" ry="1" fill="${E}"/><ellipse cx="2" cy="3" rx="1.3" ry="1" fill="${E}"/>${mouth}${hands}</g>`;
 }
@@ -1604,7 +1605,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.30.0';
+const VERSION = '0.30.1';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -2512,7 +2513,6 @@ function feedLoop(now) {
     }
     if (t > (k === 'riddle' || k === 'joke' ? (a.shown ? a.rt + 4 : 1e9) : k === 'quiz' ? (a.ansT == null ? 1e9 : a.ansT + Math.max(4, a.q[2].length / 11)) : k === 'fact' ? Math.max(DUR.fact, (a.f[0].length + a.f[1].length) / 11) : DUR[k] * (RM ? .8 : 1))) endAct();
   }
-  { const bb = bellyN(); if (bb > 0 && !(F.state === 'act' && F.act && (F.act.kind === 'magic'))) over = `<ellipse cx="0" cy="18" rx="${(7 + bb * 1.2).toFixed(1)}" ry="${(4.5 + bb * .9).toFixed(1)}" fill="#F6D6B0" stroke="#D9B48C" stroke-width=".8"/><path d="M -2 ${(18 + bb * .3).toFixed(1)} q 2 1.6 4 0" stroke="#C99E77" stroke-width="1" fill="none"/>` + over; }
   // kiść bananów w koszyku do przeciągania
   let pile = '';
   const n = Math.min(3, Math.floor(pantry() / FEED_COST) - (F.drag ? 1 : 0));
@@ -2523,7 +2523,7 @@ function feedLoop(now) {
   pile += `<g transform="translate(${PILE.x + 24},${PILE.y - 18})"><rect x="-17" y="-11" width="34" height="22" rx="11" fill="#24323A" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="inherit">×${cnt}</text></g>`;
   if (F.drag) front += banana(F.drag.x, F.drag.y, -20, 1.25);
   const shadow = `<ellipse cx="${x}" cy="196" rx="${Math.max(18, 46 - (MY - y) * .25)}" ry="7" fill="rgba(40,70,30,.28)"/>`;
-  $('feedScene').innerHTML = FEED_BG + feedVines(T) + feedAmbient(T) + back + shadow + fdPeels(now) + pile + `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sx.toFixed(3)},${sy.toFixed(3)})">${monkeySVG(mood, look, T)}${over}</g>` + front + fdFxDraw(dt);
+  $('feedScene').innerHTML = FEED_BG + feedVines(T) + feedAmbient(T) + back + shadow + fdPeels(now) + pile + `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sx.toFixed(3)},${sy.toFixed(3)})">${monkeySVG(mood, look, T, { belly: F.state === 'act' && F.act && F.act.kind === 'magic' ? 0 : bellyN() })}${over}</g>` + front + fdFxDraw(dt);
   requestAnimationFrame(feedLoop);
 }
 const fsc = $('feedScene');
