@@ -76,13 +76,8 @@
   #release{white-space:nowrap}
   #release .dots{display:inline-flex;gap:5px;align-items:center;height:20px} #release .dots i{width:9px;height:9px;border-radius:50%;background:#fff;animation:dotB .9s ease-in-out infinite} #release .dots i:nth-child(2){animation-delay:.15s} #release .dots i:nth-child(3){animation-delay:.3s}
   @keyframes dotB{0%,100%{transform:translateY(2px);opacity:.6}50%{transform:translateY(-4px);opacity:1}}
-  #packBtn{position:relative;top:-12px;width:76px;height:76px!important;min-height:76px!important;min-width:76px!important;padding:0!important;border-radius:50%!important;flex:none;
-    background:radial-gradient(circle at 50% 34%,#FFFBE6 0,#FFE9A3 45%,#FFC93C 100%)!important;border:3px solid #fff!important;box-shadow:0 0 0 2px #C88A00,0 4px 0 2px #C88A00,0 9px 14px rgba(40,25,0,.32)!important}
-  #packBtn::before{content:'';position:absolute;left:12px;right:12px;top:4px;height:38%;border-radius:50% 50% 40% 40%;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
-  #packBtn:active{transform:translateY(3px)}
-  #packBtn svg{width:54px;height:62px;margin-top:-4px!important;display:block;margin:auto;position:relative;filter:drop-shadow(0 2px 0 rgba(120,60,0,.45))}
-  #packBtn.empty{filter:saturate(.55) brightness(.97)}
-  #packBtn:not(.empty) svg{animation:packWob 3.2s ease-in-out infinite;transform-origin:50% 90%} @keyframes packWob{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-7deg)}93%{transform:rotate(6deg)}} html.rm #packBtn svg{animation:none}
+  #packBtn{position:relative;min-width:70px!important;padding:0 8px!important} #packBtn svg{width:42px;height:42px;display:block;margin:auto;filter:drop-shadow(0 2px 0 rgba(0,40,80,.45))}
+  @media (max-width:365px){ #packBtn{min-width:58px!important} } @media (max-width:440px){ #packBtn svg{width:38px;height:38px} }
   #packBtn b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#FFD23F;color:#3D2200;font-size:13px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
   #packBtn.empty b{background:#DDE4E8;color:#7A8A92} #packBtn.glow{animation:packGlow 1.2s ease-in-out 3}
   @keyframes packGlow{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,210,63,.6)}}
@@ -104,7 +99,7 @@
   .life:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 2px 0 var(--sh)}
   #lPeek{--bg:#DDF0FF;--bg2:#B5DCFA;--sh:#6FA6D3} #lHint{--bg:#FFEBCF;--bg2:#FFD29A;--sh:#D9963F} #lLive{--bg:#DFF5D8;--bg2:#B9E7A8;--sh:#6DB25B} #lRetry{--bg:#EFE8FF;--bg2:#D6C8FA;--sh:#9A86D1}
   #lRod{--bg:#FFE3E0;--bg2:#FFC0B8;--sh:#D9766A} #lPoint{--bg:#FFF4C9;--bg2:#FFE07D;--sh:#D4A62A}
-  #help .card.hCard{padding-top:8px;overflow:hidden auto;max-height:calc(100dvh - 16px)}
+  #help .card.hCard{position:relative;padding-top:8px;overflow:hidden auto;max-height:calc(100dvh - 16px)}
   #help .life{background:linear-gradient(160deg,var(--bg) 0 45%,var(--bg2) 100%);border:2px solid rgba(255,255,255,.85);overflow:hidden;min-height:96px}
   #help .life::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-18deg);animation:lifeShine 4.5s ease-in-out infinite;pointer-events:none}
   #help .life:nth-child(2)::after{animation-delay:.6s} #help .life:nth-child(3)::after{animation-delay:1.2s} #help .life:nth-child(4)::after{animation-delay:1.8s} #help .life:nth-child(5)::after{animation-delay:2.4s} #help .life:nth-child(6)::after{animation-delay:3s}
@@ -115,7 +110,7 @@
   .sheet.show .life:nth-child(5) .ico{animation-delay:3.5s} .sheet.show .life:nth-child(6) .ico{animation-delay:4.2s}
   .hHead{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:0 0 2px}
   .hHead svg.monk{width:64px;height:64px;flex:none}
-  .hBub{position:relative;background:#fff;border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.25;box-shadow:0 3px 0 #DDE5E8;max-width:220px;margin-bottom:14px;text-align:left}
+  .hBub{position:relative;background:#fff;border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.25;box-shadow:0 3px 0 #DDE5E8;max-width:220px;margin-bottom:14px;text-align:left;text-wrap:balance}
   .hBub::before{content:'';position:absolute;left:-8px;bottom:12px;border:8px solid transparent;border-right-color:#fff;border-left:0}
   .sheet.show .hBub{animation:hBubIn .45s cubic-bezier(.2,1.6,.4,1) .15s backwards} @keyframes hBubIn{from{transform:scale(.4);opacity:0}}
   #help h2{text-align:center;margin:0;font-size:22px} #help #helpSub{text-align:center;font-size:13.5px;margin-top:2px}
@@ -225,7 +220,22 @@
   .nCard ul{margin:0;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto} .nCard li{position:relative;padding-left:24px;font-size:16px;font-weight:700;line-height:1.4;color:#2F3E46;text-align:left} .nCard li::before{content:'';position:absolute;left:4px;top:7px;width:10px;height:10px;border-radius:50%;background:#3FA453}
   .nCard .btn{width:100%;margin-top:4px}
   .nCard li.thx{background:#FFF0F3;border-radius:12px;padding:8px 10px 8px 34px;color:#B0284A;font-weight:900} .nCard li.thx::before{content:'♥';color:#E8446A;background:none;left:11px;top:8px;font-size:17px;width:auto;height:auto;line-height:1.2}
-  #pack{z-index:12} #pack .card{position:relative;text-align:center} #pack h2{margin:4px 0 2px} #pack .hint{font-size:13px;font-weight:600;color:#5E6E76;margin:0 8px 10px}
+  #pack{z-index:12} #pack .card{position:relative;text-align:center;padding-top:8px;max-height:calc(100dvh - 16px);overflow:hidden auto} #pack h2{margin:0;font-size:24px} #pack .hint{font-size:13px;font-weight:600;color:#5E6E76;margin:2px 8px 10px}
+  #pack .pk{position:relative;overflow:hidden;grid-template-columns:72px 1fr auto;gap:10px;padding:10px 10px 12px;border-radius:20px;border:2px solid rgba(255,255,255,.9);background:linear-gradient(160deg,var(--bg) 0 45%,var(--bg2) 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 5px 0 var(--sh);margin-bottom:10px}
+  #pack .pk-lupa{--bg:#DDF0FF;--bg2:#B5DCFA;--sh:#6FA6D3} #pack .pk-pioro{--bg:#FFEBCF;--bg2:#FFD29A;--sh:#D9963F} #pack .pk-lisc{--bg:#E2F7D6;--bg2:#B9E7A8;--sh:#6DB25B}
+  #pack .pk::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-18deg);animation:lifeShine 4.5s ease-in-out infinite;pointer-events:none}
+  #pack .pk:nth-child(2)::after{animation-delay:.8s} #pack .pk:nth-child(3)::after{animation-delay:1.6s} #pack .pk.none::after{display:none}
+  #pack .pk .ic{position:relative;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle,#fff 0 58%,rgba(255,255,255,.4) 72%,rgba(255,255,255,0) 74%);box-shadow:none;display:grid;place-items:center}
+  #pack .pk .ic svg{width:74%;height:74%} #pack .pk:not(.none) .ic svg{animation:hpkB 2.4s ease-in-out infinite}
+  #pack .pk .cnt{position:absolute;right:-6px;bottom:-4px;font-style:normal;font-size:15px;font-weight:900;color:#fff;background:#3FAE52;border:2px solid #fff;border-radius:999px;padding:2px 8px;box-shadow:0 2px 3px rgba(0,0,0,.25);text-align:center}
+  #pack .pk.none .cnt{background:#9AA7AD} #pack .pk.none .ic svg{filter:grayscale(.8);opacity:.6}
+  #pack .pk .tx b{font-size:17px} #pack .pk .tx small{color:#3C4B53;font-size:12.5px;margin-top:2px;text-wrap:pretty}
+  #pack .pk .tx i{display:flex;gap:4px;align-items:flex-start;margin-top:5px;font-style:normal;font-size:11.5px;font-weight:800;color:#2E6B1F;line-height:1.3;text-wrap:pretty} #pack .pk .tx i svg{width:14px;height:14px;flex:none;margin-top:1px}
+  .pkUse{position:relative;z-index:1;border:0;border-radius:16px;min-height:46px;padding:0 14px;font-family:inherit;font-size:16px;font-weight:900;color:#fff;cursor:pointer;background:linear-gradient(180deg,#5CC46B,#2E9A3F);box-shadow:0 4px 0 #1E6E2B,0 6px 10px rgba(30,110,43,.3);text-shadow:0 1px 0 rgba(0,60,10,.4)}
+  .pkUse:active{transform:translateY(3px);box-shadow:0 1px 0 #1E6E2B}
+  .pkUse:disabled{background:#C9D3D8;box-shadow:0 4px 0 #A3B0B6;color:#F4F7F8;text-shadow:none;cursor:default}
+  .sheet.show#pack .pk{animation:lifeIn .5s cubic-bezier(.2,1.5,.4,1) backwards} .sheet.show#pack .pk:nth-child(2){animation-delay:.08s} .sheet.show#pack .pk:nth-child(3){animation-delay:.16s}
+  html.rm #pack .pk::after,html.rm #pack .pk .ic svg,html.rm .sheet.show#pack .pk{animation:none}
   .pk{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:10px;margin-bottom:8px;box-shadow:0 3px 0 #DDE5E8}
   .pk .ic{width:64px;height:64px;border-radius:50%;background:#FFF1C9;display:grid;place-items:center} .pk .ic svg{width:80%;height:80%}
   .pk b{display:block;font-size:17px;font-weight:900;color:var(--ink)} .pk small{display:block;font-size:12.5px;font-weight:600;color:#5E6E76;line-height:1.3}
@@ -420,8 +430,7 @@
   .btn.dangerO{background:#fff;color:#C93A25;box-shadow:inset 0 0 0 2px #E5533D,0 3px 0 #EBC9C1;text-shadow:none}
   .instLink{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:800;font-size:16px;line-height:1.2;font-family:inherit}
   .instLink[hidden],.instHow[hidden]{display:none} .instLink svg{width:20px;height:20px;flex:none}
-  #splashInst{margin-top:16px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(0,40,80,.4)}
-  #splash .instHow{margin:10px 0 0;max-width:320px;font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 0 rgba(0,40,80,.5)}
+  #splash .instHow{margin:10px 2px 0;font-size:14px;font-weight:800;color:#24323A;line-height:1.35;text-shadow:none;background:#FFF4D6;border-radius:12px;padding:8px 10px;text-wrap:pretty}
   #guideInst{width:100%;margin-top:10px;padding:12px;border-radius:16px;background:#E6F4EA;color:#1C5E28}
   #guide .instHow{margin:8px 2px 0;font-size:14.5px;line-height:1.4;text-align:center}
   .updRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
@@ -527,7 +536,30 @@
   #stickToast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));z-index:40;transform:translate(-50%,-140%);visibility:hidden;opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s,visibility 0s .45s;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:8px 16px 8px 8px;box-shadow:0 8px 24px rgba(20,40,50,.3);transition:transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
   #stickToast.show{transform:translate(-50%,0);visibility:visible;opacity:1;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .2s} #stickToast svg{width:76px;height:76px} #stickToast{padding:10px 20px 10px 10px!important;border:3px solid #FFD23F;box-shadow:0 0 0 4px rgba(255,210,63,.35),0 0 30px 8px rgba(255,205,50,.6),0 8px 24px rgba(20,40,50,.3)!important} #stickToast small{display:block;font-size:12px;font-weight:800;color:#3A9A2C} #stickToast b{font-size:20px;font-weight:900;color:var(--ink)}
   #me .ver{text-align:center;font-size:12px;font-weight:700;color:#8A989F;margin-top:12px}
-  #splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 30%,#8FD7F5 0%,#58B9EC 45%,#2F8A4A 100%)}
+  #splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden auto;background:radial-gradient(120% 80% at 50% 26%,#B4E6FA 0%,#6CC6F0 38%,#3FA0D8 62%,#2F8A4A 100%)}
+  #splash .spRays{position:absolute;left:50%;top:24%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.13) 0 9deg,rgba(255,255,255,0) 9deg 22deg);animation:spSpin 60s linear infinite;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 0 20%,transparent 55%);mask:radial-gradient(circle,#000 0 20%,transparent 55%)} @keyframes spSpin{to{transform:rotate(360deg)}}
+  #splash .spLeaf{position:absolute;width:min(52vw,250px);pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,50,20,.28))} #splash .spLeaf svg{width:100%;height:auto;display:block;overflow:visible}
+  #splash .spLeaf .sw{transform-origin:0 0;animation:spSway 6s ease-in-out infinite} @keyframes spSway{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+  #splash .l1{left:-4%;top:-3%} #splash .l2{right:-4%;top:-3%;transform:scaleX(-1)} #splash .l3{left:-4%;bottom:-3%;transform:scaleY(-1)} #splash .l4{right:-4%;bottom:-3%;transform:scale(-1,-1)}
+  html.rm #splash .spLeaf .sw{animation:none}
+  #splash .in{position:relative;z-index:1}
+  #splash.inst #logo{width:min(280px,76vw);margin-bottom:0} #splash.inst p.spHi{font-size:15px;padding:9px 14px;margin-bottom:12px} #splash.inst .in{padding-top:10px}
+  #splash p.spHi{margin:0 0 16px;background:#fff;color:#24323A;text-shadow:none;border-radius:20px;padding:11px 16px;font-size:16px;line-height:1.35;box-shadow:0 4px 0 rgba(20,80,120,.25);max-width:330px;position:relative}
+  #splash p.spHi::before{content:'';position:absolute;left:50%;top:-9px;margin-left:-10px;border:10px solid transparent;border-bottom-color:#fff;border-top:0}
+  #splash .spInst{width:100%;max-width:320px;box-sizing:border-box;margin:4px 0 14px}
+  #splash .spInst[hidden]{display:none}
+  #splash .spT{display:block;font-size:18px;font-weight:900;color:#24323A;margin-bottom:8px}
+  #splash .spWhy{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  #splash .spWhy li{display:flex;flex-direction:column;align-items:center;gap:4px;background:#F1F8FB;border-radius:14px;padding:8px 4px;font-size:12px;font-weight:800;color:#3C4B53;line-height:1.2;text-wrap:balance}
+  #splash .spWhy svg{width:26px;height:26px}
+  #splash .btn.spBig{width:100%;min-height:66px;font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#FFB13D,#F07A12);box-shadow:0 5px 0 #B4520A,0 8px 16px rgba(180,82,10,.35);border-radius:20px;color:#fff;text-shadow:0 2px 0 rgba(140,60,0,.45);animation:spPulse 2.2s ease-in-out infinite}
+  #splash .btn.spBig svg{width:28px;height:28px;filter:drop-shadow(0 2px 0 rgba(140,60,0,.4))}
+  #splash .btn.spBig::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));transform:skewX(-18deg);animation:lifeShine 3.2s ease-in-out infinite}
+  @keyframes spPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  #splash .btn.go.spSec{font-size:17px;min-width:0;min-height:48px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(0,40,80,.25);color:#fff;text-shadow:0 1px 0 rgba(0,40,80,.45);animation:none}
+  #splash .ver{color:#fff}
+  html.rm #splash .spRays,html.rm #splash .btn.spBig,html.rm #splash .btn.spBig::after{animation:none}
   #splash[hidden]{display:none}
   #splash .in{text-align:center;padding:24px 12px;width:100%;max-width:420px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
   #splash .in p{max-width:330px}
@@ -716,7 +748,7 @@
   <footer>
     <button class="btn" id="prev" aria-label="Poprzedni poziom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 L7.5 12 L15 19.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="btn" id="undo" aria-label="Cofnij ruch" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5 L4.5 9.5 L9.5 14.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9.5 H14 a5.25 5.25 0 0 1 0 10.5 H10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="btn" id="packBtn" aria-label="Plecak z podpowiedziami"><svg viewBox="-1 -9 34 41" aria-hidden="true"><g id="packPeek"></g><path d="M11 8 V6.5 a5 5 0 0 1 10 0 V8" fill="none" stroke="#5A3612" stroke-width="2.4"/><rect x="5" y="8" width="22" height="21" rx="7" fill="#F08A3C" stroke="#5A3612" stroke-width="2"/><path d="M5 15 Q16 20 27 15" fill="none" stroke="#5A3612" stroke-width="2"/><path d="M5.5 14 Q16 19 26.5 14 V12 Q16 7.5 5.5 12 Z" fill="#C9621F"/><rect x="10" y="19" width="12" height="7" rx="2.5" fill="#FFB347" stroke="#5A3612" stroke-width="1.8"/><circle cx="16" cy="16.6" r="1.6" fill="#FFD23F" stroke="#5A3612" stroke-width="1"/></svg><b id="packN">0</b></button>
+    <button class="btn" id="packBtn" aria-label="Plecak z podpowiedziami"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 8 V6.5 a5 5 0 0 1 10 0 V8" fill="none" stroke="#5A3612" stroke-width="2.4"/><rect x="5" y="8" width="22" height="21" rx="7" fill="#F08A3C" stroke="#5A3612" stroke-width="2"/><path d="M5 15 Q16 20 27 15" fill="none" stroke="#5A3612" stroke-width="2"/><path d="M5.5 14 Q16 19 26.5 14 V12 Q16 7.5 5.5 12 Z" fill="#C9621F"/><rect x="10" y="19" width="12" height="7" rx="2.5" fill="#FFB347" stroke="#5A3612" stroke-width="1.8"/><circle cx="16" cy="16.6" r="1.6" fill="#FFD23F" stroke="#5A3612" stroke-width="1"/></svg><b id="packN">0</b></button>
     <button class="btn" id="reset" aria-label="Zacznij poziom od nowa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 7.1 A7.5 7.5 0 1 1 12 5.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.2 2.4 L12.3 5.5 L9.2 8.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="btn go" id="release" hidden>Puść</button>
     <button class="btn" id="next" aria-label="Następny poziom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 L16.5 12 L9 19.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -746,7 +778,7 @@
   <button class="btn" id="sleepParent">Strefa rodzica</button><div id="sleepOpts" hidden><button class="btn solid" id="sleepMore">Jeszcze 15 minut</button><button class="btn" id="sleepOff">Wyłącz limit</button></div></div></div>
 
 <div class="sheet" id="pack" role="dialog" aria-modal="true" aria-labelledby="packT"><div class="card"><button class="xClose" id="packX" aria-label="Zamknij plecak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
-  <h2 id="packT">Plecak</h2><p class="hint">Podpowiedzi zdobywasz za postępy w grze. Każdy gracz ma swój plecak.</p><div id="packList"></div></div></div>
+  <div class="hHead"><svg class="monk" viewBox="-46 -48 92 92" id="packMonk"></svg><div class="hBub" id="packSay">Moje skarby! Użyj, kiedy utkniesz.</div></div><h2 id="packT">Plecak</h2><p class="hint">Skarby zdobywasz za postępy w grze. Każdy gracz ma swój plecak.</p><div id="packList"></div></div></div>
 <div id="stickToast" aria-live="polite"></div>
 <div id="mstFx" aria-hidden="true"></div>
 <div class="sheet" id="xIntro" role="dialog" aria-modal="true" aria-labelledby="xiT"><div class="card xCard"><button class="xClose" id="xiX" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button><div id="xiBody"></div></div></div>
@@ -763,7 +795,7 @@
 </div></div>
 
 <!-- Koła ratunkowe -->
-<div class="sheet" id="help"><div class="card hCard">
+<div class="sheet" id="help"><div class="card hCard"><button class="xClose" id="helpX" aria-label="Zamknij – poprawię sam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
   <div class="hHead"><svg class="monk" viewBox="-46 -48 92 92" id="helpMonk"></svg><div class="hBub" id="helpSay">Nie szkodzi! Każdy mistrz czasem się myli.</div></div>
   <h2>Ups, przechyliło się!</h2><p id="helpSub">Minus 75 monet. Bambusy znów są zablokowane – popraw i puść jeszcze raz.</p>
   <div class="hPot"><span>W puli zostało</span><b id="helpPot">225</b><span class="cIcon"></span></div>
@@ -779,8 +811,11 @@
 </div></div>
 
 <!-- Ekran startowy (gdy przeglądarka blokuje dźwięk do pierwszego dotknięcia) -->
-<div id="splash" hidden><div class="in"><h1 class="sr">Dyndaki: owocowa równowaga</h1><svg id="logo" viewBox="0 0 360 288" aria-hidden="true"></svg><p>Cześć, jestem Dynduś! Pomóż mi zawiesić owoce tak, żeby bambusy wisiały równo.</p>
-  <button class="btn go" id="splashGo">Graj!</button><button class="instLink" id="splashInst" data-how="splashHow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7 V14 M8.8 11 L12 14.2 L15.2 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zainstaluj na telefonie</button><p class="instHow" id="splashHow" hidden></p><small class="ver" data-ver></small></div></div>
+<div id="splash" hidden><div class="spRays" aria-hidden="true"></div><div class="spLeaf l1" id="spL1"></div><div class="spLeaf l2" id="spL2"></div><div class="spLeaf l3" id="spL3"></div><div class="spLeaf l4" id="spL4"></div>
+  <div class="in"><h1 class="sr">Dyndaki: owocowa równowaga</h1><svg id="logo" viewBox="0 0 360 288" aria-hidden="true"></svg>
+  <p class="spHi">Cześć, jestem Dynduś! Pomóż mi zawiesić owoce tak, żeby bambusy wisiały równo.</p>
+  <div class="spInst" id="spInst" hidden><button class="btn spBig" id="splashInst" data-how="splashHow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7 V14 M8.8 11 L12 14.2 L15.2 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zainstaluj grę</button><p class="instHow" id="splashHow" hidden></p></div>
+  <button class="btn go" id="splashGo">Graj!</button><small class="ver" data-ver></small></div></div>
 
 <div id="adSlot" aria-hidden="true"></div>
 <div id="install" hidden><span>Zainstaluj Dyndaki – zagrasz też bez internetu</span><button class="btn go" id="installGo">Zainstaluj</button><button id="installX" aria-label="Nie teraz">×</button></div>
@@ -1688,7 +1723,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.32.0';
+const VERSION = '0.33.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -1826,7 +1861,7 @@ function helpPackHTML() { const p = pack();
   return '<small>Z PLECAKA – ZA DARMO</small><div class="row3">' + ['lupa', 'pioro', 'lisc'].map(k => `<button class="hpk" data-hp="${k}" ${p[k] > 0 ? '' : 'disabled'} aria-label="${PACK_DEF[k].name}: ${p[k]}">${PACK_DEF[k].svg}<b>${PACK_DEF[k].short}</b><em>×${p[k]}</em></button>`).join('') + '</div>'; }
 function openHelp() {
   $('helpSub').textContent = glue(`Minus ${SCORE.fail} monet. Bambusy znów są pod kłódką.`);
-  $('helpPot').textContent = potential(); $('helpSay').textContent = HELP_SAY[Math.floor(Math.random() * HELP_SAY.length)];
+  $('helpPot').textContent = potential(); $('helpSay').textContent = glue(HELP_SAY[Math.floor(Math.random() * HELP_SAY.length)]).replace(/ (\S+!)$/, '\u00a0$1');
   $('helpPack').innerHTML = helpPackHTML();
   $('lPoint').disabled = !wrongFruit(); $('lRod').disabled = !crookedN();
   $('lHint').disabled = hints >= 2; $('lHint').querySelector(':scope > span').textContent = hints >= 2 ? 'Tukan już odleciał (najwyżej 2 razy)' : 'Jeden owoc sam wskoczy na miejsce';
@@ -1834,7 +1869,7 @@ function openHelp() {
   $('help').classList.add('show'); updateUI();
 }
 function closeHelp() { $('help').classList.remove('show'); updateUI(); }
-$('lRetry').onclick = closeHelp;
+$('lRetry').onclick = closeHelp; $('helpX').onclick = closeHelp;
 $('lRod').onclick = () => { rodHints++; closeHelp(); showCrooked(4000); floats.push({ text: '−' + SCORE.rod, x: 195, y: 590, t: performance.now(), c: '#FF6B57' }); say('Czerwony znak – ten bambus wisi krzywo!', 2600); };
 $('lPoint').onclick = () => { const w = wrongFruit(); if (!w) { closeHelp(); return; }
   points++; pointSlot = w; pointUntil = performance.now() + 4000; closeHelp(); floats.push({ text: '−' + SCORE.point, x: 195, y: 590, t: performance.now(), c: '#FF6B57' });
@@ -2728,7 +2763,18 @@ function logoSVG() {
     <text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="inherit">owocowa równowaga</text></g>`;
   return g;
 }
-function showSplash() { if (ambStarted) return; $('logo').innerHTML = logoSVG(); $('splash').hidden = false; $('splashGo').focus(); }
+function spLeaf(id, len, w, a, dark) { // jeden liść tropikalny od punktu (0,0), skierowany pod kątem a
+  const pts = n => { let d = ''; for (let k = 1; k <= 7; k++) { const t = k / 8, y = -len * t, hw = w * Math.sin(Math.PI * Math.pow(t, .8)) * .92; d += `M0 ${y.toFixed(1)} Q ${(n * hw * .5).toFixed(1)} ${(y - 4).toFixed(1)} ${(n * hw).toFixed(1)} ${(y - len * .09).toFixed(1)} `; } return d; };
+  return `<g transform="rotate(${a})"><path d="M0 0 C ${w * 1.15} ${-len * .25}, ${w * .9} ${-len * .75}, 0 ${-len} C ${-w * .9} ${-len * .75}, ${-w * 1.15} ${-len * .25}, 0 0 Z" fill="url(#${id}${dark ? 'd' : ''})"/>
+    <path d="M0 0 C ${w * 1.15} ${-len * .25}, ${w * .9} ${-len * .75}, 0 ${-len}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+    <path d="${pts(1)}${pts(-1)}" fill="none" stroke="${dark ? 'rgba(10,60,25,.35)' : 'rgba(20,90,35,.4)'}" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M0 -2 C 1 ${-len * .4}, 1 ${-len * .7}, 0 ${-len * .96}" fill="none" stroke="${dark ? '#5E9E4A' : '#C8EFA0'}" stroke-width="2.6" stroke-linecap="round"/></g>`; }
+function spLeaves(k) { const id = 'spg' + k;
+  const defs = `<defs><linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2F8F3E"/><stop offset=".55" stop-color="#4DB654"/><stop offset="1" stop-color="#8ED465"/></linearGradient><linearGradient id="${id}d" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1D6B30"/><stop offset="1" stop-color="#3E9A45"/></linearGradient></defs>`;
+  const L = [[165, 98, .3, 1], [170, 164, .3, 1], [185, 124, .34, 0], [150, 148, .32, 0], [118, 104, .3, 0]]; // [długość, kąt, szerokość/długość, ciemny]
+  const v = k % 2 ? 0 : 8;
+  return `<svg viewBox="-20 -20 240 240" aria-hidden="true">${defs}<g class="sw" style="animation-delay:${-k * 1.3}s">${L.map(([len, a, r, d]) => spLeaf(id, len - v, (len - v) * r, a + v * .4, d)).join('')}</g></svg>`; }
+function showSplash() { if (ambStarted) return; $('logo').innerHTML = logoSVG(); [1, 2, 3, 4].forEach(k => { const el = $('spL' + k); if (el && !el.innerHTML) el.innerHTML = spLeaves(k); }); instUI(); $('splash').hidden = false; (canInstall() ? $('splashInst') : $('splashGo')).focus(); }
 $('splashGo').onclick = () => { $('splash').hidden = true; startAudioNow(); monkeySay('happy'); };
 setTimeout(tryAutostart, 250);
 // PWA: praca offline i instalacja na telefonie (działa tylko z adresu https)
@@ -2759,9 +2805,9 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
-const NEWS = ['Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
+const NEWS = ['Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
 // NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
-const NEWS_VER = '0.32.0';
+const NEWS_VER = '0.33.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
   if (last && newerVer(NEWS_VER, last)) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
 function showCard(id) { const c = $(id), av = c.querySelector('.vAv'); if (av && !av.innerHTML) av.innerHTML = avatarSVG('monkey'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('show'))); }
@@ -2773,7 +2819,7 @@ async function checkUpdate() { const m = $('updMsg'); if (!m) return;
 let installEvt = null;
 const isApp = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone === true;
 // przycisk „Zainstaluj” (ekran startowy, instrukcja „i”, Ustawienia): okno instalacji z Chrome albo instrukcja krok po kroku
-const canInstall = () => !isApp() && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname);
+const canInstall = () => !isApp() && ((location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) || /[?&]inst=1/.test(location.search));
 function instHowHTML() {
   const ua = navigator.userAgent;
   if (/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|Snapchat|TikTok/i.test(ua)) return 'Ta przeglądarka (np. w Messengerze) nie instaluje gier. Stuknij <b>⋮</b> → <b>Otwórz w przeglądarce</b> (Chrome) i tam stuknij „Zainstaluj”.';
@@ -2782,10 +2828,11 @@ function instHowHTML() {
   return 'W Chrome stuknij <b>⋮</b> (prawy górny róg) → <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>.';
 }
 async function doInstall(btn) {
-  if (installEvt) { const e = installEvt; installEvt = null; $('install').hidden = true; e.prompt(); try { await e.userChoice; } catch {} return; }
+  if (installEvt) { const e = installEvt; installEvt = null; $('install').hidden = true; e.prompt(); let r = null; try { r = await e.userChoice; } catch {} const h = $(btn.dataset.how); if (h && r && r.outcome === 'accepted') { h.textContent = 'Gotowe! Ikona Dyndaków będzie na ekranie telefonu.'; h.hidden = false; } return; }
   const h = $(btn.dataset.how); if (h) { h.innerHTML = instHowHTML(); h.hidden = false; }
 }
-function instUI() { const ok = canInstall(); ['splashInst', 'guideInst'].forEach(id => { const b = $(id); if (b) { b.hidden = !ok; b.onclick = () => doInstall(b); } }); }
+function instUI() { const ok = canInstall(); ['splashInst', 'guideInst'].forEach(id => { const b = $(id); if (b) { b.hidden = !ok; b.onclick = () => doInstall(b); } });
+  const w = $('spInst'), g = $('splashGo'); if (w && g) { w.hidden = !ok; $('splash').classList.toggle('inst', ok); g.classList.toggle('spSec', ok); g.textContent = ok ? 'Zagraj w przeglądarce' : 'Graj!'; } }
 instUI();
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (!store.get('installNo', false)) $('install').hidden = false; });
 $('installGo').onclick = async () => { $('install').hidden = true; if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; };
@@ -3446,13 +3493,7 @@ const PACK_DEF = {
 };
 const PACK_K = ['lupa', 'pioro', 'lisc'];
 const pack = () => Object.assign({ lupa: 0, pioro: 0, lisc: 0 }, store.get('pack', {}));
-function packUI() { const p = pack(), n = p.lupa + p.pioro + p.lisc, b = $('packBtn'); if (!b) return; $('packN').textContent = n; b.classList.toggle('empty', !n); const pk = $('packPeek'); if (pk) pk.innerHTML = packPeekSVG(p); b.setAttribute('aria-label', `Plecak z podpowiedziami: lupy ${p.lupa}, pióra ${p.pioro}, liście ${p.lisc}`); }
-function packPeekSVG(p) { // przedmioty wystające z plecaka
-  let g = '';
-  if (p.pioro) g += `<g transform="translate(24 -1) rotate(26) scale(.4)">${PIORO_SVG.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
-  if (p.lisc) g += `<g transform="translate(16 -3) rotate(-6) scale(.36)">${LISC_SVG.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
-  if (p.lupa) g += `<g transform="translate(8 0) rotate(-32) scale(.36)">${LUPA_SVG.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
-  return g; }
+function packUI() { const p = pack(), n = p.lupa + p.pioro + p.lisc, b = $('packBtn'); if (!b) return; $('packN').textContent = n; b.classList.toggle('empty', !n); b.setAttribute('aria-label', `Plecak z podpowiedziami: lupy ${p.lupa}, pióra ${p.pioro}, liście ${p.lisc}`); }
 function grantPack() {
   const got = Object.assign({ lupa: 0, pioro: 0, lisc: 0 }, store.get('packGot', {})), p = pack();
   const chapters = CHAPTERS.filter((c, ci) => chDone(ci)).length;
@@ -3466,7 +3507,9 @@ function grantPack() {
 function openPack() {
   const p = pack();
   $('packList').innerHTML = PACK_K.map(k => { const d = PACK_DEF[k], can = p[k] > 0 && !won && !(k === 'lupa' && now0() < lupaUntil);
-    return `<div class="pk"><span class="ic">${d.svg}</span><div><b>${d.name}</b><small>${d.desc}</small><em>${d.earn}</em></div><div><div class="cnt">×${p[k]}</div><button class="btn solid" data-use="${k}" ${can ? '' : 'disabled'}>Użyj</button></div></div>`; }).join('');
+    return `<div class="pk pk-${k}${p[k] ? '' : ' none'}"><span class="ic">${d.svg}<em class="cnt">×${p[k]}</em></span><div class="tx"><b>${d.name}</b><small>${glue(d.desc)}</small><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 L14.6 8.6 L21.2 9.2 L16.2 13.6 L17.7 20.1 L12 16.7 L6.3 20.1 L7.8 13.6 L2.8 9.2 L9.4 8.6 Z" fill="#FFC531" stroke="#B07A00" stroke-width="1.4" stroke-linejoin="round"/></svg>${glue(d.earn)}</i></div><button class="pkUse" data-use="${k}" ${can ? '' : 'disabled'}>Użyj</button></div>`; }).join('');
+  const n = p.lupa + p.pioro + p.lisc; $('packSay').textContent = glue(n ? ['Moje skarby! Użyj, kiedy utkniesz.', 'Pssst… to nasza tajna broń!', 'Mamy tu coś na trudne poziomy!'][Math.floor(Math.random() * 3)] : 'Pusto! Graj dalej – skarby same wpadną.').replace(/ (\S+[!.])$/, '\u00a0$1');
+  $('packMonk').innerHTML = monkeySVG(n ? 'cheer' : 'oh', [.6, 0], performance.now() / 1000);
   $('pack').classList.add('show');
 }
 const now0 = () => performance.now();
@@ -3484,7 +3527,7 @@ $('packBtn').onclick = openPack; $('packX').onclick = () => $('pack').classList.
 $('pack').addEventListener('pointerdown', e => { if (e.target === $('pack')) $('pack').classList.remove('show'); });
 $('packList').addEventListener('click', e => { const b = e.target.closest('[data-use]'); if (b && !b.disabled) usePack(b.dataset.use); });
 (function initPanel() {
-  profiles(); meBtnUI(); applyVol(); packUI(); setTimeout(grantPack, 1200); document.documentElement.classList.toggle('rm', RM);
+  profiles(); meBtnUI(); applyVol(); packUI(); (function gp(n) { const sp = $('splash'); if ((sp && !sp.hidden) || (n < 6 && !ambStarted)) return setTimeout(() => gp(n + 1), 600); grantPack(); })(0); // nagrody dopiero po ekranie startowym document.documentElement.classList.toggle('rm', RM);
   $('meBtn').onclick = () => openMe();
   $('meX').onclick = closeMe; $('me').addEventListener('pointerdown', e => { if (e.target === $('me')) closeMe(); });
   document.querySelectorAll('#meTabs button').forEach(b => b.onclick = () => { meTab = b.dataset.t; parentOpen = false; renderMe(); $('meBody').scrollTop = 0; if (meTab === 'map') requestAnimationFrame(scrollMapCur); });
