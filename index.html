@@ -486,7 +486,7 @@
   <g class="cloud" fill="url(#cl)" style="animation-name:drift2;animation-duration:110s;animation-delay:-20s" opacity=".9"><circle cx="292" cy="250" r="16"/><circle cx="314" cy="240" r="22"/><circle cx="338" cy="252" r="15"/><rect x="282" y="250" width="66" height="16" rx="8"/></g>
   <path d="M -20 500 Q 60 400 150 470 Q 230 410 310 460 Q 360 430 410 470 L 410 620 L -20 620 Z" fill="url(#hill1)"/>
   <path d="M -20 560 Q 80 480 170 540 Q 260 490 410 545 L 410 680 L -20 680 Z" fill="url(#hill2)"/>
-  <g fill="#5FA84E"><ellipse cx="70" cy="500" rx="16" ry="20"/><rect x="67" y="510" width="6" height="18" fill="#8A6040"/><ellipse cx="300" cy="490" rx="14" ry="18"/><rect x="297" y="500" width="5" height="16" fill="#8A6040"/></g>
+  <g fill="#5FA84E"><ellipse cx="70" cy="500" rx="16" ry="20"/><rect x="67" y="510" width="6" height="18" fill="#8A6040"/><ellipse cx="300" cy="503" rx="14" ry="18"/><rect x="297" y="513" width="5" height="17" fill="#8A6040"/></g>
   <path d="M -20 620 Q 120 570 230 610 Q 320 580 410 605 L 410 900 L -20 900 Z" fill="url(#hill3)"/>
 </svg>
 
@@ -1382,7 +1382,7 @@ function guideArt() {
     'Za 20 monet kupujesz banana, a Dynduś w zamian opowie kawał, ciekawostkę albo zrobi sztuczkę'));
   $('guideGrid').innerHTML = t.join('');
 }
-const VERSION = '0.28.2';
+const VERSION = '0.28.3';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 function openGuide() { guideArt(); $('guide').classList.add('show'); $('guideOk').focus({ preventScroll: true }); $('guide').querySelector('.card').scrollTop = 0; }
 function closeGuide() { $('guide').classList.remove('show'); $('infoBtn').focus({ preventScroll: true }); }
@@ -2337,8 +2337,10 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
 const NEWS = ['Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
+// NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
+const NEWS_VER = '0.28.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
-  if (last && last !== VERSION) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
+  if (last && newerVer(NEWS_VER, last)) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
 function showCard(id) { const c = $(id), av = c.querySelector('.vAv'); if (av && !av.innerHTML) av.innerHTML = avatarSVG('monkey'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('show'))); }
 function hideCard(id) { const c = $(id); c.classList.remove('show'); setTimeout(() => { c.hidden = true; }, 450); }
 async function checkUpdate() { const m = $('updMsg'); if (!m) return;
