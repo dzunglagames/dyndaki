@@ -1723,7 +1723,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.33.0';
+const VERSION = '0.33.1';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -2809,7 +2809,9 @@ const NEWS = ['Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go 
 // NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
 const NEWS_VER = '0.33.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
-  if (last && newerVer(NEWS_VER, last)) setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 2200); })();
+  // karta nowości nigdy na ekranie startowym – czeka, aż gracz go zamknie (życzenie użytkownika)
+  const showNews = n => { const sp = $('splash'); if ((sp && !sp.hidden) || (n < 6 && !ambStarted)) return setTimeout(() => showNews(n + 1), 600); setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 900); };
+  if (last && newerVer(NEWS_VER, last)) setTimeout(() => showNews(0), 1300); })();
 function showCard(id) { const c = $(id), av = c.querySelector('.vAv'); if (av && !av.innerHTML) av.innerHTML = avatarSVG('monkey'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('show'))); }
 function hideCard(id) { const c = $(id); c.classList.remove('show'); setTimeout(() => { c.hidden = true; }, 450); }
 async function checkUpdate() { const m = $('updMsg'); if (!m) return;
