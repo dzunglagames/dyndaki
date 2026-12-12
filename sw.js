@@ -1,7 +1,7 @@
 // Dyndaki – service worker: gra działa offline i uruchamia się od razu.
 // Stronę gry podaje z pamięci 'dyndaki-page'; nową wersję pobiera tam sama gra (updCheck w index.html), więc start zawsze
 // pokazuje jedną, kompletną wersję. VERSION zmienia się przy każdym wydaniu (wydaj.py) – gra po nim rozpoznaje nową wersję.
-const VERSION = 'dyndaki-0.28.3';
+const VERSION = 'dyndaki-0.29.0';
 const PAGE = 'dyndaki-page';
 const FILES = ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
