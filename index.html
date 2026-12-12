@@ -55,7 +55,7 @@
   .mode em{font-style:normal;color:#FFC9BE;font-weight:900}
   .mode[aria-pressed="true"]{background:linear-gradient(180deg,#FFE07A,#FFC84A);color:#3D2200;border-color:transparent;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.15),0 4px 0 #C07800}
   .mode[aria-pressed="true"] em{color:#8E1A0A}
-  #stage{flex:1;width:100%;max-width:520px;touch-action:none;display:block;min-height:0}
+  #stage{flex:1;width:100%;max-width:520px;touch-action:none;display:block;min-height:0;margin-bottom:30px} /* od 0.31.2: skrzynka wyżej, żeby przyciski gracza i „i” nie zasłaniały owoców */
   footer{width:100%;max-width:520px;display:flex;justify-content:center;gap:clamp(6px,2.2vw,12px);padding:2px 12px calc(12px + var(--adH) + env(safe-area-inset-bottom))}
   /* miejsce na przyszłą cienką reklamę (pasek na samym dole); na razie puste – zmiana wysokości: --adH */
   :root{--adH:40px} #adSlot{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom);height:var(--adH);z-index:1;pointer-events:none;display:flex;align-items:center;justify-content:center}
@@ -1641,7 +1641,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.31.1';
+const VERSION = '0.31.2';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
