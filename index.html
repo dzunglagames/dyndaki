@@ -243,6 +243,46 @@
   .pkUse:disabled{background:#C9D3D8;box-shadow:0 4px 0 #A3B0B6;color:#F4F7F8;text-shadow:none;cursor:default}
   .sheet.show#pack .pk{animation:lifeIn .5s cubic-bezier(.2,1.5,.4,1) backwards} .sheet.show#pack .pk:nth-child(2){animation-delay:.08s} .sheet.show#pack .pk:nth-child(3){animation-delay:.16s}
   html.rm #pack .pk::after,html.rm #pack .pk .ic svg,html.rm .sheet.show#pack .pk{animation:none}
+  /* ---- Sklepik Dyndusia (0.36.0) ---- */
+  .wal{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 10px;width:max-content;background:linear-gradient(180deg,#FFF6D6,#FFE08A);border:2px solid #fff;border-radius:999px;padding:4px 14px;font-weight:900;color:#5A3A00;box-shadow:0 3px 0 #E8A916}
+  .wal span:first-child{font-size:13.5px} .wal b{font-size:20px;font-variant-numeric:tabular-nums} .wal .cIcon{width:22px;height:22px}
+  .wal.bump{animation:bankBump .22s ease-out}
+  #pack .pk .pkRow{grid-column:1/-1;position:relative;z-index:1;margin-top:-2px}
+  .pkBuy{width:100%;border:0;border-radius:14px;min-height:44px;font-family:inherit;font-size:16px;font-weight:900;color:#5A3A00;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+    background:linear-gradient(180deg,#FFE27A,#FFB81C);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #C98A00}
+  .pkBuy:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 1px 0 #C98A00}
+  .pkBuy .cIcon{width:22px;height:22px} .pkBuy s{opacity:.55;font-size:13px;text-decoration-thickness:2px} .pkBuy b{font-size:18px}
+  .lack{background:rgba(255,255,255,.75);border-radius:14px;padding:7px 10px 6px;text-align:left}
+  .lack .bar{height:9px;border-radius:9px;background:#E6ECEF;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+  .lack .bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#FFD23F,#FF9F1C)}
+  .lack small{display:flex !important;align-items:center;justify-content:space-between;gap:3px 8px;flex-wrap:wrap;margin-top:4px;font-size:12px !important;font-weight:800 !important;color:#7A5200 !important}
+  .lack .cIcon{width:14px;height:14px} .lack small span{display:inline-flex;align-items:center;gap:3px}
+  #pack .pk .deal{position:absolute;top:7px;right:9px;z-index:2;transform:rotate(5deg);background:#E8446A;color:#fff;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:999px;border:2px solid #fff;box-shadow:0 2px 0 #9E1F3E;white-space:nowrap}
+  #pack .pk .ic.got{animation:gotPop .7s cubic-bezier(.2,1.8,.4,1)} @keyframes gotPop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+  #buy{z-index:14} #buy .card{text-align:center;padding-top:18px}
+  .buyIc{position:relative;width:96px;height:96px;margin:0 auto 6px;display:grid;place-items:center}
+  .buyIc::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:repeating-conic-gradient(rgba(255,210,63,.55) 0 12deg,rgba(255,210,63,0) 12deg 30deg);animation:fxSpin 8s linear infinite}
+  .buyIc span{position:relative;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff 0 60%,#FFF1C9 100%);border:3px solid #FFD23F;display:grid;place-items:center;box-shadow:0 4px 0 #E8A916}
+  .buyIc svg{width:66%;height:66%}
+  #buy h2{font-size:22px} #buyName{display:block;font-size:18px;font-weight:900;color:#2E6B1F;margin-top:2px}
+  .buyPrice{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 2px;width:max-content;background:linear-gradient(180deg,#FFE27A,#FFC531);border:2px solid #fff;border-radius:999px;padding:5px 16px;font-size:24px;font-weight:900;color:#5A3A00;box-shadow:0 3px 0 #C98A00}
+  .buyPrice .cIcon{width:26px;height:26px}
+  #buyLeft{font-size:14px;font-weight:700;color:#5E6E76;margin:6px 0 12px}
+  .buyBtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+  .btn.gold{background:linear-gradient(180deg,#FFE27A,#FFB81C);color:#5A3A00;box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -5px 0 rgba(0,0,0,.1),0 5px 0 #C98A00}
+  .btn.ghostN{background:#EEF2F4;color:#3C4B53;box-shadow:0 5px 0 #C9D3D8}
+  .paySw{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px auto 0;max-width:340px;background:#EEF2F4;border-radius:14px;padding:4px}
+  .paySw button{border:0;border-radius:11px;min-height:40px;font-family:inherit;font-size:13.5px;font-weight:900;color:#5E6E76;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 6px}
+  .paySw button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 0 #C9D3D8}
+  .paySw button[data-pay="wal"][aria-pressed="true"]{background:linear-gradient(180deg,#FFF6D6,#FFE08A);color:#5A3A00;box-shadow:0 2px 0 #E8A916}
+  .paySw .cIcon{width:18px;height:18px}
+  #payNote{max-width:100%;overflow-wrap:anywhere;text-align:center;font-size:12.5px;font-weight:800;color:#7A5200;margin:5px 4px 0;min-height:0}
+  #payNote:empty{display:none}
+  #help.payWal .life[id^="l"]:not(#lLive):not(#lRetry) i{background:linear-gradient(180deg,#FFE27A,#FFB81C);color:#5A3A00;box-shadow:0 3px 0 #C98A00}
+  .fxSpend{position:absolute;z-index:2;transform:translate(-50%,-50%);font-weight:900;font-size:22px;color:#C62F1D;text-shadow:0 2px 0 #fff,0 0 6px #fff;display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .fxSpend .cIcon{width:22px;height:22px}
+  html.rm .buyIc::before{animation:none}
+  @keyframes fxSpin{to{transform:rotate(360deg)}}
   .pk{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:10px;margin-bottom:8px;box-shadow:0 3px 0 #DDE5E8}
   .pk .ic{width:64px;height:64px;border-radius:50%;background:#FFF1C9;display:grid;place-items:center} .pk .ic svg{width:80%;height:80%}
   .pk b{display:block;font-size:17px;font-weight:900;color:var(--ink)} .pk small{display:block;font-size:12.5px;font-weight:600;color:#5E6E76;line-height:1.3}
@@ -786,7 +826,8 @@
   <button class="btn" id="sleepParent">Strefa rodzica</button><div id="sleepOpts" hidden><button class="btn solid" id="sleepMore">Jeszcze 15 minut</button><button class="btn" id="sleepOff">Wyłącz limit</button></div></div></div>
 
 <div class="sheet" id="pack" role="dialog" aria-modal="true" aria-labelledby="packT"><div class="card"><button class="xClose" id="packX" aria-label="Zamknij plecak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
-  <div class="hHead"><svg class="monk" viewBox="-46 -48 92 92" id="packMonk"></svg><div class="hBub" id="packSay">Moje skarby! Użyj, kiedy utkniesz.</div></div><h2 id="packT">Plecak</h2><p class="hint">Skarby zdobywasz za postępy w grze. Każdy gracz ma swój plecak.</p><div id="packList"></div></div></div>
+  <div class="hHead"><svg class="monk" viewBox="-46 -48 92 92" id="packMonk"></svg><div class="hBub" id="packSay">Moje skarby! Użyj, kiedy utkniesz.</div></div><h2 id="packT">Plecak</h2><p class="hint" id="packHint">Skarby zdobywasz za postępy w grze. Każdy gracz ma swój plecak.</p><div class="wal" id="packWal" hidden></div><div id="packList"></div></div></div>
+<div class="sheet" id="buy" role="dialog" aria-modal="true" aria-labelledby="buyT"><div class="card"><div class="buyIc"><span id="buyIc"></span></div><h2 id="buyT">Na pewno kupić?</h2><b id="buyName"></b><div class="buyPrice" id="buyPrice"></div><p id="buyLeft"></p><div class="buyBtns"><button class="btn ghostN" id="buyNo">Nie</button><button class="btn gold" id="buyYes">Tak, kupuję!</button></div></div></div>
 <div id="stickToast" aria-live="polite"></div>
 <div id="mstFx" aria-hidden="true"></div>
 <div class="sheet" id="xIntro" role="dialog" aria-modal="true" aria-labelledby="xiT"><div class="card xCard"><button class="xClose" id="xiX" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button><div id="xiBody"></div></div></div>
@@ -807,6 +848,7 @@
   <div class="hHead"><svg class="monk" viewBox="-46 -48 92 92" id="helpMonk"></svg><div class="hBub" id="helpSay">Nie szkodzi! Każdy mistrz czasem się myli.</div></div>
   <h2>Ups, przechyliło się!</h2><p id="helpSub">Minus 75 monet. Bambusy znów są zablokowane – popraw i puść jeszcze raz.</p>
   <div class="hPot"><span>W puli zostało</span><b id="helpPot">225</b><span class="cIcon"></span></div>
+  <div class="paySw" id="paySw" role="group" aria-label="Czym płacisz za koło ratunkowe" hidden><button data-pay="pool" aria-pressed="true">Z puli poziomu</button><button data-pay="wal" aria-pressed="false">Z portfela <b id="payWal">0</b><span class="cIcon"></span></button></div><p id="payNote"></p>
   <div class="hPack" id="helpPack"></div>
   <div class="grid">
     <button class="life" id="lPeek"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24 C 12 10, 36 10, 44 24 C 36 38, 12 38, 4 24 Z" fill="#fff" stroke="#24323A" stroke-width="2.4"/><circle cx="24" cy="24" r="9.5" fill="#2C86D0" stroke="#24323A" stroke-width="2"/><circle cx="24" cy="24" r="4.6" fill="#24323A"/><circle cx="27" cy="21" r="2.2" fill="#fff"/><path d="M10 14 L7 9 M17 10.5 L15.5 5 M24 9 V3.5 M31 10.5 L32.5 5 M38 14 L41 9" stroke="#24323A" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="38" r="7" fill="#FFC84A" stroke="#24323A" stroke-width="1.8"/><text x="40" y="41.5" text-anchor="middle" font-size="10" font-weight="900" fill="#24323A" font-family="inherit">3</text></svg><i>−30<span class="cIcon"></span></i><b>Podejrzyj</b><span>3 sekundy podglądu przechyłu</span></button>
@@ -942,7 +984,7 @@ const SCORE = { live: 100, blind: 300, fail: 75, peek: 30, hint: 50, rod: 30, po
 
 // ---------- Pamięć ----------
 // Profile graczy: pierwszy gracz (p1) używa dawnych kluczy, kolejni mają przedrostek „p2.”, „p3.”…; ustawienia urządzenia są wspólne.
-const GLOBAL_KEYS = new Set(['profiles', 'cur', 'sound', 'music', 'vol', 'rm', 'limit', 'playDay', 'installNo', 'lastVer', 'lvSet', 'gaOk', 'gaAsk']);
+const GLOBAL_KEYS = new Set(['profiles', 'cur', 'sound', 'music', 'vol', 'rm', 'limit', 'playDay', 'installNo', 'lastVer', 'lvSet', 'gaOk', 'gaAsk', 'shopOn']);
 let PROF = 'p1'; try { PROF = JSON.parse(localStorage.getItem('rownowaga4.cur')) || 'p1'; } catch {}
 const skey = k => 'rownowaga4.' + (PROF === 'p1' || GLOBAL_KEYS.has(k) ? '' : PROF + '.') + k;
 const store = {
@@ -968,6 +1010,8 @@ let level = Math.min(store.get('level', 0), LEVELS.length - 1); level = Math.min
 let mode = store.get('mode', 'live');
 let place = {}, preview = null, released = false, won = false, hist = []; // hist: poprzednie ułożenia do cofania ruchu
 let rodHints = 0, points = 0, rodUntil = 0, rodFrom = 0, pointUntil = 0, pointSlot = null;
+let bought = { peek: 0, rod: 0, point: 0, hint: 0 }, paidNow = false; // koła kupione z portfela (0.36.0) – nie zmniejszają puli
+const boughtN = () => bought.peek + bought.rod + bought.point + bought.hint;
 let fails = 0, peeks = 0, hints = 0, fellBackLive = false, peekUntil = 0, lockAt = -1e9, lockShown = false, unlockAt = -1e9;
 let flights = [], landed = {};  // owoce wracające na skrzynkę (animacja łukiem)
 let anim = {}, pa = {}, drag = null, lookAt = null, geo = { zones: [], placed: [], tray: [], rods: [] };
@@ -1739,7 +1783,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.35.0';
+const VERSION = '0.36.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -1829,17 +1873,17 @@ function win() {
   won = true; const sc = potential(), best = store.get(bestKey(), {}), prev = best[level] || 0;
   if (sc > prev) { best[level] = sc; store.set(bestKey(), best); }
   let xBonus = 0; if (XM && xDoneN() >= XLEVELS.length && !store.get('xfin' + XY, 0)) { store.set('xfin' + XY, 1); store.set('hat', true); xBonus = XBONUS; }
-  bump('wins'); liveStreak = isBlind() ? 0 : liveStreak + 1; if (isBlind()) { bump('blindWins'); if (fails === 0 && !peeks && !hints) { const k = bump('streak'); if (k > stat('bestStreak')) setStat('bestStreak', k); } else setStat('streak', 0); }
+  bump('wins'); liveStreak = isBlind() ? 0 : liveStreak + 1; if (isBlind()) { bump('blindWins'); if (fails === 0 && !peeks && !hints && !boughtN()) { const k = bump('streak'); if (k > stat('bestStreak')) setStat('bestStreak', k); } else setStat('streak', 0); }
   setTimeout(() => { checkStickers(); grantPack(); meBtnUI(); }, 1600);
   const isDaily = !XM && level === dailyLevel() && !dailyDone(); if (isDaily) store.set('dailyD', today());
   const sOld = streakNow(), sNew = streakOnWin();
   if (sNew && sNew > sOld && sNew % 3 === 0) store.set('leafEarn', store.get('leafEarn', 0) + 1);
   if (sNew && sNew > sOld) setTimeout(() => toast(sNew % 7 === 0 ? `Seria ${sNew} dni! Skrzynia czeka w Wyzwaniach 🎁` : `Seria: ${sNew} ${sNew === 1 ? 'dzień' : 'dni'} z rzędu! 🔥`), 2400);
   const gain = sc + (isDaily ? sc : 0) + xBonus, st0 = store.get('pantry', 0); store.set('pantry', st0 + gain); store.set('belly', 0); coinHold = st0; feedUI();
-  $('winTitle').textContent = isBlind() ? (fails === 0 && !peeks && !hints ? 'Mistrzowsko! Za pierwszym razem!' : 'Równowaga!') : 'Równowaga!';
+  $('winTitle').textContent = isBlind() ? (fails === 0 && !peeks && !hints && !boughtN() ? 'Mistrzowsko! Za pierwszym razem!' : 'Równowaga!') : 'Równowaga!';
   $('winScore').textContent = '+' + gain;
   let rows = [];
-  if (isBlind()) { rows.push(['Tryb Mistrz', '+' + SCORE.blind]); if (fails) rows.push([`Nieudane próby ×${fails}`, '−' + fails * SCORE.fail]); if (peeks) rows.push([`Podglądanie ×${peeks}`, '−' + peeks * SCORE.peek]); if (hints) rows.push([`Podpowiedzi tukana ×${hints}`, '−' + hints * SCORE.hint]); if (rodHints) rows.push([`Krzywy bambus ×${rodHints}`, '−' + rodHints * SCORE.rod]); if (points) rows.push([`Dynduś wskazał owoc ×${points}`, '−' + points * SCORE.point]); }
+  if (isBlind()) { rows.push(['Tryb Mistrz', '+' + SCORE.blind]); if (fails) rows.push([`Nieudane próby ×${fails}`, '−' + fails * SCORE.fail]); if (peeks) rows.push([`Podglądanie ×${peeks}`, '−' + peeks * SCORE.peek]); if (hints) rows.push([`Podpowiedzi tukana ×${hints}`, '−' + hints * SCORE.hint]); if (rodHints) rows.push([`Krzywy bambus ×${rodHints}`, '−' + rodHints * SCORE.rod]); if (points) rows.push([`Dynduś wskazał owoc ×${points}`, '−' + points * SCORE.point]); if (boughtN()) rows.push([`Koła z portfela ×${boughtN()}`, 'pula cała']); }
   else { rows.push([fellBackLive ? 'Dokończone w Treningu' : 'Trening', '+' + SCORE.live]); }
   if (isDaily) rows.push(['Poziom dnia – podwójne monety', '+' + sc]);
   if (xBonus) rows.push(['Świąteczne wyzwanie ukończone!', '+' + xBonus]);
@@ -1884,19 +1928,21 @@ function openHelp(mid) { // mid = otwarte przyciskiem koła w trakcie gry (bez p
   $('helpPot').textContent = potential(); $('helpSay').textContent = glue(says[Math.floor(Math.random() * says.length)]).replace(/ (\S+!)$/, '\u00a0$1');
   $('helpPack').innerHTML = helpPackHTML();
   $('lPoint').disabled = !wrongFruit(); $('lRod').disabled = !crookedN();
-  $('lHint').disabled = hints >= 2; $('lHint').querySelector(':scope > span').textContent = hints >= 2 ? 'Tukan już odleciał (najwyżej 2 razy)' : 'Jeden owoc sam wskoczy na miejsce';
+  $('lHint').disabled = hints + bought.hint >= 2; $('lHint').querySelector(':scope > span').textContent = hints + bought.hint >= 2 ? 'Tukan już odleciał (najwyżej 2 razy)' : 'Jeden owoc sam wskoczy na miejsce';
   $('helpMonk').innerHTML = monkeySVG('cheer', [.6, 0], performance.now() / 1000);
+  for (const id in LIFE_WAL) $(id).dataset.base = $(id).disabled ? '1' : ''; payUI();
   $('help').classList.add('show'); updateUI();
 }
 function closeHelp() { $('help').classList.remove('show'); updateUI(); }
 $('lRetry').onclick = closeHelp; $('helpX').onclick = closeHelp;
 $('lifeBtn').onclick = () => { if (!isBlind() || won || released) return; tone(660, .07, 'triangle', .06); tone(880, .09, 'triangle', .05, .07); openHelp(true); };
-$('lRod').onclick = () => { rodHints++; closeHelp(); showCrooked(4000); floats.push({ text: '−' + SCORE.rod, x: 195, y: 590, t: performance.now(), c: '#FF6B57' }); say('Czerwony znak – ten bambus wisi krzywo!', 2600); };
+const lifeTag = (k, cost) => paidNow ? (bought[k]++, 'Kupione!') : '−' + cost; // od 0.36.0: koło kupione z portfela nie zabiera z puli
+$('lRod').onclick = () => { const tx = paidNow ? lifeTag('rod') : (rodHints++, '−' + SCORE.rod); closeHelp(); showCrooked(4000); floats.push({ text: tx, x: 195, y: 590, t: performance.now(), c: '#FF6B57' }); say('Czerwony znak – ten bambus wisi krzywo!', 2600); };
 $('lPoint').onclick = () => { const w = wrongFruit(); if (!w) { closeHelp(); return; }
-  points++; pointSlot = w; pointUntil = performance.now() + 4000; closeHelp(); floats.push({ text: '−' + SCORE.point, x: 195, y: 590, t: performance.now(), c: '#FF6B57' });
+  const tx = paidNow ? lifeTag('point') : (points++, '−' + SCORE.point); pointSlot = w; pointUntil = performance.now() + 4000; closeHelp(); floats.push({ text: tx, x: 195, y: 590, t: performance.now(), c: '#FF6B57' });
   setMonkey('oh', 1500); sfx('hint', () => { tone(880, .08, 'square', .04); tone(660, .12, 'square', .04, .1); }); say('Ten owoc wisi nie tam, gdzie trzeba!', 2600); };
 $('helpPack').addEventListener('click', e => { const b = e.target.closest('[data-hp]'); if (!b || b.disabled) return; closeHelp(); usePack(b.dataset.hp); });
-$('lPeek').onclick = () => { peeks++; peekUntil = performance.now() + 3200; unlockSnap(0); lockSnap(3200); closeHelp(); floats.push({ text: '−' + SCORE.peek, x: 195, y: 590, t: performance.now(), c: '#FF6B57' }); toast('Patrz uważnie, masz 3 sekundy!'); };
+$('lPeek').onclick = () => { const tx = paidNow ? lifeTag('peek') : (peeks++, '−' + SCORE.peek); peekUntil = performance.now() + 3200; unlockSnap(0); lockSnap(3200); closeHelp(); floats.push({ text: tx, x: 195, y: 590, t: performance.now(), c: '#FF6B57' }); toast('Patrz uważnie, masz 3 sekundy!'); };
 $('lLive').onclick = () => { fellBackLive = true; closeHelp(); unlockSnap(250); toast('Dokończ w Treningu – do zdobycia 100'); afterChange(); };
 function placeOne() { // zawiesza jeden owoc we właściwym miejscu; zwraca true, jeśli coś zrobił
   const sols = solutions(); if (!sols.length) return false;
@@ -1918,7 +1964,7 @@ function placeOne() { // zawiesza jeden owoc we właściwym miejscu; zwraca true
 }
 $('lHint').onclick = () => {
   if (!placeOne()) { closeHelp(); return; }
-  hints++; closeHelp(); floats.push({ text: '−' + SCORE.hint, x: 195, y: 590, t: performance.now(), c: '#FF6B57' });
+  const tx = paidNow ? lifeTag('hint') : (hints++, '−' + SCORE.hint); closeHelp(); floats.push({ text: tx, x: 195, y: 590, t: performance.now(), c: '#FF6B57' });
   toast('Tukan pokazał jedno miejsce!');
 };
 
@@ -1974,7 +2020,7 @@ function load(i) {
   if (i > unlockedMax()) { say('Najpierw ułóż ten poziom!', 1800); monkey.jump = 8; sfx('nope', () => tone(220, .12, 'triangle', .05)); return; }
   level = i; store.set(XM ? XLV : 'level', level);
   place = {}; hist = []; preview = null; eff = null; released = false; won = false; anim = {}; pa = {}; particles = []; floats = []; hintGlow = {}; CS = []; flights = []; landed = {};
-  fails = peeks = hints = 0; fellBackLive = false; peekUntil = 0; okCount = 0; rodHints = points = 0; rodUntil = pointUntil = 0; pointSlot = null;
+  fails = peeks = hints = 0; bought = { peek: 0, rod: 0, point: 0, hint: 0 }; paidNow = false; fellBackLive = false; peekUntil = 0; okCount = 0; rodHints = points = 0; rodUntil = pointUntil = 0; pointSlot = null;
   $('win').classList.remove('show'); $('help').classList.remove('show'); fit(); updateUI();
   if (!isBlind() && liveStreak >= 2 && level >= 2) setTimeout(() => nudgeMaster(), 2600);
   if (isBlind()) lockSnap(mstRun ? 2450 : 300);   // po metamorfozie w Mistrza kłódki zamykają się dopiero, gdy zniknie animacja
@@ -2025,7 +2071,7 @@ const BANANA = `<svg viewBox="-20 -20 40 40"><path d="M-12 -10 C -14 6, -2 16, 1
 document.querySelectorAll('.bIcon').forEach(el => el.innerHTML = BANANA); document.querySelectorAll('.cIcon').forEach(el => el.innerHTML = COIN);
 $('snd').onclick = () => setSound(!soundOn); $('snd').classList.toggle('off', !soundOn); $('snd').innerHTML = soundOn ? SPK_ON : SPK_OFF; $('snd').setAttribute('aria-pressed', soundOn); $('snd').setAttribute('aria-label', soundOn ? 'Wycisz dźwięk' : 'Włącz dźwięk');
 window.__sol = () => solutions(); window.__lvPieces = () => L().pieces.slice(); 
-window.__audio = () => ({ music: !!mus, musicOn, soundOn, state: ac ? ac.state : 'none', amb: ambStarted, gain: ambNodes && ambNodes.master ? ambNodes.master.gain.value : null }); window.__geo = () => geo; window.__state = () => ({ fails, hints, peeks, place: { ...place }, won, potential: potential() }); // pomoc do testów
+window.__audio = () => ({ music: !!mus, musicOn, soundOn, state: ac ? ac.state : 'none', amb: ambStarted, gain: ambNodes && ambNodes.master ? ambNodes.master.gain.value : null }); window.__geo = () => geo; window.__shop = () => ({ pantry: pantry(), pack: pack(), deal: dealK(), bought, payMode, shopOn: shopOn() }); window.__state = () => ({ fails, hints, peeks, place: { ...place }, won, potential: potential() }); // pomoc do testów
 // ---------- Karmienie małpki ----------
 const FEED_COST = 20, BELLY_MAX = 5;
 if (store.get('pantry', null) === null) store.set('pantry', total());
@@ -2826,9 +2872,9 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
-const NEWS = ['W trybie Mistrz w prawym górnym rogu ramki czeka koło ratunkowe „Pomoc” – możesz po nie sięgnąć w każdej chwili, nie tylko po pomyłce.', 'Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
+const NEWS = ['Nowość: sklepik Dyndusia! W plecaku kupisz Lupę, Pióro i Liść za monety, a codziennie jeden skarb jest tańszy. W trybie Mistrz koło ratunkowe kupisz też z portfela – wtedy pula poziomu zostaje cała.', 'W trybie Mistrz w prawym górnym rogu ramki czeka koło ratunkowe „Pomoc” – możesz po nie sięgnąć w każdej chwili, nie tylko po pomyłce.', 'Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
 // NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
-const NEWS_VER = '0.34.0';
+const NEWS_VER = '0.36.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
   // karta nowości nigdy na ekranie startowym – czeka, aż gracz go zamknie (życzenie użytkownika)
   const showNews = n => { const sp = $('splash'); if ((sp && !sp.hidden) || (n < 6 && !ambStarted)) return setTimeout(() => showNews(n + 1), 600); setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 900); };
@@ -3458,6 +3504,8 @@ function parentHTML() {
     ${sec('xfer', 'Przenieś postęp')}<div class="grp"><p class="hint">Postęp jest zapisany tylko w tym urządzeniu. Żeby grać dalej na innym telefonie, przenieś go kodem – bez zakładania konta.</p>
       <button class="btn full" id="expBtn">Pokaż kod gracza „${esc(me().name)}”</button><button class="btn full ghostB" id="impBtn">Wczytaj kod z innego urządzenia</button><div id="xfer"></div></div>
     ${sec('reset', 'Zacznij od nowa')}<div class="grp"><p class="hint">Usuwa gwiazdki, korony, monety i naklejki gracza „${esc(me().name)}”. Tego nie da się cofnąć.</p><button class="btn full dangerO" id="resetP">Wyzeruj postęp</button></div>
+    ${sec('lock', 'Zakupy w grze')}<div class="grp"><label class="tg"><span>Zakupy za monety<small>skarby i koła ratunkowe za monety z gry</small></span><input type="checkbox" id="setShop" ${shopOn() ? 'checked' : ''}><i></i></label>
+      <p class="hint">Gra nigdy nie pobiera prawdziwych pieniędzy. Monety zdobywa się tylko za układanie poziomów i zadania w grze.</p></div>
     ${sec('shield', 'Prywatność')}<div class="grp"><p class="hint">Gra nie ma kont ani reklam. Postęp, imiona graczy i ustawienia zostają w tym urządzeniu. Kod przenoszenia zawiera nazwę gracza, jego awatar i postęp w grze – pokazuj go tylko osobom, którym ufasz.</p>
       <label class="tg"><span>Statystyki gry<small>pomagają nam ulepszać grę (Google Analytics)</small></span><input type="checkbox" id="setStats" ${statsOn() ? 'checked' : ''}><i></i></label>
       <p class="hint">Domyślnie wyłączone. Po włączeniu gra wysyła do Google Analytics informacje o korzystaniu z gry: uruchomienia, wersję gry, czy działa w przeglądarce czy jako aplikacja, a także dane techniczne urządzenia i przeglądarki. Google używa do tego identyfikatora zapisanego w ciasteczku. Gra nie wysyła imion graczy, postępów ani kodów przenoszenia. Reklamy i personalizacja reklam są wyłączone. Możesz wyłączyć statystyki w każdej chwili – gra i postępy zostają bez zmian.</p></div>`;
@@ -3526,6 +3574,7 @@ function wireMe() {
   const tp = $('toParent'); if (tp) tp.onclick = () => openGate(() => { parentOpen = true; renderMe(); });
   const pc = $('parentClose'); if (pc) pc.onclick = () => { parentOpen = false; renderMe(); };
   const st = $('setStats'); if (st) st.onchange = () => setStats(st.checked);
+  const sh = $('setShop'); if (sh) sh.onchange = () => { store.set('shopOn', sh.checked); packUI(); };
   body.querySelectorAll('[data-lim]').forEach(b => b.onclick = () => { store.set('limit', +b.dataset.lim); renderMe(); });
   body.querySelectorAll('[data-ren]').forEach(b => b.onclick = () => { const list = profiles(), p = list.find(x => x.id === b.dataset.ren); const n = prompt('Nowa nazwa gracza (do 14 znaków):', p.name); if (n && n.trim()) { p.name = n.trim().slice(0, 14); store.set('profiles', list); renderMe(); meBtnUI(); } });
   body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Na pewno? Usuń'; return; }
@@ -3587,12 +3636,18 @@ function grantPack() {
   const b = $('packBtn'); b.classList.remove('glow'); void b.offsetWidth; b.classList.add('glow');
   rewardFx({ items: fresh.flatMap(([k, d]) => Array(Math.min(d, 3)).fill(k)) });
 }
-function openPack() {
-  const p = pack();
+function renderPack() {
+  const p = pack(), shop = shopOn();
   $('packList').innerHTML = PACK_K.map(k => { const d = PACK_DEF[k], can = p[k] > 0 && !won && !(k === 'lupa' && now0() < lupaUntil);
-    return `<div class="pk pk-${k}${p[k] ? '' : ' none'}"><span class="ic">${d.svg}<em class="cnt">×${p[k]}</em></span><div class="tx"><b>${d.name}</b><small>${glue(d.desc)}</small><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 L14.6 8.6 L21.2 9.2 L16.2 13.6 L17.7 20.1 L12 16.7 L6.3 20.1 L7.8 13.6 L2.8 9.2 L9.4 8.6 Z" fill="#FFC531" stroke="#B07A00" stroke-width="1.4" stroke-linejoin="round"/></svg>${glue(d.earn)}</i></div><button class="pkUse" data-use="${k}" ${can ? '' : 'disabled'}>Użyj</button></div>`; }).join('');
-  const n = p.lupa + p.pioro + p.lisc; $('packSay').textContent = glue(n ? ['Moje skarby! Użyj, kiedy utkniesz.', 'Pssst… to nasza tajna broń!', 'Mamy tu coś na trudne poziomy!'][Math.floor(Math.random() * 3)] : 'Pusto! Graj dalej – skarby same wpadną.').replace(/ (\S+[!.])$/, '\u00a0$1');
-  $('packMonk').innerHTML = monkeySVG(n ? 'cheer' : 'oh', [.6, 0], performance.now() / 1000);
+    return `<div class="pk pk-${k}${p[k] ? '' : ' none'}">${shop && k === dealK() ? '<span class="deal" title="Okazja dnia">−30% dziś</span>' : ''}<span class="ic">${d.svg}<em class="cnt">×${p[k]}</em></span><div class="tx"><b>${d.name}</b><small>${glue(d.desc)}</small><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 L14.6 8.6 L21.2 9.2 L16.2 13.6 L17.7 20.1 L12 16.7 L6.3 20.1 L7.8 13.6 L2.8 9.2 L9.4 8.6 Z" fill="#FFC531" stroke="#B07A00" stroke-width="1.4" stroke-linejoin="round"/></svg>${glue(d.earn)}</i></div><button class="pkUse" data-use="${k}" ${can ? '' : 'disabled'}>Użyj</button>${shop ? buyRowHTML(k) : ''}</div>`; }).join('');
+  $('packHint').textContent = shop ? 'Skarby zdobywasz za postępy w grze albo kupujesz za monety. Każdy gracz ma swój plecak.' : 'Skarby zdobywasz za postępy w grze. Każdy gracz ma swój plecak.';
+  walUI($('packWal'));
+}
+function openPack() {
+  const p = pack(); renderPack();
+  const n = p.lupa + p.pioro + p.lisc, rich = shopOn() && PACK_K.some(k => pantry() >= shopPrice(k));
+  $('packSay').textContent = glue(n ? ['Moje skarby! Użyj, kiedy utkniesz.', 'Pssst… to nasza tajna broń!', 'Mamy tu coś na trudne poziomy!'][Math.floor(Math.random() * 3)] : rich ? 'Pusto! Ale za monety coś kupisz.' : 'Pusto! Graj dalej – skarby same wpadną.').replace(/ (\S+[!.])$/, '\u00a0$1');
+  $('packMonk').innerHTML = monkeySVG(n || rich ? 'cheer' : 'oh', [.6, 0], performance.now() / 1000);
   $('pack').classList.add('show');
 }
 const now0 = () => performance.now();
@@ -3604,11 +3659,87 @@ function usePack(k) {
   if (placeOne()) { p.pioro--; store.set('pack', p); packUI(); say('Pióro tukana zawiesiło jeden owoc!', 2200); }
   else say('Wszystkie owoce już wiszą dobrze!', 2000);
 }
+// ---------- SKLEPIK DYNDUSIA (0.36.0): skarby w plecaku i koła ratunkowe z portfela za monety ----------
+// Ceny „dość drogie” (życzenie użytkownika): poziom Mistrz daje do 300 monet i można go powtarzać.
+const SHOP = { lupa: 450, lisc: 600, pioro: 900 };
+// koło z portfela kosztuje tyle co odpowiednik w sklepiku (Tukan = Pióro, Który krzywy = Liść); zaletą jest cała pula i szansa na koronę
+const LIFE_WAL = { lPeek: 300, lRod: 600, lPoint: 750, lHint: 900 };
+const LIFE_KEY = { lPeek: 'peek', lRod: 'rod', lPoint: 'point', lHint: 'hint' };
+const shopOn = () => store.get('shopOn', true) !== false;   // przełącznik w Strefie rodzica
+const dealK = () => { let h = 7; for (const c of today()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PACK_K[h % PACK_K.length]; };   // okazja dnia −30%
+const shopPrice = k => k === dealK() ? Math.round(SHOP[k] * .7 / 10) * 10 : SHOP[k];
+const cIc = () => `<span class="cIcon">${COIN}</span>`;
+const pl3 = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
+function lackHTML(price) { const p = pantry(), miss = price - p, lv = Math.max(1, Math.ceil(miss / SCORE.blind));
+  return `<div class="lack"><div class="bar"><span style="width:${Math.max(4, Math.min(100, Math.round(p / price * 100)))}%"></span></div><small><span>Brakuje ${miss} ${cIc()}</span><span>to ok. ${lv} ${pl3(lv, 'poziom', 'poziomy', 'poziomów')} Mistrza</span></small></div>`; }
+function buyRowHTML(k) { const pr = shopPrice(k), deal = k === dealK();
+  return `<div class="pkRow">${pantry() >= pr ? `<button class="pkBuy" data-buy="${k}" aria-label="Kup: ${PACK_DEF[k].name} za ${pr} monet">Kup za ${deal ? `<s>${SHOP[k]}</s>` : ''}<b>${pr}</b>${cIc()}</button>` : lackHTML(pr)}</div>`; }
+function walUI(el) { if (!el) return; el.hidden = !shopOn(); el.innerHTML = `<span>Masz</span><b>${pantry()}</b>${cIc()}`; }
+let buyThen = null;
+function askBuy(o) { // o: { svg, name, price, then } – potwierdzenie przed każdym zakupem
+  if (!shopOn()) return; const p = pantry();
+  if (p < o.price) { say(`Brakuje ci ${o.price - p} ${pl3(o.price - p, 'monety', 'monet', 'monet')}.`, 2200); return; }
+  $('buyIc').innerHTML = o.svg; $('buyName').textContent = o.name; $('buyPrice').innerHTML = o.price + cIc();
+  const left = p - o.price; $('buyLeft').textContent = glue(`Zostanie ci ${left} ${pl3(left, 'moneta', 'monety', 'monet')}.`);
+  buyThen = o.then; $('buy').classList.add('show'); tone(660, .06, 'triangle', .05); setTimeout(() => $('buyYes').focus(), 60); }
+function buyClose() { $('buy').classList.remove('show'); buyThen = null; }
+$('buyNo').onclick = buyClose; $('buy').addEventListener('pointerdown', e => { if (e.target === $('buy')) buyClose(); });
+$('buyYes').onclick = () => { const f = buyThen; buyThen = null; $('buy').classList.remove('show'); tone(880, .06, 'triangle', .05); f && setTimeout(f, 180); };
+function coinDown(k) { if (!soundOn) return; const f = 1318 * Math.pow(.955, Math.min(k, 14)); tone(f, .06, 'square', .016); tone(f * 1.5, .12, 'sine', .04, .04); }
+function kaching() { if (!soundOn) return; tone(1568, .08, 'square', .03); tone(2093, .3, 'sine', .06, .07); tone(2637, .25, 'sine', .04, .14); }
+// monety lecą z licznika do kupowanej rzeczy (lustrzane odbicie flyCoins przy zdobywaniu)
+function spendCoins(to, amount, done) {
+  const start = pantry(), end = Math.max(0, start - amount); store.set('pantry', end); coinHold = start; feedUI();
+  let fin = false; const finish = () => { if (fin) return; fin = true; coinHold = null; feedUI(); try { done && done(); } catch (e) { logErr(e); } };
+  try {
+    const bank = bankChip(start), a = ptOf(bank.querySelector('.cIcon')), b = ptOf(to), L = fxLayer();
+    clearTimeout(flyCoins._safe); flyCoins._safe = setTimeout(finish, 4500);
+    const cost = document.createElement('div'); cost.className = 'fxSpend'; cost.innerHTML = `−${amount} ${cIc()}`; cost.style.left = a.x + 'px'; cost.style.top = (a.y - 34) + 'px'; L.appendChild(cost);
+    cost.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-90%) scale(1.15)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-260%) scale(1)', opacity: 0 }], { duration: 1500, easing: 'ease-out' }).onfinish = () => cost.remove();
+    const n = RM ? 1 : Math.max(6, Math.min(14, Math.round(amount / 60))); let landed = 0;
+    tone(523, .08, 'triangle', .05); tone(392, .12, 'triangle', .05, .07);
+    for (let k = 0; k < n; k++) { const c = document.createElement('i'); c.className = 'fxCoin'; c.innerHTML = COIN; L.appendChild(c);
+      const sx = a.x + (Math.random() - .5) * 20, sy = a.y + (Math.random() - .5) * 14, ex = b.x + (Math.random() - .5) * 26, ey = b.y + (Math.random() - .5) * 20,
+        cx = (sx + ex) / 2 + (Math.random() - .5) * 160, cy = Math.min(sy, ey) - 60 - Math.random() * 90, fr = [];
+      for (let q = 0; q <= 10; q++) { const t = q / 10, x = (1 - t) * (1 - t) * sx + 2 * t * (1 - t) * cx + t * t * ex, y = (1 - t) * (1 - t) * sy + 2 * t * (1 - t) * cy + t * t * ey;
+        fr.push({ transform: `translate(${x}px,${y}px) translate(-50%,-50%) scale(${(.7 + Math.sin(t * Math.PI) * .55).toFixed(2)}) rotate(${-q * 36}deg)`, opacity: q < 10 ? 1 : 0 }); }
+      const an = c.animate(fr, { duration: RM ? 300 : 600 + k * 15, delay: RM ? 0 : 120 + k * 65, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'backwards' });
+      an.onfinish = () => { c.remove(); landed++; coinDown(landed); const v = landed >= n ? end : Math.round(start - amount * landed / n);
+        bank.querySelector('b').textContent = v; coinHold = v; feedUI(); bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump');
+        if (!RM && landed % 3 === 0) sparkBurst(b, 5, ['#FFD23F', '#FFF3B0']);
+        if (landed >= n) { sparkBurst(b, 20, ['#FFD23F', '#FF8A1F', '#FFFFFF', '#7FD957']); kaching(); bank._h = setTimeout(() => bank.classList.remove('show'), 700); clearTimeout(flyCoins._safe); setTimeout(finish, 120); } }; }
+  } catch (e) { logErr(e); finish(); }
+}
+function buyItem(k) { const pr = shopPrice(k), ic = document.querySelector(`#packList .pk-${k} .ic`) || $('packBtn');
+  if (pantry() < pr) return; gaEvent('spend_virtual_currency', { value: pr, virtual_currency_name: 'monety', item_name: PACK_DEF[k].name });
+  spendCoins(ic, pr, () => { const p = pack(); p[k]++; store.set('pack', p); packUI(); bump('buys');
+    if ($('pack').classList.contains('show')) { renderPack(); const c = document.querySelector(`#packList .pk-${k} .ic`); if (c) { c.classList.add('got'); sparkBurst(ptOf(c), 16); } $('packSay').textContent = glue(`Kupione! ${PACK_DEF[k].short} czeka w plecaku.`); $('packMonk').innerHTML = monkeySVG('cheer', [.6, 0], performance.now() / 1000); }
+    sfx('tada', () => [784, 988, 1175].forEach((f, j) => tone(f, .18, 'sine', .05, j * .08))); });
+}
+let payMode = 'pool';
+function payUI() { const on = shopOn() && isBlind(), wal = on && payMode === 'wal', sw = $('paySw'); sw.hidden = !on;
+  $('payWal').textContent = pantry(); sw.querySelectorAll('[data-pay]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pay === (wal ? 'wal' : 'pool'))));
+  $('help').classList.toggle('payWal', wal);
+  for (const id in LIFE_WAL) { const b = $(id), i = b.querySelector('i'); if (i.dataset.pool == null) i.dataset.pool = i.innerHTML;
+    i.innerHTML = wal ? LIFE_WAL[id] + cIc() : i.dataset.pool; b.disabled = b.dataset.base === '1' || (wal && pantry() < LIFE_WAL[id]); }
+  const cheap = Math.min(...Object.values(LIFE_WAL));
+  $('payNote').textContent = !wal ? '' : (pantry() < cheap ? `Za mało monet – najtańsze koło kosztuje ${cheap}.` : 'Płacisz z portfela – pula zostaje cała i korona dalej czeka!'); }
+$('paySw').addEventListener('click', e => { const b = e.target.closest('[data-pay]'); if (!b) return; payMode = b.dataset.pay; tone(payMode === 'wal' ? 990 : 740, .06, 'triangle', .05); payUI(); });
+// w trybie portfela kliknięcie koła = potwierdzenie → lot monet → działanie koła (bez zabierania z puli)
+$('help').querySelector('.grid').addEventListener('click', e => {
+  if (!(shopOn() && isBlind() && payMode === 'wal')) return; const b = e.target.closest('.life'); if (!b || !LIFE_WAL[b.id]) return;
+  e.stopPropagation(); e.preventDefault(); if (b.disabled) return; const pr = LIFE_WAL[b.id], key = LIFE_KEY[b.id];
+  askBuy({ svg: b.querySelector('.ico').outerHTML, name: 'Koło ratunkowe: ' + b.querySelector('b').textContent, price: pr, then: () => {
+    gaEvent('spend_virtual_currency', { value: pr, virtual_currency_name: 'monety', item_name: 'kolo_' + key });
+    spendCoins(b.querySelector('.ico'), pr, () => { const before = bought[key]; paidNow = true; try { b.onclick(); } catch (er) { logErr(er); } finally { paidNow = false; }
+      if (bought[key] === before) { store.set('pantry', pantry() + pr); feedUI(); closeHelp(); say('Nie było czego podpowiadać – monety wróciły do portfela.', 2600); } }); } });
+}, true);
 $('updGo').onclick = () => location.reload();
 $('newsOk').onclick = () => hideCard('newsCard');
 $('packBtn').onclick = openPack; $('packX').onclick = () => $('pack').classList.remove('show');
 $('pack').addEventListener('pointerdown', e => { if (e.target === $('pack')) $('pack').classList.remove('show'); });
-$('packList').addEventListener('click', e => { const b = e.target.closest('[data-use]'); if (b && !b.disabled) usePack(b.dataset.use); });
+$('packList').addEventListener('click', e => { const g = e.target.closest('[data-buy]'); if (g) { const k = g.dataset.buy; askBuy({ svg: PACK_DEF[k].svg, name: PACK_DEF[k].name, price: shopPrice(k), then: () => buyItem(k) }); return; }
+  const b = e.target.closest('[data-use]'); if (b && !b.disabled) usePack(b.dataset.use); });
 (function initPanel() {
   profiles(); meBtnUI(); applyVol(); packUI(); (function gp(n) { const sp = $('splash'); if ((sp && !sp.hidden) || (n < 6 && !ambStarted)) return setTimeout(() => gp(n + 1), 600); grantPack(); })(0); // nagrody dopiero po ekranie startowym document.documentElement.classList.toggle('rm', RM);
   $('meBtn').onclick = () => openMe();
