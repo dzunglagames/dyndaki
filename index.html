@@ -367,6 +367,36 @@
   .gStreak{display:flex;gap:14px;align-items:center;padding:14px} .gStreak > div{flex:1} .gStreak b{display:block;font-size:17px;font-weight:900;color:var(--ink)} .gStreak span{display:block;font-size:13px;font-weight:700;color:#5E6E76;margin-top:2px} .gStreak small{display:block;font-size:12px;font-weight:800;color:#C2410C;margin-top:6px}
   .gFire{flex:none;position:relative;width:66px;height:66px;border-radius:50%;background:#FFF1E2;display:grid;place-items:center} .gFire svg{width:46px;height:46px} .gFire b{position:absolute;bottom:-4px;right:-4px;min-width:28px;height:28px;border-radius:14px;background:#C2410C;color:#fff!important;font-size:15px!important;display:grid;place-items:center;border:2px solid #fff;padding:0 4px;box-sizing:border-box}
   .gDays{display:flex;gap:5px;align-items:center;margin-top:8px} .gDays i{width:22px;height:10px;border-radius:5px;background:#EEF2F4} .gDays i.on{background:#FF8A1F} .gDays em{font-style:normal;font-size:16px}
+  /* ---- Codzienna passa (0.37.0) ---- */
+  #passa{z-index:13} #passa .card{text-align:center;padding-top:16px;overflow:hidden}
+  .psHead{display:flex;align-items:center;gap:10px;justify-content:center;margin:0 0 4px}
+  .psFlame{position:relative;width:74px;height:74px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#FFF4D6 0 55%,#FFD9A8 100%);border:3px solid #fff;box-shadow:0 4px 0 #E8A916,0 0 0 4px rgba(255,138,31,.25)}
+  .psFlame svg{width:52px;height:52px;animation:psFlick 1.4s ease-in-out infinite;transform-origin:50% 90%}
+  @keyframes psFlick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,1.12) rotate(2deg)}}
+  .psFlame b{position:absolute;bottom:-6px;right:-8px;min-width:32px;height:32px;border-radius:16px;background:linear-gradient(180deg,#FF7A2F,#E2461B);color:#fff;font-size:17px;font-weight:900;display:grid;place-items:center;border:3px solid #fff;padding:0 5px;box-sizing:border-box}
+  .psHead h2{margin:0;font-size:24px;text-align:left} .psHead p{margin:2px 0 0;font-size:14px;font-weight:800;color:#5E6E76;text-align:left}
+  .psLost{background:#FFE9EC;color:#A3142E;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:800;margin:8px 0 4px}
+  .psGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 10px}
+  .psD{position:relative;border-radius:14px;background:#EEF2F4;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 #C9D3D8}
+  .psD small{font-size:11px;font-weight:900;color:#5E6E76;letter-spacing:.2px}
+  .psD .ic{width:38px;height:38px;display:grid;place-items:center} .psD .ic svg{width:100%;height:100%}
+  .psD em{font-style:normal;font-size:13px;font-weight:900;color:#5A3A00;line-height:1}
+  .psD.d7{grid-column:span 2;background:linear-gradient(180deg,#FFF0C2,#FFD66B);box-shadow:0 3px 0 #D49A00}
+  .psD.d7 .ic{width:76px} .psD.d7 .ic svg{width:38px} .psD.d7 small{color:#7A5200}
+  .psD.done{background:linear-gradient(180deg,#E3F7D4,#BDEBA0);box-shadow:0 3px 0 #6FBF4A}
+  .psD.done::after{content:'';position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;background:#3FAE2A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .psD.done .ic,.psD.done em{opacity:.35}
+  .psD.now{background:linear-gradient(180deg,#FFF6D6,#FFC531);box-shadow:0 3px 0 #C98A00,0 0 0 3px #fff,0 0 16px 4px rgba(255,197,49,.85);animation:psNow 1.1s ease-in-out infinite;z-index:1}
+  .psD.now{padding-top:14px} .psD.now small{color:#7A3E00} .psD.now::before{content:'Dziś!';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#E8446A;color:#fff;font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:999px;border:2px solid #fff;white-space:nowrap}
+  @keyframes psNow{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.05)}}
+  .psD.fut{opacity:.8}
+  #passaGo{width:100%} #passaTip{font-size:13px;font-weight:800;color:#5E6E76;margin:10px 0 0}
+  #passaTip .ic{display:inline-block;width:18px;height:18px;vertical-align:-4px} #passaTip .ic svg{width:100%;height:100%}
+  .gPassa{display:flex;gap:14px;align-items:center;padding:14px} .gPassa > div{flex:1;min-width:0} .gPassa b{display:block;font-size:17px;font-weight:900;color:var(--ink)} .gPassa span{display:block;font-size:13px;font-weight:700;color:#5E6E76;margin-top:2px}
+  .gPassa .gFire{background:linear-gradient(180deg,#FFF4D6,#FFD9A8)} .gPassa .gFire b{background:#E2461B}
+  .gPassa .gDays i.on{background:#3FAE2A} .gPassa .gDays i.now{background:#FFC531;box-shadow:0 0 0 2px #fff,0 0 8px #FFC531}
+  .gPassaBtn{margin-top:10px;background:linear-gradient(180deg,#FFE27A,#FFB81C);color:#5A3A00;box-shadow:0 4px 0 #C98A00}
+  html.rm .psFlame svg,html.rm .psD.now{animation:none}
   .gChest{margin-top:10px;background:linear-gradient(180deg,#FFB547,#F08A24);box-shadow:0 4px 0 #B5651D}
   .gDaily{display:flex;align-items:center;gap:12px;padding:12px 14px} .gDaily > div{flex:1;min-width:0} .gDaily b{display:block;font-size:16px;font-weight:900;color:var(--ink)} .gDaily > div span{display:block;font-size:13px;font-weight:700;color:#5E6E76} .gDaily .node .nn{color:#fff;font-size:22px}
   .gDaily .node.mini{width:54px;height:54px;flex:none;cursor:default;margin:0}
@@ -820,6 +850,7 @@
   <input id="gateIn" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Wynik"><p class="hint" id="gateMsg"></p>
   <div class="row2"><button class="btn close" id="gateNo">Anuluj</button><button class="btn solid" id="gateGo">Wejdź</button></div></div></div>
 <div class="sheet" id="imp" role="dialog" aria-modal="true"><div class="card"><h2>Przeniesienie postępu</h2><p id="impTxt"></p><div class="row2"><button class="btn close" id="impNo">Nie teraz</button><button class="btn solid" id="impGo">Wczytaj</button></div></div></div>
+<div class="sheet" id="passa" role="dialog" aria-modal="true" aria-labelledby="passaT"><div class="card"><button class="xClose" id="passaX" aria-label="Zamknij"></button><div class="psHead"><span class="psFlame"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><b id="passaN">1</b></span><div><h2 id="passaT">Codzienna passa!</h2><p id="passaSub"></p></div></div><p class="psLost" id="passaLost" hidden></p><div class="psGrid" id="passaGrid"></div><button class="btn gold" id="passaGo">Odbierz nagrodę!</button><p id="passaTip"></p></div></div>
 <div class="sheet" id="gaAsk" role="dialog" aria-modal="true" aria-labelledby="gaAskT"><div class="card"><h2 id="gaAskT">Pytanie do rodzica</h2><p class="gaTx">Czy Dyndaki mogą wysyłać do Google Analytics statystyki korzystania z gry? Dzięki nim wiemy, jak ulepszać grę.</p><p class="hint">Liczymy uruchomienia, wersję gry i rodzaj urządzenia. Nie wysyłamy imion, postępów ani kodów graczy. Bez reklam. Zdanie zmienisz w każdej chwili w Strefie rodzica.</p><div class="row2"><button class="btn close" id="gaNo">Nie, dziękuję</button><button class="btn solid" id="gaYes">Zgadzam się</button></div></div></div>
 <div id="sleep" role="dialog" aria-modal="true" aria-labelledby="sleepT"><div class="in"><svg viewBox="-120 -92 240 170" id="sleepMonk" aria-hidden="true"></svg>
   <h2 id="sleepT">Dynduś idzie spać</h2><p>Na dziś koniec grania. Wróć jutro – Dyndaki będą czekać!</p>
@@ -1783,7 +1814,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.36.0';
+const VERSION = '0.37.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -2071,7 +2102,7 @@ const BANANA = `<svg viewBox="-20 -20 40 40"><path d="M-12 -10 C -14 6, -2 16, 1
 document.querySelectorAll('.bIcon').forEach(el => el.innerHTML = BANANA); document.querySelectorAll('.cIcon').forEach(el => el.innerHTML = COIN);
 $('snd').onclick = () => setSound(!soundOn); $('snd').classList.toggle('off', !soundOn); $('snd').innerHTML = soundOn ? SPK_ON : SPK_OFF; $('snd').setAttribute('aria-pressed', soundOn); $('snd').setAttribute('aria-label', soundOn ? 'Wycisz dźwięk' : 'Włącz dźwięk');
 window.__sol = () => solutions(); window.__lvPieces = () => L().pieces.slice(); 
-window.__audio = () => ({ music: !!mus, musicOn, soundOn, state: ac ? ac.state : 'none', amb: ambStarted, gain: ambNodes && ambNodes.master ? ambNodes.master.gain.value : null }); window.__geo = () => geo; window.__shop = () => ({ pantry: pantry(), pack: pack(), deal: dealK(), bought, payMode, shopOn: shopOn() }); window.__state = () => ({ fails, hints, peeks, place: { ...place }, won, potential: potential() }); // pomoc do testów
+window.__audio = () => ({ music: !!mus, musicOn, soundOn, state: ac ? ac.state : 'none', amb: ambStarted, gain: ambNodes && ambNodes.master ? ambNodes.master.gain.value : null }); window.__geo = () => geo; window.__passa = () => ({ st: passaSt(), ready: passaReady(), next: passaNext(), shown: $('passa').classList.contains('show') }); window.__shop = () => ({ pantry: pantry(), pack: pack(), deal: dealK(), bought, payMode, shopOn: shopOn() }); window.__state = () => ({ fails, hints, peeks, place: { ...place }, won, potential: potential() }); // pomoc do testów
 // ---------- Karmienie małpki ----------
 const FEED_COST = 20, BELLY_MAX = 5;
 if (store.get('pantry', null) === null) store.set('pantry', total());
@@ -2872,9 +2903,9 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
-const NEWS = ['Nowość: sklepik Dyndusia! W plecaku kupisz Lupę, Pióro i Liść za monety, a codziennie jeden skarb jest tańszy. W trybie Mistrz koło ratunkowe kupisz też z portfela – wtedy pula poziomu zostaje cała.', 'W trybie Mistrz w prawym górnym rogu ramki czeka koło ratunkowe „Pomoc” – możesz po nie sięgnąć w każdej chwili, nie tylko po pomyłce.', 'Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
+const NEWS = ['Dziękujemy Bartkowi za świetny pomysł – codzienną passę!', 'Nowość: codzienna passa! Wejdź do gry każdego dnia i odbierz nagrodę: monety, Lupę, Liść, a siódmego dnia Pióro tukana. Jeden dzień przerwy – i passa zaczyna się od nowa.', 'Nowość: sklepik Dyndusia! W plecaku kupisz Lupę, Pióro i Liść za monety, a codziennie jeden skarb jest tańszy. W trybie Mistrz koło ratunkowe kupisz też z portfela – wtedy pula poziomu zostaje cała.', 'W trybie Mistrz w prawym górnym rogu ramki czeka koło ratunkowe „Pomoc” – możesz po nie sięgnąć w każdej chwili, nie tylko po pomyłce.', 'Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
 // NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
-const NEWS_VER = '0.36.0';
+const NEWS_VER = '0.37.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
   // karta nowości nigdy na ekranie startowym – czeka, aż gracz go zamknie (życzenie użytkownika)
   const showNews = n => { const sp = $('splash'); if ((sp && !sp.hidden) || (n < 6 && !ambStarted)) return setTimeout(() => showNews(n + 1), 600); setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 900); };
@@ -3305,7 +3336,7 @@ const GOALS = [
   { id: 'ban', t: 'Daj Dyndusiowi 5 bananów', n: 5, r: 40, s: 'bananas' }];
 function week() { let w = store.get('week', null); if (!w || w.w !== weekId()) { w = { w: weekId(), base: {}, got: {} }; for (const g of GOALS) w.base[g.s] = stat(g.s); store.set('week', w); } return w; }
 const goalProg = g => Math.min(g.n, stat(g.s) - (week().base[g.s] || 0));
-function goalsReady() { const w = week(); return GOALS.filter(g => !w.got[g.id] && goalProg(g) >= g.n).length + (store.get('chest', 0) > 0 ? 1 : 0); }
+function goalsReady() { const w = week(); return GOALS.filter(g => !w.got[g.id] && goalProg(g) >= g.n).length + (store.get('chest', 0) > 0 ? 1 : 0) + passaReady(); }
 function claimGoal(id, btn) { const w = week(), g = GOALS.find(x => x.id === id); if (!g || w.got[id] || goalProg(g) < g.n) return;
   const p0 = ptOf(btn), start = pantry(), items = [];
   w.got[id] = 1; store.set('week', w); store.set('pantry', start + g.r);
@@ -3322,7 +3353,10 @@ function profStats(id) { const g = k => { try { return JSON.parse(localStorage.g
 function goalHTML() {
   const w = week(), dl = dailyLevel(), dd = dailyDone(), sn = streakNow(), chest = store.get('chest', 0), toNext = 7 - (sn % 7 || (sn ? 7 : 0)) || 7;
   const prog = (v, n) => `<div class="gBar"><i style="width:${Math.round(v / n * 100)}%"></i></div>`;
-  let h = `<h3 class="first">Seria dni</h3><div class="grp gStreak"><span class="gFire"><svg viewBox="0 0 24 24">${FLAME}</svg><b>${sn}</b></span><div><b>${sn ? `${sn} ${sn === 1 ? 'dzień' : 'dni'} z rzędu!` : 'Zacznij serię!'}</b><span>${sn ? 'Ułóż dziś choć jeden poziom, żeby jej nie przerwać.' : 'Ułóż poziom dziś i jutro – seria rośnie.'} Rekord: ${streakBest()}.</span>
+  const pn = passaNow(), pc = passaClaimed(), pnx = passaNext(), ppos = pc ? ((pn - 1) % 7) + 1 : (pnx - 1) % 7;
+  let h = `<h3 class="first">Codzienna passa</h3><div class="grp"><div class="gPassa"><span class="gFire"><svg viewBox="0 0 24 24">${FLAME}</svg><b>${pn}</b></span><div><b>${pn ? `${pn} ${pl3(pn, 'dzień', 'dni', 'dni')} passy!` : 'Zacznij passę!'}</b><span>${pc ? glue(`Dzisiejsza nagroda odebrana. Jutro: ${passaRwTxt(passaRw(pn + 1))}.`) : glue(`Dziś czeka: ${passaRwTxt(passaRw(pnx))}. Odbieraj codziennie, bo dzień przerwy kasuje passę.`)} Rekord: ${passaSt().best || 0}.</span>
+      <div class="gDays">${Array.from({ length: 7 }, (_, k) => `<i class="${k < ppos ? 'on' : (!pc && k === ppos ? 'now' : '')}"></i>`).join('')}<em>🎁</em></div></div></div>${pc || !store.get('tutDone', false) ? '' : '<button class="btn full gPassaBtn" id="gPassa">Odbierz nagrodę passy</button>'}</div>
+    <h3>Seria dni</h3><div class="grp gStreak"><span class="gFire"><svg viewBox="0 0 24 24">${FLAME}</svg><b>${sn}</b></span><div><b>${sn ? `${sn} ${sn === 1 ? 'dzień' : 'dni'} z rzędu!` : 'Zacznij serię!'}</b><span>${sn ? 'Ułóż dziś choć jeden poziom, żeby jej nie przerwać.' : 'Ułóż poziom dziś i jutro – seria rośnie.'} Rekord: ${streakBest()}.</span>
       <div class="gDays">${Array.from({ length: 7 }, (_, k) => `<i class="${k < (sn % 7 || (sn && sn % 7 === 0 ? 7 : 0)) ? 'on' : ''}"></i>`).join('')}<em>🎁</em></div><small>${chest ? 'Skrzynia czeka na odbiór!' : `Do skrzyni: ${toNext} ${toNext === 1 ? 'dzień' : 'dni'}`}</small></div></div>
     ${chest ? `<button class="btn full gChest" id="gChest">Otwórz skrzynię (${chest}) – 100 monet, lupa i pióro</button>` : ''}
     <h3>Poziom dnia</h3><div class="grp gDaily"><span class="node mini ${dd ? 'done' : ''}" style="--c:#F08A24"><span class="nn">${dl + 1}</span></span><div><b>${esc(LEVELS[dl].name)}</b><span>${dd ? 'Zrobione! Jutro nowy poziom dnia.' : 'Ułóż go dziś – dostaniesz podwójne monety!'}</span></div>${dd ? '' : `<button class="btn mini" data-lv="${dl}" data-norm="1">Graj</button>`}</div>
@@ -3563,7 +3597,7 @@ function openWho(force) {
 function whoNewUI() { $('whoAvs').innerHTML = AVATARS.map(a => `<button data-av="${a}" aria-pressed="${a === newAv}" aria-label="${AV_NAME[a]}">${avatarSVG(a)}</button>`).join(''); }
 function wireMe() {
   const body = $('meBody');
-  body.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => claimGoal(b.dataset.goal, b)); const gc = $('gChest'); if (gc) gc.onclick = () => claimChest(gc);
+  body.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => claimGoal(b.dataset.goal, b)); const gc = $('gChest'); if (gc) gc.onclick = () => claimChest(gc); const gp = $('gPassa'); if (gp) gp.onclick = () => claimPassa(gp);
   body.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { const i = +b.dataset.lv; if (b.dataset.norm && XM) { closeMe(); exitXmas(i); return; } if (i > unlockedMax()) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; } closeMe(); if (i !== level) { const was = level; load(i); if (level !== was) navSfx(i > was ? 1 : -1); } });
   body.querySelectorAll('[data-al]').forEach(b => b.onclick = () => { albumCat = b.dataset.al; renderMe(); });
   body.querySelectorAll('[data-vol]').forEach(r => r.oninput = () => { const v = volSet(); v[r.dataset.vol] = r.value / 100; store.set('vol', v); r.nextElementSibling.textContent = r.value + '%'; applyVol(); if (r.dataset.vol === 'fx') sfx('pick'); });
@@ -3734,6 +3768,55 @@ $('help').querySelector('.grid').addEventListener('click', e => {
     spendCoins(b.querySelector('.ico'), pr, () => { const before = bought[key]; paidNow = true; try { b.onclick(); } catch (er) { logErr(er); } finally { paidNow = false; }
       if (bought[key] === before) { store.set('pantry', pantry() + pr); feedUI(); closeHelp(); say('Nie było czego podpowiadać – monety wróciły do portfela.', 2600); } }); } });
 }, true);
+// ---------- CODZIENNA PASSA (0.37.0, pomysł Bartka) ----------
+// Nagroda za każde wejście do gry. Passa rośnie, gdy odbierasz nagrodę dzień po dniu; dzień bez odbioru = passa od nowa.
+// Klucz gracza `passa` = { last: dzień ostatniego odbioru (today()), n: długość passy, best: rekord }.
+const PASSA = [{ c: 20 }, { c: 40 }, { k: 'lupa' }, { c: 60 }, { k: 'lisc' }, { c: 80 }, { c: 150, k: 'pioro' }];
+const passaSt = () => store.get('passa', { last: '', n: 0, best: 0 });
+const passaClaimed = () => passaSt().last === today();
+const passaAlive = st => st.last === today() || st.last === yesterday();
+const passaNow = () => { const st = passaSt(); return passaAlive(st) ? st.n : 0; };
+const passaNext = () => { const st = passaSt(); return st.last === today() ? st.n : (st.last === yesterday() ? st.n + 1 : 1); }; // numer dnia do odebrania
+const passaReady = () => store.get('tutDone', false) && !passaClaimed() ? 1 : 0;
+const passaRw = n => PASSA[(n - 1) % 7];
+function passaIc(r, big) { const coin = r.c ? `<span class="ic">${COIN}</span>` : '', item = r.k ? `<span class="ic">${PACK_DEF[r.k].svg}</span>` : '';
+  return big && r.c && r.k ? `<span class="ic" style="display:flex;gap:2px">${COIN}${PACK_DEF[r.k].svg}</span>` : (item || coin); }
+function passaRwTxt(r) { return [r.c ? `${r.c} monet` : '', r.k ? PACK_DEF[r.k].name : ''].filter(Boolean).join(' + '); }
+function passaHTML(n) { const pos = (n - 1) % 7, base = n - pos; let h = '';
+  for (let k = 0; k < 7; k++) { const r = PASSA[k], st = k < pos ? 'done' : k === pos ? 'now' : 'fut';
+    h += `<div class="psD ${st}${k === 6 ? ' d7' : ''}"><small>Dzień ${base + k}</small>${passaIc(r, k === 6)}<em>${r.c && !r.k ? '+' + r.c : r.k && r.c ? '+' + r.c + ' i pióro' : PACK_DEF[r.k].short}</em></div>`; }
+  return h; }
+function openPassa() {
+  if (passaClaimed()) return; const st = passaSt(), n = passaNext(), lost = st.n > 1 && !passaAlive(st);
+  $('passa').querySelector('.psFlame svg').innerHTML = FLAME; $('passaN').textContent = n;
+  $('passaSub').textContent = glue(n === 1 ? 'Wchodź codziennie – każdy dzień to nagroda!' : `${n} ${pl3(n, 'dzień', 'dni', 'dni')} z rzędu – tak trzymaj!`);
+  $('passaLost').hidden = !lost; if (lost) $('passaLost').textContent = glue(`Ojej! Twoja passa (${st.n} dni) się przerwała – nie było Cię wczoraj. Zaczynamy od nowa!`);
+  $('passaGrid').innerHTML = passaHTML(n);
+  const r = passaRw(n + 1); $('passaTip').innerHTML = glue(`Wróć jutro po: <b>${passaRwTxt(r)}</b>. Jeden dzień przerwy – i passa od nowa!`);
+  $('passa').classList.add('show'); tone(784, .08, 'triangle', .05); tone(1046, .14, 'triangle', .05, .09);
+}
+function claimPassa(btn) {
+  if (passaClaimed()) return; const st = passaSt(), n = passaNext(), r = passaRw(n), p0 = ptOf(btn || $('meBtn')), start = pantry();
+  store.set('passa', { last: today(), n, best: Math.max(st.best || 0, n) });
+  if (r.c) store.set('pantry', start + r.c);
+  if (r.k) { const pk = pack(); pk[r.k]++; store.set('pack', pk); }
+  $('passa').classList.remove('show'); packUI(); meBtnUI();
+  rewardFx({ coins: r.c || 0, start, from: p0, items: r.k ? [r.k] : [], itemTitle: `Passa: dzień ${n}!` });
+  gaEvent('daily_streak', { streak_days: n });
+  setTimeout(() => say(glue(n % 7 === 0 ? `Cały tydzień passy! ${n} dni z rzędu – jesteś niesamowity!` : `Passa: ${n} ${pl3(n, 'dzień', 'dni', 'dni')}! Wróć jutro po kolejną nagrodę.`), 3200), r.k ? 2400 : 1200);
+  if ($('me').classList.contains('show') && meTab === 'goal') renderMe();
+}
+$('passaGo').onclick = () => claimPassa($('passaGo'));
+$('passaX').onclick = () => { $('passa').classList.remove('show'); meBtnUI(); };
+// okno passy po starcie (po ekranie startowym, nowościach i nagrodach) i po powrocie do gry następnego dnia
+function passaLater(n) {
+  if (!passaReady() || n > 80) return;
+  const busy = !$('splash').hidden || !ambStarted || fxBusy || !$('newsCard').hidden || !$('updBar').hidden || document.querySelector('.sheet.show, #gate.show, #help.show, #guide.show, #rules.show, #me.show, #feed.show, #who.show');
+  if (busy) { setTimeout(() => passaLater(n + 1), 1500); return; }
+  openPassa();
+}
+setTimeout(() => passaLater(0), 2600);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(() => passaLater(0), 1500); });
 $('updGo').onclick = () => location.reload();
 $('newsOk').onclick = () => hideCard('newsCard');
 $('packBtn').onclick = openPack; $('packX').onclick = () => $('pack').classList.remove('show');
