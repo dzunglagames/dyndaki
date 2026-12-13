@@ -248,7 +248,7 @@
   .pk b{display:block;font-size:17px;font-weight:900;color:var(--ink)} .pk small{display:block;font-size:12.5px;font-weight:600;color:#5E6E76;line-height:1.3}
   .pk em{font-style:normal;font-size:11.5px;font-weight:800;color:#3A9A2C} .pk .cnt{font-size:22px;font-weight:900;color:var(--ink);text-align:center}
   .pk .btn{min-height:44px;font-size:15px;padding:0 14px;margin-top:6px} .pk .btn[disabled]{opacity:.45;filter:saturate(.3)}
-  #me{z-index:9} #who{z-index:10} #gate{z-index:30} #imp{z-index:30}
+  #me{z-index:9} #who{z-index:10} #gate{z-index:30} #imp{z-index:30} #gaAsk{z-index:29}
   #me .card,#who .card{position:relative;max-height:calc(100dvh - 24px);overflow-y:auto;padding-top:12px}
   /* panel gracza: stała wysokość – zakładki nie uciekają spod palca; przewija się tylko treść */
   #me .card{height:min(calc(100dvh - 24px - env(safe-area-inset-top)), 760px);display:flex;flex-direction:column;overflow:hidden}
@@ -458,7 +458,7 @@
   #whoAvs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
   #whoAvs button{border:0;border-radius:50%;aspect-ratio:1;background:#FFF1C9;padding:12%;cursor:pointer;display:grid;place-items:center;overflow:hidden} #whoAvs button[aria-pressed="true"]{box-shadow:0 0 0 3px #3A9A2C} #whoAvs svg{width:100%;height:100%}
   #whoOk{width:100%}
-  #gate .card,#imp .card{text-align:center} #gateQ{font-size:34px;font-weight:900;color:var(--ink);margin:6px 0}
+  #gate .card,#imp .card,#gaAsk .card{text-align:center} #gaAsk .gaTx{margin:8px 0 6px} #gaAsk .hint{margin-bottom:14px} #gateQ{font-size:34px;font-weight:900;color:var(--ink);margin:6px 0}
   #gateIn{width:140px;text-align:center;border-radius:14px;border:2px solid #D5DEE2;padding:10px;font-weight:900;font-size:26px;font-family:inherit}
   /* okna z polem do wpisania – u góry ekranu, żeby klawiatura telefonu ich nie zasłaniała */
   #gate{align-items:flex-start}
@@ -780,6 +780,7 @@
   <input id="gateIn" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Wynik"><p class="hint" id="gateMsg"></p>
   <div class="row2"><button class="btn close" id="gateNo">Anuluj</button><button class="btn solid" id="gateGo">Wejdź</button></div></div></div>
 <div class="sheet" id="imp" role="dialog" aria-modal="true"><div class="card"><h2>Przeniesienie postępu</h2><p id="impTxt"></p><div class="row2"><button class="btn close" id="impNo">Nie teraz</button><button class="btn solid" id="impGo">Wczytaj</button></div></div></div>
+<div class="sheet" id="gaAsk" role="dialog" aria-modal="true" aria-labelledby="gaAskT"><div class="card"><h2 id="gaAskT">Pytanie do rodzica</h2><p class="gaTx">Czy Dyndaki mogą wysyłać do Google Analytics statystyki korzystania z gry? Dzięki nim wiemy, jak ulepszać grę.</p><p class="hint">Liczymy uruchomienia, wersję gry i rodzaj urządzenia. Nie wysyłamy imion, postępów ani kodów graczy. Bez reklam. Zdanie zmienisz w każdej chwili w Strefie rodzica.</p><div class="row2"><button class="btn close" id="gaNo">Nie, dziękuję</button><button class="btn solid" id="gaYes">Zgadzam się</button></div></div></div>
 <div id="sleep" role="dialog" aria-modal="true" aria-labelledby="sleepT"><div class="in"><svg viewBox="-120 -92 240 170" id="sleepMonk" aria-hidden="true"></svg>
   <h2 id="sleepT">Dynduś idzie spać</h2><p>Na dziś koniec grania. Wróć jutro – Dyndaki będą czekać!</p>
   <button class="btn" id="sleepParent">Strefa rodzica</button><div id="sleepOpts" hidden><button class="btn solid" id="sleepMore">Jeszcze 15 minut</button><button class="btn" id="sleepOff">Wyłącz limit</button></div></div></div>
@@ -941,7 +942,7 @@ const SCORE = { live: 100, blind: 300, fail: 75, peek: 30, hint: 50, rod: 30, po
 
 // ---------- Pamięć ----------
 // Profile graczy: pierwszy gracz (p1) używa dawnych kluczy, kolejni mają przedrostek „p2.”, „p3.”…; ustawienia urządzenia są wspólne.
-const GLOBAL_KEYS = new Set(['profiles', 'cur', 'sound', 'music', 'vol', 'rm', 'limit', 'playDay', 'installNo', 'lastVer', 'lvSet']);
+const GLOBAL_KEYS = new Set(['profiles', 'cur', 'sound', 'music', 'vol', 'rm', 'limit', 'playDay', 'installNo', 'lastVer', 'lvSet', 'gaOk', 'gaAsk']);
 let PROF = 'p1'; try { PROF = JSON.parse(localStorage.getItem('rownowaga4.cur')) || 'p1'; } catch {}
 const skey = k => 'rownowaga4.' + (PROF === 'p1' || GLOBAL_KEYS.has(k) ? '' : PROF + '.') + k;
 const store = {
@@ -1193,13 +1194,14 @@ function fitTitle() {
 addEventListener('resize', () => fitTitle());
 if (window.ResizeObserver) new ResizeObserver(() => fitTitle()).observe(document.getElementById('rulesBtn'));
 if (document.fonts) document.fonts.ready.then(() => fitTitle());
-function placeLife() { // koło ratunkowe w trybie Mistrz: pod prawym końcem belki, w ramie
+function placeLife() { // koło ratunkowe w trybie Mistrz: pod zegarem Świąt (poza Świętami pod przyciskiem Mistrz), prawą krawędzią do niego (0.34.1)
   const b = document.getElementById('lifeBtn'); if (!b) return;
   const on = typeof isBlind === 'function' && isBlind() && !won && !released && !(document.getElementById('help') || {}).classList?.contains('show');
   b.hidden = !on; if (!on) return;
-  const st = document.getElementById('stage'), m = st.getScreenCTM(); if (!m) return;
-  const pt = st.createSVGPoint(); pt.x = VX0 + VW - 40; pt.y = BRANCH_Y + 44; const r = pt.matrixTransform(m);
-  b.style.left = r.x.toFixed(1) + 'px'; b.style.top = r.y.toFixed(1) + 'px'; }
+  const xw = document.getElementById('xWrap'), xc = document.getElementById('xCount');
+  const a = (xw && !xw.hidden && xc && xc.getBoundingClientRect().width ? xc : document.getElementById('mBlind')).getBoundingClientRect();
+  if (!a.width) return;
+  b.style.left = (a.right - 23).toFixed(1) + 'px'; b.style.top = (a.bottom + 4 + 23).toFixed(1) + 'px'; }
 function fitStage() {
   const st = document.getElementById('stage'), r = st.getBoundingClientRect();
   if (!r.width || !r.height) return;
@@ -1737,7 +1739,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.34.0';
+const VERSION = '0.35.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -2859,6 +2861,63 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 $('installGo').onclick = async () => { $('install').hidden = true; if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; };
 $('installX').onclick = () => { $('install').hidden = true; store.set('installNo', true); };
 window.addEventListener('appinstalled', () => { $('install').hidden = true; document.querySelectorAll('.instLink,.instHow').forEach(b => b.hidden = true); say('Gra zainstalowana! Znajdziesz mnie na ekranie telefonu.', 3000); });
+// ---------- Statystyki (Google Analytics 4, gtag.js) ----------
+// Działają TYLKO po zgodzie dorosłego w Strefie rodzica (domyślnie wyłączone) i tylko na stronie dzunglagames.github.io.
+// Nie wysyłamy nazw graczy, postępów ani kodów przenoszenia: adres strony zawsze bez # i ?, a skrypt Google ładuje się
+// dopiero po usunięciu z adresu ewentualnego #przenies=. Funkcje reklamowe i sygnały Google wyłączone.
+// Bez internetu albo przy blokadzie Analytics gra działa normalnie – zdarzenia po prostu nie wychodzą.
+const GA_ID = 'G-LR6YXCC1E6';
+const GA_SITE = location.protocol === 'https:' && location.hostname === 'dzunglagames.github.io';
+let gaLoaded = false;
+const statsOn = () => store.get('gaOk', false) === true;
+const launchMode = () => isApp() ? 'pwa' : 'browser';
+const gaClean = u => { try { const x = new URL(u); return x.origin + x.pathname; } catch { return ''; } };
+function gaEvent(name, params) { if (!gaLoaded || !statsOn()) return; try { gtag('event', name, Object.assign({ launch_mode: launchMode(), app_version: VERSION }, params || {})); } catch {} }
+function gaStart() {
+  try {
+    if (!GA_SITE || !statsOn()) return;
+    if (location.hash.startsWith('#przenies=')) { setTimeout(gaStart, 500); return; }   // najpierw usuwamy kod z adresu
+    window['ga-disable-' + GA_ID] = false;
+    if (!gaLoaded) {
+      gaLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
+      gtag('js', new Date());
+      gtag('config', GA_ID, { send_page_view: false, page_location: gaClean(location.href), page_referrer: gaClean(document.referrer), page_title: 'Dyndaki',
+        allow_google_signals: false, allow_ad_personalization_signals: false });
+      const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      sc.onerror = () => {}; document.head.appendChild(sc);
+    } else gtag('consent', 'update', { analytics_storage: 'granted' });
+    gaEvent('page_view', { page_location: gaClean(location.href), page_title: 'Dyndaki' });
+    // uruchomienie z ekranu głównego – raz na uruchomienie (odświeżenie w tej samej sesji się nie liczy)
+    let seen = false; try { seen = sessionStorage.getItem('dyn_pwaL') === '1'; } catch {}
+    if (isApp() && !seen) { gaEvent('pwa_launch'); try { sessionStorage.setItem('dyn_pwaL', '1'); } catch {} }
+  } catch {}
+}
+function gaStop() {
+  try {
+    window['ga-disable-' + GA_ID] = true;
+    if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+    // usuń ciasteczka Analytics z tej witryny
+    const host = location.hostname, doms = ['', host, '.' + host];
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga(_|$)|^_gid$|^_gat/.test(n))
+      .forEach(n => doms.forEach(d => { document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? '; domain=' + d : ''}`; }));
+  } catch {}
+}
+function setStats(on) { store.set('gaOk', !!on); if (on) gaStart(); else gaStop(); }
+window.addEventListener('appinstalled', () => gaEvent('pwa_install'));
+// jednorazowe pytanie o zgodę (dla dorosłego): po ekranie startowym, gdy nic innego nie jest otwarte; „Zgadzam się” przez bramkę z mnożeniem
+function gaAskDone(on) { store.set('gaAsk', true); setStats(on); $('gaAsk').classList.remove('show'); }
+$('gaNo').onclick = () => gaAskDone(false);
+$('gaYes').onclick = () => { $('gaAsk').classList.remove('show'); openGate(() => gaAskDone(true)); };
+function gaAskLater(n) {
+  if (!GA_SITE || store.get('gaAsk', false) || statsOn() || n > 80) return;
+  const busy = !$('splash').hidden || !ambStarted || !$('newsCard').hidden || !$('updBar').hidden || document.querySelector('.sheet.show, #gate.show, #help.show, #guide.show, #rules.show');
+  if (busy) { setTimeout(() => gaAskLater(n + 1), 1500); return; }
+  $('gaAsk').classList.add('show');
+}
 $('rulesBtn').onclick = () => { tone(660, .05, 'sine', .04); openMe('map'); }; $('infoBtn').onclick = openGuide; $('guideRules').onclick = () => { $('guide').classList.remove('show'); openRules(); }; $('guideOk').onclick = () => gI < gN - 1 ? gGo(gI + 1) : closeGuide(); $('gPrev').onclick = () => gGo(gI - 1); $('gNext').onclick = () => gGo(gI + 1); $('gDots').onclick = e => { const b = e.target.closest('button'); if (b) gGo(+b.dataset.k); };
 { let sx = null; $('guideGrid').addEventListener('pointerdown', e => { sx = e.clientX; }); $('guideGrid').addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) gGo(gI + (dx < 0 ? 1 : -1)); }); }
 setTimeout(infoNudge, 0); $('guide').addEventListener('pointerdown', e => { if (e.target === $('guide')) closeGuide(); }); $('rulesOk').onclick = closeRules; $('rules').addEventListener('pointerdown', e => { if (e.target === $('rules')) closeRules(); });
@@ -3399,7 +3458,9 @@ function parentHTML() {
     ${sec('xfer', 'Przenieś postęp')}<div class="grp"><p class="hint">Postęp jest zapisany tylko w tym urządzeniu. Żeby grać dalej na innym telefonie, przenieś go kodem – bez zakładania konta.</p>
       <button class="btn full" id="expBtn">Pokaż kod gracza „${esc(me().name)}”</button><button class="btn full ghostB" id="impBtn">Wczytaj kod z innego urządzenia</button><div id="xfer"></div></div>
     ${sec('reset', 'Zacznij od nowa')}<div class="grp"><p class="hint">Usuwa gwiazdki, korony, monety i naklejki gracza „${esc(me().name)}”. Tego nie da się cofnąć.</p><button class="btn full dangerO" id="resetP">Wyzeruj postęp</button></div>
-    ${sec('shield', 'Prywatność')}<div class="grp"><p class="hint">Gra nie ma kont, reklam ani statystyk w internecie. Nie zbiera imion, adresów e-mail ani innych danych – wszystko zostaje w tym urządzeniu. Kod przenoszenia zawiera tylko postęp w grze.</p></div>`;
+    ${sec('shield', 'Prywatność')}<div class="grp"><p class="hint">Gra nie ma kont ani reklam. Postęp, imiona graczy i ustawienia zostają w tym urządzeniu. Kod przenoszenia zawiera nazwę gracza, jego awatar i postęp w grze – pokazuj go tylko osobom, którym ufasz.</p>
+      <label class="tg"><span>Statystyki gry<small>pomagają nam ulepszać grę (Google Analytics)</small></span><input type="checkbox" id="setStats" ${statsOn() ? 'checked' : ''}><i></i></label>
+      <p class="hint">Domyślnie wyłączone. Po włączeniu gra wysyła do Google Analytics informacje o korzystaniu z gry: uruchomienia, wersję gry, czy działa w przeglądarce czy jako aplikacja, a także dane techniczne urządzenia i przeglądarki. Google używa do tego identyfikatora zapisanego w ciasteczku. Gra nie wysyła imion graczy, postępów ani kodów przenoszenia. Reklamy i personalizacja reklam są wyłączone. Możesz wyłączyć statystyki w każdej chwili – gra i postępy zostają bez zmian.</p></div>`;
 }
 // ---------- kod przenoszenia ----------
 const b64u = bytes => { let s = ''; for (const c of bytes) s += String.fromCharCode(c); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -3464,6 +3525,7 @@ function wireMe() {
   const ia = $('instApp'); if (ia) ia.onclick = () => doInstall(ia);
   const tp = $('toParent'); if (tp) tp.onclick = () => openGate(() => { parentOpen = true; renderMe(); });
   const pc = $('parentClose'); if (pc) pc.onclick = () => { parentOpen = false; renderMe(); };
+  const st = $('setStats'); if (st) st.onchange = () => setStats(st.checked);
   body.querySelectorAll('[data-lim]').forEach(b => b.onclick = () => { store.set('limit', +b.dataset.lim); renderMe(); });
   body.querySelectorAll('[data-ren]').forEach(b => b.onclick = () => { const list = profiles(), p = list.find(x => x.id === b.dataset.ren); const n = prompt('Nowa nazwa gracza (do 14 znaków):', p.name); if (n && n.trim()) { p.name = n.trim().slice(0, 14); store.set('profiles', list); renderMe(); meBtnUI(); } });
   body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Na pewno? Usuń'; return; }
@@ -3567,6 +3629,7 @@ $('packList').addEventListener('click', e => { const b = e.target.closest('[data
   let picked = false; try { picked = sessionStorage.getItem('dyn_picked') === '1'; } catch {}
   if (profiles().length > 1 && !picked && !location.hash.startsWith('#przenies=')) openWho();
   importFromHash();
+  gaStart(); setTimeout(() => gaAskLater(0), 4000);
   const lim = store.get('limit', 0); if (lim && playToday() >= lim * 60000) showSleep();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('gate').classList.contains('show')) $('gate').classList.remove('show'); else if ($('me').classList.contains('show')) closeMe(); } });
 })();
