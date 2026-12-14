@@ -119,9 +119,13 @@
   .hPot span:first-child{font-size:13.5px} .hPot b{font-size:20px;font-variant-numeric:tabular-nums} .hPot .cIcon{width:22px;height:22px}
   .hPack{margin-top:8px;background:linear-gradient(180deg,#FFF4DE,#FFE6B8);border:2px dashed #E7A54A;border-radius:18px;padding:7px 8px 8px}
   .hPack small{display:block;text-align:center;font-size:12px;font-weight:900;color:#9A5A12;letter-spacing:.3px;margin-bottom:5px}
-  .hpk.hbuy{background:linear-gradient(180deg,#FFF6D6,#FFE08A);box-shadow:0 3px 0 #C98A00} .hpk.hbuy svg{opacity:.8}
-  .hpk.hbuy em{position:static;margin-top:3px;background:linear-gradient(180deg,#FFE27A,#FFB81C);color:#5A3A00;display:flex;align-items:center;gap:2px;padding:1px 7px 1px 6px;box-shadow:0 2px 0 #C98A00;border-width:1.5px;white-space:nowrap} .hpk.hbuy em .cIcon{width:13px;height:13px}
-  .hpk.hbuy em s{opacity:.6;font-size:10px;margin-right:2px}
+  /* 0.38.1: jeden wygląd kafelka – pigułka na dole (zielona „Użyj ×N” / złota cena) */
+  #helpPack .hpk{padding:7px 4px 8px;gap:2px;min-height:86px;justify-content:flex-start}
+  #helpPack .hpk em{position:static;margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:22px;line-height:1;padding:0 9px;border-radius:999px;border:0;font-style:normal;font-size:12.5px;font-weight:900;white-space:nowrap;box-shadow:0 2px 0 #2E8A3D;background:linear-gradient(180deg,#5BC96B,#3FAE52);color:#fff}
+  #helpPack .hpk em .cIcon{display:inline-grid;place-items:center;width:15px;height:15px;flex:none;margin:0} #helpPack .hpk em .cIcon svg{display:block;width:100%;height:100%}
+  #helpPack .hpk em s{font-size:10.5px;opacity:.6;text-decoration-thickness:1.5px;margin-right:1px}
+  #helpPack .hpk.hbuy em{background:linear-gradient(180deg,#FFE27A,#FFB81C);color:#5A3A00;box-shadow:0 2px 0 #C98A00}
+  #helpPack .hpk:disabled em{background:#E3E8EB;color:#7A8A92;box-shadow:0 2px 0 #C9D3D8}
   .hPack .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .hpk{position:relative;border:0;border-radius:14px;background:#fff;font-family:inherit;cursor:pointer;padding:5px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 3px 0 #E2B979;color:var(--ink)}
   .hpk:active{transform:translateY(2px);box-shadow:0 1px 0 #E2B979}
@@ -1837,7 +1841,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.38.0';
+const VERSION = '0.38.1';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -1973,7 +1977,7 @@ function crookedN() { return allRods(L().root).filter(([n, pa]) => !rodOK(n, pa)
 function showCrooked(ms) { rodFrom = performance.now(); rodUntil = rodFrom + ms; sfx('hint', () => { tone(520, .1, 'triangle', .07); tone(440, .14, 'triangle', .07, .12); }); buzz([20, 40, 20]); }
 function helpPackHTML() { const p = pack(), shop = shopOn(), any = PACK_K.some(k => p[k] > 0);
   return `<small>${shop && PACK_K.some(k => !p[k]) ? (any ? 'Z PLECAKA – BRAKUJĄCE KUPISZ' : 'SKARBY Z PLECAKA – MOŻESZ KUPIĆ') : 'Z PLECAKA – ZA DARMO'}</small><div class="row3">` + ['lupa', 'pioro', 'lisc'].map(k => p[k] > 0 || !shop
-    ? `<button class="hpk" data-hp="${k}" ${p[k] > 0 ? '' : 'disabled'} aria-label="${PACK_DEF[k].name}: ${p[k]}">${PACK_DEF[k].svg}<b>${PACK_DEF[k].short}</b><em>×${p[k]}</em></button>`
+    ? `<button class="hpk" data-hp="${k}" ${p[k] > 0 ? '' : 'disabled'} aria-label="${PACK_DEF[k].name}: ${p[k]}">${PACK_DEF[k].svg}<b>${PACK_DEF[k].short}</b><em>${p[k] > 0 ? `Użyj ×${p[k]}` : `×${p[k]}`}</em></button>`
     : `<button class="hpk hbuy" data-hbuy="${k}" aria-label="Kup: ${PACK_DEF[k].name} za ${shopPrice(k)} monet">${PACK_DEF[k].svg}<b>${PACK_DEF[k].short}</b><em>${k === dealK() ? `<s>${SHOP[k]}</s>` : ''}${shopPrice(k)}<span class="cIcon">${COIN}</span></em></button>`).join('') + '</div>'; }
 const HELP_MID = ['Utknąłeś? Mam kilka sposobów!', 'Coś nie pasuje? Pomogę!', 'Spokojnie, razem to rozgryziemy!'];
 function openHelp(mid) { // mid = otwarte przyciskiem koła w trakcie gry (bez pomyłki)
