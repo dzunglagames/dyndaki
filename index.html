@@ -881,7 +881,7 @@
   <input id="gateIn" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Wynik"><p class="hint" id="gateMsg"></p>
   <div class="row2"><button class="btn close" id="gateNo">Anuluj</button><button class="btn solid" id="gateGo">Wejdź</button></div></div></div>
 <div class="sheet" id="imp" role="dialog" aria-modal="true"><div class="card"><h2>Przeniesienie postępu</h2><p id="impTxt"></p><div class="row2"><button class="btn close" id="impNo">Nie teraz</button><button class="btn solid" id="impGo">Wczytaj</button></div></div></div>
-<div class="sheet" id="passa" role="dialog" aria-modal="true" aria-labelledby="passaT"><div class="card"><button class="xClose" id="passaX" aria-label="Zamknij"></button><div class="psHead"><span class="psFlame"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><b id="passaN">1</b></span><div><h2 id="passaT">Codzienna passa!</h2><p id="passaSub"></p></div></div><p class="psLost" id="passaLost" hidden></p><div class="psGrid" id="passaGrid"></div><button class="btn gold" id="passaGo">Odbierz nagrodę!</button><p id="passaTip"></p></div></div>
+<div class="sheet" id="passa" role="dialog" aria-modal="true" aria-labelledby="passaT"><div class="card"><button class="xClose" id="passaX" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button><div class="psHead"><span class="psFlame"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><b id="passaN">1</b></span><div><h2 id="passaT">Codzienna passa!</h2><p id="passaSub"></p></div></div><p class="psLost" id="passaLost" hidden></p><div class="psGrid" id="passaGrid"></div><button class="btn gold" id="passaGo">Odbierz nagrodę!</button><p id="passaTip"></p></div></div>
 <div class="sheet" id="gaAsk" role="dialog" aria-modal="true" aria-labelledby="gaAskT"><div class="card"><h2 id="gaAskT">Pytanie do rodzica</h2><p class="gaTx">Czy Dyndaki mogą wysyłać do Google Analytics statystyki korzystania z gry? Dzięki nim wiemy, jak ulepszać grę.</p><p class="hint">Liczymy uruchomienia, wersję gry i rodzaj urządzenia. Nie wysyłamy imion, postępów ani kodów graczy. Bez reklam. Zdanie zmienisz w każdej chwili w Strefie rodzica.</p><div class="row2"><button class="btn close" id="gaNo">Nie, dziękuję</button><button class="btn solid" id="gaYes">Zgadzam się</button></div></div></div>
 <div id="sleep" role="dialog" aria-modal="true" aria-labelledby="sleepT"><div class="in"><svg viewBox="-120 -92 240 170" id="sleepMonk" aria-hidden="true"></svg>
   <h2 id="sleepT">Dynduś idzie spać</h2><p>Na dziś koniec grania. Wróć jutro – Dyndaki będą czekać!</p>
@@ -1845,7 +1845,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.37.1';
+const VERSION = '0.37.2';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
