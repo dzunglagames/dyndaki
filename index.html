@@ -760,6 +760,7 @@
   @keyframes drift{from{transform:translateX(-150px)}to{transform:translateX(370px)}} @keyframes drift2{from{transform:translateX(-370px)}to{transform:translateX(130px)}}
   html.rm #logo .lt,html.rm #splash svg,html.rm #winFeed svg.wm,html.rm #feedSay .guess i,html.rm #bgsvg .cloud,html.rm .btn.pulse,html.rm #mBlind::after,html.rm #mBlind,html.rm .sheet.show .life,html.rm .sheet.show .life .ico,html.rm #feedBtn.ready::after,html.rm #sleep .zz{animation:none}
   @media (prefers-reduced-motion: reduce){ #logo .lt,#splash svg,#winFeed svg.wm,#feedSay .guess i,#bgsvg .cloud,.btn.pulse,#mBlind::after,#mBlind,.sheet.show .life,.sheet.show .life .ico,#feedBtn.ready::after{animation:none} }
+#mBlind.locked{filter:grayscale(.85);opacity:.62}#mBlind.locked::after{content:'';position:absolute;right:6px;bottom:6px;width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10' width='14' height='11' rx='2.5' fill='%23fff'/%3E%3Cpath d='M8 10 V7.5 a4 4 0 0 1 8 0 V10' stroke='%23fff' stroke-width='2.6' fill='none'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -1090,6 +1091,11 @@ function HAT() { try { return XM || (!!store.get('hat', false) && store.get('hat
 const L = () => SET[level];
 let coinHold = null;   // licznik monet „wstrzymany” na czas animacji lecących monet
 const isBlind = () => mode === 'blind' && !fellBackLive;
+// ---------- Szkoła Dyndusia (0.40.0): poziomy 1–4 prowadzone krok po kroku, nie do pominięcia ----------
+const SCHOOL_N = 4;
+const schoolLeft = () => { if (XM) return 0; const b = store.get('best', {}); let n = 0; for (let k = 0; k < SCHOOL_N; k++) if (!b[k]) n++; return n; };
+const school = () => !XM && level < SCHOOL_N && !store.get('best', {})[level];
+let schoolT = 0, schoolMiss = 0;
 
 // ---------- Dźwięk ----------
 let ac = null;
@@ -1411,6 +1417,24 @@ function sides(n, path) { let l = 0, r = 0;
   for (const h of n.hooks) { const p = path + '/' + h, f = n.fixed[String(h)], m = f ? massOf(f, p) : (pieceAt(p) != null ? L().pieces[pieceAt(p)] : 0); if (h < 0) l += -h * m; else r += h * m; }
   for (const c of (L().critters || [])) { const x = critX(c); if (c.rod === path && x != null) { if (x < 0) l += -x * c.m; else r += x * c.m; } }
   return [l, r]; }
+function sideTerms(n, path) { const L_ = [], R_ = [];
+  for (const h of n.hooks) { const p = path + '/' + h, f = n.fixed[String(h)], m = f ? massOf(f, p) : (pieceAt(p) != null ? L().pieces[pieceAt(p)] : 0); if (m) (h < 0 ? L_ : R_).push([m, Math.abs(h)]); }
+  for (const c of (L().critters || [])) { const x = critX(c); if (c.rod === path && x != null && x) (x < 0 ? L_ : R_).push([c.m, Math.abs(x)]); }
+  return [L_, R_]; }
+function schoolSVG(r) {   // licznik nad bambusem: [waga×kroki = suma]  =/≠  [waga×kroki = suma]
+  const [tl, tr] = sideTerms(r.node, r.path), sum = a => a.reduce((q, [m, d]) => q + m * d, 0), l = sum(tl), p = sum(tr), eq = l === p && l > 0;
+  const txt = a => a.length ? a.map(([m, d]) => `${m}×${d}`).join('+') + (a.length > 1 || true ? ` = ${sum(a)}` : '') : '0';
+  const pill = (x, t, side) => { const w = t.length * 8.6 + 18, cx = side < 0 ? x - w / 2 : x + w / 2;
+    return `<g transform="translate(${cx.toFixed(1)},0)"><rect x="${-w / 2}" y="-13" width="${w}" height="26" rx="13" fill="#fff" stroke="${eq ? '#2E8B3E' : '#C9D4D9'}" stroke-width="2.2"/><text y="5.5" text-anchor="middle" font-size="16" font-weight="900" fill="${eq ? '#2E8B3E' : '#24323A'}" font-family="inherit">${t}</text></g>`; };
+  const y = r.py - 46;
+  return `<g transform="translate(${r.px.toFixed(1)},${y.toFixed(1)})" class="schoolCnt">${pill(-15, txt(tl), -1)}<circle r="12" fill="${eq ? '#3FAE52' : '#FFB300'}" stroke="#fff" stroke-width="2.2"/><text y="6" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="inherit">${eq ? '=' : '≠'}</text>${pill(15, txt(tr), 1)}</g>`;
+}
+function subWeightSVG(r, rods) {   // na sznurku dolnego bambusa, tuż pod haczykiem: ile waży razem
+  const m = massOf(r.node, r.path); if (!m) return '';
+  const pp = r.path.slice(0, r.path.lastIndexOf('/')), q = rods.find(o => o.path === pp);
+  const hy = q && q.x2 !== q.x1 ? q.y1 + (q.y2 - q.y1) * (r.px - q.x1) / (q.x2 - q.x1) : r.py - 90, y = Math.min(hy + 24, r.py - 70);
+  return `<g transform="translate(${(r.px + 7).toFixed(1)},${y.toFixed(1)})"><rect x="0" y="-9" width="64" height="18" rx="9" fill="#FFF3C4" stroke="#C98A00" stroke-width="1.6"/><text x="32" y="4.5" text-anchor="middle" font-size="13" font-weight="900" fill="#7A5200" font-family="inherit">waży ${m}</text></g>`;
+}
 function lupaSVG(r, a) {
   const [l, p] = sides(r.node, r.path), eq = l === p, cx = r.px, cy = r.py - 19, colL = eq ? '#2E8B3E' : l > p ? '#D9462E' : '#24323A', colP = eq ? '#2E8B3E' : p > l ? '#D9462E' : '#24323A';
   return `<g opacity="${a.toFixed(2)}" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})"><rect x="-44" y="-15" width="88" height="30" rx="15" fill="#fff" stroke="${eq ? '#2E8B3E' : '#24323A'}" stroke-width="2.5"/>
@@ -1421,7 +1445,7 @@ function bambooSVG(r, ok) {
   const L1 = Math.hypot(r.x2 - r.x1, r.y2 - r.y1), ang = Math.atan2(r.y2 - r.y1, r.x2 - r.x1) * 180 / Math.PI, th = Math.max(6.5, 10.5 - r.depth * 1.4);
   let s = `<g transform="translate(${r.x1},${r.y1}) rotate(${ang})"><rect x="0" y="${-th / 2}" width="${L1}" height="${th}" rx="${th / 2}" fill="url(#${ok ? 'bambooOk' : 'bamboo'})"/>`;
   // od 0.39.0: węzły dokładnie co 1 krok od punktu zawieszenia (0 = ciemny węzeł), numery kroków tylko podczas przeciągania owocu
-  { const x0 = -r.lo * r.U, nd = ok ? '#3E7E39' : '#7A6A38', num = !!drag;
+  { const x0 = -r.lo * r.U, nd = ok ? '#3E7E39' : '#7A6A38', num = !!drag || school();
     for (let k = Math.ceil(r.lo + .2); k <= Math.floor(r.hi - .2); k++) { const x = x0 + k * r.U;
       if (k === 0) { s += `<rect x="${x - 3.2}" y="${-th / 2 - .6}" width="6.4" height="${th + 1.2}" rx="2" fill="${ok ? '#2F6B2B' : '#6B4A1E'}"/>`; continue; }
       s += `<rect x="${x - 1.3}" y="${-th / 2 + .4}" width="2.6" height="${th - .8}" rx="1" fill="${nd}"/><line x1="${x + 1.9}" y1="${-th / 2 + 1.2}" x2="${x + 1.9}" y2="${th / 2 - 1.2}" stroke="#fff" stroke-width=".9" opacity=".55"/>`;
@@ -1595,6 +1619,8 @@ function render(now) {
     if (uk >= .55 && uk < 1) s += unlockSVG(bx, by, uk);
   }
   if (now < lupaUntil) for (const r of out.rods) s += lupaSVG(r, Math.min(1, (lupaUntil - now) / 400));
+  else if (school() && !won) for (const r of out.rods) s += schoolSVG(r);
+  if (school() && !won) for (const r of out.rods) if (r.depth > 0) s += subWeightSVG(r, out.rods);
   for (const r of bad) { const hop = RM ? 0 : Math.abs(Math.sin(t * 5)) * 5;
     s += `<g transform="translate(${r.px + 30},${(r.py - 30 - hop).toFixed(1)}) scale(${rodK.toFixed(2)})"><circle r="13" fill="#FF3B30" stroke="#fff" stroke-width="3"/><rect x="-2.2" y="-8" width="4.4" height="10" rx="2.2" fill="#fff"/><circle cy="5.6" r="2.4" fill="#fff"/></g>`; }
   if (now < pointUntil && pointSlot) { const p = out.placed.find(q => q.path === pointSlot);
@@ -1621,8 +1647,9 @@ function render(now) {
     s += fruitTag(drag.piece, drag.rx, drag.ry);
     s += pieceSVG(drag.piece, drag.rx, drag.ry, { sx: 1.1, sy: 1.1, rot: RM ? 0 : Math.max(-20, Math.min(20, drag.vx * 2.6)), opacity: preview ? .45 : 1, mood: 'oh', look: [0, 1], now }); }
   // samouczek: dłoń
-  if (tutorial && level === 0 && !drag && Object.keys(place).length === 0 && tray.length && out.zones.length) {
-    const from = tray[0], to = out.zones[0], k = (t % 2.4) / 2.4, e = k < .15 ? 0 : k > .8 ? 1 : (k - .15) / .65, ee = e * e * (3 - 2 * e);
+  const sh = !drag && school() && !won ? schoolHand(out, tray) : null;
+  if (sh || (tutorial && level === 0 && !drag && Object.keys(place).length === 0 && tray.length && out.zones.length)) {
+    const from = sh ? sh.from : tray[0], to = sh ? sh.to : out.zones[0], k = (t % 2.4) / 2.4, e = k < .15 ? 0 : k > .8 ? 1 : (k - .15) / .65, ee = e * e * (3 - 2 * e);
     const hx = from.x + (to.cx - from.x) * ee, hy = from.y - 8 + (to.cy - from.y + 8) * ee;
     s += `<g transform="translate(${hx + 4},${hy + 16}) scale(1.2)" opacity="${k > .9 ? 0 : 1}"><path d="M0 0 C 3 -2 6 2 6 6 L 6 18 C 6 24 2 28 -4 28 L -8 28 C -13 28 -16 24 -16 19 L -16 10 C -16 7 -12 7 -12 10 L -12 3 C -12 0 -8 0 -8 3 L -8 0 C -8 -3 -4 -3 -4 0 L -4 -12 C -4 -16 0 -16 0 -12 Z" fill="#fff" stroke="#5E6F78" stroke-width="1.4" stroke-linejoin="round"/></g>`;
   }
@@ -1639,10 +1666,43 @@ function render(now) {
 }
 // Tekst w dymku małpki = główna podpowiedź (to samo trafia do czytnika ekranu)
 let bubbleOverride = null;
+let schoolNC = { k: null, v: null };
+function schoolNeed() {   // najbliższe rozwiązanie: które miejsce i jaka waga brakuje (pamiętane, bo render woła co klatkę)
+  const key = level + JSON.stringify(place); if (schoolNC.k === key) return schoolNC.v; schoolNC = { k: key, v: schoolNeed0() }; return schoolNC.v; }
+function schoolNeed0() {
+  const sols = solutions(); if (!sols.length) return null;
+  const cur = x => place[x] != null ? L().pieces[place[x]] : null;
+  let best = sols[0], bs = -1; for (const so of sols) { let k = 0; for (const x in so) if (cur(x) === so[x]) k++; if (k > bs) { bs = k; best = so; } }
+  const slot = Object.keys(best).find(x => cur(x) !== best[x]); return slot ? { slot, m: best[slot], busy: place[slot] != null } : null; }
+function schoolHand(out, tray) {
+  const idle = performance.now() - schoolT;
+  if (level >= 2 && idle < 14000 && schoolMiss < 2) return null;   // od poziomu 3 sam, dłoń dopiero gdy utkniesz
+  const nd = schoolNeed(); if (!nd || nd.busy) return null;
+  const to = out.zones.find(z => z.path === nd.slot), from = tray.find(q => L().pieces[q.i] === nd.m);
+  return to && from ? { from, to } : null; }
+const KROK = n => n === 1 ? 'krok' : n < 5 ? 'kroki' : 'kroków';
+function schoolText() {
+  const n = Object.keys(place).length, all = n === L().pieces.length, tilt = geo.rods.some(r => !rodOK(r.node, r.path));
+  if (drag) return 'Patrz na liczby: tyle kroków od środka!';
+  if (level === 0) {
+    if (!n) return 'Szkoła Dyndusia! Złap kiść i przeciągnij ją na kółko.';
+    if (n === 1) { const h = +Object.keys(place)[0].split('/').pop(); return `Liczby to kroki od środka. Kiść wisi ${Math.abs(h)} ${KROK(Math.abs(h))} w ${h < 0 ? 'lewo' : 'prawo'}. Drugą powieś tak samo daleko w ${h < 0 ? 'prawo' : 'lewo'}!`; }
+    return 'Przechyla się! Obie kiście muszą wisieć tak samo daleko od środka.'; }
+  if (level === 1) {
+    if (!n) return 'Kropki to waga: kiść waży 2, owoc 1. Cięższe wieszamy bliżej środka!';
+    if (!all) return 'Waga × kroki: liczniki nad bambusem muszą być równe!';
+    return 'Liczniki są różne – przesuń owoc, aż po obu stronach będzie tyle samo.'; }
+  if (level === 2) {
+    if (!n) return 'Teraz sam! Po obu stronach waga × kroki musi dać tyle samo.';
+    return all && tilt ? 'Sprawdź liczniki – która strona ma więcej?' : 'Dodawaj: każdy owoc to waga × kroki.'; }
+  if (!n) return 'Bambus na bambusie! Dolny waży tyle, ile wszystko, co na nim wisi.';
+  return all && tilt ? 'Najpierw wyrównaj dolny bambus, potem górny.' : 'Żółta karteczka mówi, ile waży dolny bambus.';
+}
 function bubbleText() {
   const now = performance.now();
   if (bubbleOverride && now < bubbleOverride.until) return bubbleOverride.text;
   if (won) return 'Brawo! Wisi jak trzeba!';
+  if (school() && !isBlind()) return schoolText();
   if (drag) return isBlind() ? 'Upuść na kółko' : 'Patrz, jak się przechyla!';
   const all = Object.keys(place).length === L().pieces.length;
   if (isBlind()) return released ? 'I co? I co?' : now < peekUntil ? 'Patrz szybko!' : all ? 'Gotowe? To puszczaj!' : 'Mistrz gra w ciemno. Zawieś wszystkie owoce i puść!';
@@ -1654,7 +1714,7 @@ function bubbleText() {
 let liveStreak = 0, nudgedAt = 0;
 const NUDGE = ['Psst! Spróbuj trybu Mistrz – za poziom nawet 300 monet!', 'Świetnie ci idzie! Może tryb Mistrz? Premia ×3!', 'Zagrasz jak prawdziwy Mistrz? Układasz w ciemno, a potem „Puść”!', 'W trybie Mistrz zdobędziesz koronę i Pióro tukana!'];
 function nudgeMaster(force) {
-  if (isBlind() || won) return; const t = performance.now(); if (!force && t - nudgedAt < 60000) return; nudgedAt = t;
+  if (isBlind() || won || schoolLeft()) return; const t = performance.now(); if (!force && t - nudgedAt < 60000) return; nudgedAt = t;
   say(NUDGE[Math.floor(Math.random() * NUDGE.length)], 4200); const b = $('mBlind'); b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge');
 }
 setInterval(() => { if (!isBlind() && !won && !drag && $('splash').hidden && document.visibilityState === 'visible' && level >= 2 && Math.random() < .35) nudgeMaster(); }, 45000);
@@ -1845,7 +1905,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.39.1';
+const VERSION = '0.40.0';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION);
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -1929,9 +1989,11 @@ let okCount = 0;
 function afterChange() {
   const nowOk = allRods(L().root).filter(([n, p]) => rodOK(n, p)).length;
   if (!isBlind() && nowOk > okCount && !solved()) { sfx('ok'); setMonkey('cheer', 900); monkey.jump = RM ? 0 : 8; setTimeout(() => monkeySay('praise'), 120); say(['Równiutko!', 'Brawo!', 'Pięknie!', 'Tak trzymaj!', 'Super robota!', 'Mistrzowsko!'][Math.floor(Math.random() * 6)], 1300); }
+  if (school()) { schoolT = performance.now(); if (Object.keys(place).length === L().pieces.length && !solved()) schoolMiss++; }
   okCount = nowOk; updateUI(); if (!isBlind() && solved()) setTimeout(() => { if (solved() && !won) win(); }, 800); }
 function burst() { for (let k = 0; k < (RM ? 8 : 40); k++) particles.push({ x: ROOT.x + (Math.random() - .5) * 90, y: ROOT.y + 40, vx: (Math.random() - .5) * 7, vy: -Math.random() * 6 - 2, r: Math.random() * 360, vr: (Math.random() - .5) * 9, k: k % 3 ? 'leaf' : 'banana', c: ['#6CCB52', '#A6E05A', '#FFD000'][k % 3], life: 1 }); }
 function win() {
+  const wasSchool = school(), schoolEnd = wasSchool && schoolLeft() === 1;
   won = true; const sc = potential(), best = store.get(bestKey(), {}), prev = best[level] || 0;
   if (sc > prev) { best[level] = sc; store.set(bestKey(), best); }
   let xBonus = 0; if (XM && xDoneN() >= XLEVELS.length && !store.get('xfin' + XY, 0)) { store.set('xfin' + XY, 1); store.set('hat', true); xBonus = XBONUS; }
@@ -1941,18 +2003,21 @@ function win() {
   const sOld = streakNow(), sNew = streakOnWin();
   if (sNew && sNew > sOld && sNew % 3 === 0) store.set('leafEarn', store.get('leafEarn', 0) + 1);
   if (sNew && sNew > sOld) setTimeout(() => toast(sNew % 7 === 0 ? `Seria ${sNew} dni! Skrzynia czeka w Wyzwaniach 🎁` : `Seria: ${sNew} ${sNew === 1 ? 'dzień' : 'dni'} z rzędu! 🔥`), 2400);
-  const gain = sc + (isDaily ? sc : 0) + xBonus, st0 = store.get('pantry', 0); store.set('pantry', st0 + gain); store.set('belly', 0); coinHold = st0; feedUI();
-  $('winTitle').textContent = isBlind() ? (fails === 0 && !peeks && !hints ? 'Mistrzowsko! Za pierwszym razem!' : 'Równowaga!') : 'Równowaga!';
+  const pay = Math.max(0, sc - prev), gain = pay + (isDaily ? sc : 0) + xBonus, st0 = store.get('pantry', 0); store.set('pantry', st0 + gain); store.set('belly', 0); coinHold = gain ? st0 : null; feedUI();
+  if (schoolEnd) setTimeout(() => { say('Szkoła skończona! Tryb Mistrz odblokowany. Numery kroków zobaczysz, gdy trzymasz owoc.', 5200); toast_ok(); }, 1500);
+  $('winTitle').textContent = schoolEnd ? 'Szkoła Dyndusia ukończona!' : wasSchool ? 'Brawo, uczysz się!' : isBlind() ? (fails === 0 && !peeks && !hints ? 'Mistrzowsko! Za pierwszym razem!' : 'Równowaga!') : 'Równowaga!';
   $('winScore').textContent = '+' + gain;
   let rows = [];
   if (isBlind()) { rows.push(['Tryb Mistrz', '+' + SCORE.blind]); if (fails) rows.push([`Nieudane próby ×${fails}`, '−' + fails * SCORE.fail]); if (peeks) rows.push([`Podglądanie ×${peeks}`, '−' + peeks * SCORE.peek]); if (hints) rows.push([`Podpowiedzi tukana ×${hints}`, '−' + hints * SCORE.hint]); if (rodHints) rows.push([`Krzywy bambus ×${rodHints}`, '−' + rodHints * SCORE.rod]); if (points) rows.push([`Dynduś wskazał owoc ×${points}`, '−' + points * SCORE.point]); }
   else { rows.push([fellBackLive ? 'Dokończone w Treningu' : 'Trening', '+' + SCORE.live]); }
   if (isDaily) rows.push(['Poziom dnia – podwójne monety', '+' + sc]);
   if (xBonus) rows.push(['Świąteczne wyzwanie ukończone!', '+' + xBonus]);
-  rows.push([sc > prev ? 'Nowy rekord!' : `Twój rekord: ${prev}`, '+' + sc]);
+  if (prev) rows.push([sc > prev ? 'Już zdobyte wcześniej' : `Powtórka – rekord ${prev} już masz`, '−' + Math.min(sc, prev)]);
+  rows.push([sc > prev ? (prev ? 'Nowy rekord!' : 'Pierwsze ułożenie!') : 'Monety tylko za nowy rekord', '+' + pay]);
+  if (!pay && !isDaily) setTimeout(() => say(isBlind() || prev >= SCORE.blind ? 'Ten poziom już umiesz! Monety czekają na nowych poziomach.' : `Monety dostaniesz za nowy rekord – spróbuj w Mistrzu (do ${SCORE.blind})!`, 4200), 1400);
   $('winBreak').innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   $('winNext').textContent = level < SET.length - 1 ? 'Dalej' : XM ? 'Wróć do dżungli' : 'Od początku';
-  $('winMaster').hidden = isBlind();
+  $('winMaster').hidden = isBlind() || !!schoolLeft();
   $('winMonk').innerHTML = monkeySVG('cheer', [0, .5], performance.now() / 1000);
   setTimeout(() => { winFeedUI(); $('win').classList.add('show'); setTimeout(() => { try { rewardFx({ coins: gain, start: st0, from: $('winScore'), items: xBonus ? ['hat'] : [], itemTitle: 'Prezent od Mikołaja!' }); } catch (e) { coinHold = null; feedUI(); } }, 450); }, 700);
   monkey.jump = 18; burst(); sfx('win', () => [523, 659, 784, 1046].forEach((f, k) => tone(f, .3, 'sine', .06, k * .09))); setTimeout(() => monkeySay('cheer'), 250); if (mus && mus.out) { const g = mus.out.gain, t = ac.currentTime; g.cancelScheduledValues(0); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.06, t + .2); g.linearRampToValueAtTime(.2, t + 3); } buzz([20, 40, 30]); updateUI();
@@ -2084,14 +2149,15 @@ function lockSVG(bx, by, k) {
 function load(i) {
   if (i >= SET.length) i = 0; if (i < 0) i = 0;
   if (i > unlockedMax()) { say('Najpierw ułóż ten poziom!', 1800); monkey.jump = 8; sfx('nope', () => tone(220, .12, 'triangle', .05)); return; }
-  level = i; store.set(XM ? XLV : 'level', level);
+  level = i; store.set(XM ? XLV : 'level', level); schoolT = performance.now(); schoolMiss = 0;
+  if (school() && mode === 'blind') { mode = 'live'; store.set('mode', mode); }
   place = {}; hist = []; preview = null; eff = null; released = false; won = false; anim = {}; pa = {}; particles = []; floats = []; hintGlow = {}; CS = []; flights = []; landed = {};
   fails = peeks = hints = 0; fellBackLive = false; peekUntil = 0; okCount = 0; rodHints = points = 0; rodUntil = pointUntil = 0; pointSlot = null;
   $('win').classList.remove('show'); $('help').classList.remove('show'); fit(); updateUI();
-  if (!isBlind() && liveStreak >= 2 && level >= 2) setTimeout(() => nudgeMaster(), 2600);
+  if (!isBlind() && liveStreak >= 2 && level >= 2 && !schoolLeft()) setTimeout(() => nudgeMaster(), 2600);
   if (isBlind()) lockSnap(mstRun ? 2450 : 300);   // po metamorfozie w Mistrza kłódki zamykają się dopiero, gdy zniknie animacja
-  const introT = L().intro || HARD_TXT[L().hard || 0]; if (introT) setTimeout(() => { if (level === i) say(introT, L().hard ? 5200 : 4200); }, 600);
-  if (!XM && i === 1 && !store.get('rulesSeen', false)) setTimeout(() => { if (level === i && $('splash').hidden) openRules(); }, 1200);
+  const introT = school() ? '' : L().intro || HARD_TXT[L().hard || 0]; if (introT) setTimeout(() => { if (level === i) say(introT, L().hard ? 5200 : 4200); }, 600);
+  if (!XM && i === 1 && !school() && !store.get('rulesSeen', false)) setTimeout(() => { if (level === i && $('splash').hidden) openRules(); }, 1200);
 }
 function updateUI() {
   undoUI(); try { placeLife(); } catch (e) {}
@@ -2103,19 +2169,21 @@ function updateUI() {
   feedUI();
   const canNext = level < unlockedMax(); $('next').setAttribute('aria-disabled', !canNext); $('next').setAttribute('aria-label', canNext ? 'Następny poziom' : 'Następny poziom (zablokowany – najpierw ułóż ten)'); $('next').innerHTML = canNext ? IC_NEXT : IC_LOCK;
   $('prev').setAttribute('aria-disabled', level === 0);
-  $('mLive').setAttribute('aria-pressed', mode === 'live'); $('mBlind').setAttribute('aria-pressed', mode === 'blind');
+  $('mLive').setAttribute('aria-pressed', mode === 'live'); $('mBlind').setAttribute('aria-pressed', mode === 'blind'); $('mBlind').classList.toggle('locked', !!schoolLeft());
   const B = '<span class="cIcon">' + COIN + '</span>';
-  $('liveInfo').innerHTML = `z podglądem · ${B} ${SCORE.live}`;
-  $('blindInfo').innerHTML = mode === 'blind' && !fellBackLive ? `w ciemno · ${B} jeszcze ${potential()}` : `w ciemno · ${B} do ${SCORE.blind}`;
+  const lvLeft = v => Math.max(0, v - b);   // od 0.40.0: monety tylko ponad rekord
+  $('liveInfo').innerHTML = `z podglądem · ${B} ${lvLeft(SCORE.live)}`;
+  $('blindInfo').innerHTML = mode === 'blind' && !fellBackLive ? `w ciemno · ${B} jeszcze ${lvLeft(potential())}` : `w ciemno · ${B} do ${lvLeft(SCORE.blind)}`;
   $('mLive').setAttribute('aria-label', `Tryb Trening: od razu widzisz, jak się przechyla. ${SCORE.live} monet za poziom`);
   $('mBlind').setAttribute('aria-label', `Tryb Mistrz, premia razy 3: układasz w ciemno, a potem puszczasz. Do ${SCORE.blind} monet, za każde krzywe puszczenie minus ${SCORE.fail}`);
   const all = Object.keys(place).length === L().pieces.length;
   $('release').hidden = !isBlind();
-  $('release').innerHTML = released ? '<span class="dots" aria-label="Sprawdzam"><i></i><i></i><i></i></span>' : `Puść<span class="pts"> · ${potential()}</span>`;
-  $('release').setAttribute('aria-label', `Puść rzeźbę. Do zdobycia ${potential()} monet`);
+  $('release').innerHTML = released ? '<span class="dots" aria-label="Sprawdzam"><i></i><i></i><i></i></span>' : `Puść<span class="pts"> · ${lvLeft(potential())}</span>`;
+  $('release').setAttribute('aria-label', `Puść rzeźbę. Do zdobycia ${lvLeft(potential())} monet`);
   $('release').classList.toggle('pulse', isBlind() && !released && all && !won && !RM);
   announce(bubbleText());
 }
+function toast_ok() { const b = $('mBlind'); b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); }
 function toast(msg) { say(msg, 2000); return; const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1900); }
 
 // skrzypnięcie bambusa przy zmianie poziomu
@@ -2124,13 +2192,14 @@ $('prev').onclick = () => { if (level > 0) { const was = level; load(level - 1);
 $('next').onclick = () => { const was = level; load(level + 1); if (level !== was) navSfx(1); };
 $('winNext').onclick = () => { if (XM && level >= SET.length - 1) exitXmas(); else load(level + 1); };
 $('winRetry').onclick = () => load(level);
-$('winMaster').onclick = () => { if (mode !== 'blind') mstMorph(); mode = 'blind'; store.set('mode', mode); load(level); say('Mistrz gra w ciemno. Zawieś wszystkie owoce i puść!', 3500); };
+$('winMaster').onclick = () => { if (schoolBlock()) return; if (mode !== 'blind') mstMorph(); mode = 'blind'; store.set('mode', mode); load(level); say('Mistrz gra w ciemno. Zawieś wszystkie owoce i puść!', 3500); };
 $('undo').onclick = undo;
 $('reset').onclick = () => { const back = geo.placed.map(q => [q.i, q.x, q.y]); load(level); back.forEach(([i, x, y], k) => setTimeout(() => flyBack(i, x, y), k * 90)); };
 $('release').onclick = () => { if (!released) release(); else if (!won && performance.now() - (relT || 0) > 4000) { released = false; updateUI(); release(); } };
-$('mLive').onclick = () => { const was = mode === 'blind'; if (was) { tone(784, .08, 'sine', .05); tone(523, .12, 'sine', .05, .08); try { sfx('whoosh'); } catch {} } mode = 'live'; store.set('mode', mode); load(level); if (was) unlockSnap(200); say(`Trening: od razu widzisz, jak się przechyla. Za poziom ${SCORE.live} monet.`, 3200); };
+$('mLive').onclick = () => { const was = mode === 'blind'; if (was) { tone(784, .08, 'sine', .05); tone(523, .12, 'sine', .05, .08); try { sfx('whoosh'); } catch {} } mode = 'live'; store.set('mode', mode); load(level); if (was) unlockSnap(200); say(`Trening: od razu widzisz, jak się przechyla. Za nowy poziom ${SCORE.live} monet.`, 3200); };
 $('mstFx').addEventListener('pointerdown', () => { if (mstT && performance.now() - mstT > 700) mstT = performance.now() - 1900; });
-$('mBlind').onclick = () => { if (mode !== 'blind') mstMorph(); mode = 'blind'; store.set('mode', mode); load(level); say(`Mistrz: do zgarnięcia aż ${SCORE.blind} monet! Ale za każde krzywe puszczenie −${SCORE.fail}.`, 4200); };
+const schoolBlock = () => { if (!schoolLeft()) return false; say(`Najpierw Szkoła Dyndusia! Ułóż w Treningu poziomy 1–${SCHOOL_N} – zostało ${schoolLeft()}.`, 3600); monkey.jump = 8; sfx('nope', () => tone(220, .12, 'triangle', .05)); return true; };
+$('mBlind').onclick = () => { if (schoolBlock()) return; if (mode !== 'blind') mstMorph(); mode = 'blind'; store.set('mode', mode); load(level); say(`Mistrz: za nowy poziom aż ${SCORE.blind} monet! Ale za każde krzywe puszczenie −${SCORE.fail}.`, 4200); };
 
 const COIN = `<svg viewBox="-20 -20 40 40"><circle r="16.5" fill="#E8A916" stroke="#5A3A00" stroke-width="2.6"/><circle r="12.5" fill="#FFD84D" stroke="#C98A00" stroke-width="1.6"/><path d="M -6 5 C -6 -4, 1 -9, 7 -8 C 7 -1, 2 6, -6 5 Z" fill="#E8A916" stroke="#8A5A00" stroke-width="1.4" stroke-linejoin="round"/><path d="M -6 5 L 4 -5" stroke="#8A5A00" stroke-width="1.2"/><path d="M -10 -6 A 12 12 0 0 1 -2 -12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 const BANANA = `<svg viewBox="-20 -20 40 40"><path d="M-12 -10 C -14 6, -2 16, 14 12 C 6 8, -4 2, -6 -12 Z" fill="#FFD000" stroke="#4A2A00" stroke-width="2.6" stroke-linejoin="round"/><path d="M-9 -6 C -9 4, -1 10, 8 10" stroke="#FFF3A6" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-12 -10 l -2 -4 l 6 0 Z" fill="#4A2A00"/></svg>`;
@@ -2938,9 +3007,9 @@ if (ONLINE) { setTimeout(updCheck, 1500); setInterval(updCheck, 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); }); }
 // Co nowego – Dynduś mówi o tym raz, po pierwszym uruchomieniu nowej wersji (zmieniaj przy wydaniu)
 // Co nowego: każdy element tablicy to osobny punkt na karcie (krótko, dla dzieci)
-const NEWS = ['Bambusy mają wyraźne węzły co jeden krok, a ciemny węzeł pokazuje miejsce zawieszenia. Kiedy trzymasz owoc, nad bambusami pojawiają się numery kroków – łatwiej policzyć ciężar × kroki!', 'Dziękujemy Bartkowi za świetny pomysł – codzienną passę!', 'Nowość: codzienna passa! Wejdź do gry każdego dnia i odbierz nagrodę: monety, Lupę, Liść, a siódmego dnia Pióro tukana. Jeden dzień przerwy – i passa zaczyna się od nowa.', 'Nowość: sklepik Dyndusia! W plecaku kupisz Lupę, Pióro i Liść za monety, a codziennie jeden skarb jest tańszy. Brakuje skarbu, kiedy utkniesz? Kupisz go od razu w oknie pomocy.', 'W trybie Mistrz w prawym górnym rogu ramki czeka koło ratunkowe „Pomoc” – możesz po nie sięgnąć w każdej chwili, nie tylko po pomyłce.', 'Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
+const NEWS = ['Monety dostajesz za nowe poziomy i nowe rekordy. Powtarzanie tego samego poziomu już ich nie daje – za to Mistrz bez pomyłki dopłaca do rekordu!', 'Nowi gracze zaczynają od Szkoły Dyndusia: na pierwszych czterech poziomach liczniki „waga × kroki” pokazują, kiedy bambus jest w równowadze. Dziękujemy testerom za uwagi!', 'Bambusy mają wyraźne węzły co jeden krok, a ciemny węzeł pokazuje miejsce zawieszenia. Kiedy trzymasz owoc, nad bambusami pojawiają się numery kroków – łatwiej policzyć ciężar × kroki!', 'Dziękujemy Bartkowi za świetny pomysł – codzienną passę!', 'Nowość: codzienna passa! Wejdź do gry każdego dnia i odbierz nagrodę: monety, Lupę, Liść, a siódmego dnia Pióro tukana. Jeden dzień przerwy – i passa zaczyna się od nowa.', 'Nowość: sklepik Dyndusia! W plecaku kupisz Lupę, Pióro i Liść za monety, a codziennie jeden skarb jest tańszy. Brakuje skarbu, kiedy utkniesz? Kupisz go od razu w oknie pomocy.', 'W trybie Mistrz w prawym górnym rogu ramki czeka koło ratunkowe „Pomoc” – możesz po nie sięgnąć w każdej chwili, nie tylko po pomyłce.', 'Plecak ma nowy, kolorowy wygląd, a Dynduś podpowiada, kiedy go użyć. Okno pomocy zamkniesz krzyżykiem.', 'Nowe koła ratunkowe w trybie Mistrz: „Który krzywy?” pokaże krzywy bambus, a Dynduś wskaże źle zawieszony owoc. Lupę i Pióro z plecaka użyjesz od razu w oknie pomocy.', 'Nowy skarb: Liść motyla! Pierwszy dostajesz w prezencie, kolejne za każde 3 dni gry z rzędu. Plecak jest teraz duży i widać, co w nim masz.', 'Stuknij nazwę poziomu u góry – otworzy się mapa poziomów. A pod „i” czeka nowa instrukcja krok po kroku – przejdź ją całą, a dostaniesz 30 monet!', 'Tryb Mistrza to teraz metamorfoza: błysk, dym i Dynduś zamienia się w ninję z czerwoną opaską! W trybie Mistrz nosi ją cały czas.', 'Karmienie Dyndusia jak piknik w dżungli: przeciągnij banana z koszyka do buzi, połaskocz Dyndusia (spróbuj 5 razy!), a skórki lądują na kocyku. Wszystko błyszczy, skacze i cieszy.', 'Nowe, piękniejsze tło dżungli i 24 nowe naklejki – każda inna, jak z prawdziwego albumu.', 'Święta! Do końca Bożego Narodzenia czeka Świąteczne wyzwanie: 10 zimowych poziomów z bombkami, piernikami i prezentami. Za wszystkie Dynduś dostaje czapkę Mikołaja, a Ty 500 monet i świąteczne naklejki.', 'Nagrody wreszcie cieszą: monety lecą do skarbonki z brzękiem, skrzynia się otwiera, a koła ratunkowe i inne prezenty pokazują się duże i błyszczące.', 'Mapa poziomów to teraz kolorowa dżungla: ścieżka, palmy, liany, owoce i zwierzaki. Dynduś świeci przy Twoim poziomie, a przycisk „Dynduś” zawsze Cię do niego zaprowadzi.', 'Nowy układ: 6 rozdziałów, podobnie trudnych, a w każdym nowa przygoda. Twoje gwiazdki i korony zostały.', 'Papryczki: jedna to trudny, dwie to super trudny poziom. Możesz je pominąć i wrócić, kiedy zechcesz.', 'Zakładka Wyzwania: seria dni, poziom dnia z podwójnymi monetami, cele tygodnia i skrzynia ze skarbami.', 'Dynduś dużo się nauczył: 100 kawałów, 120 ciekawostek, 70 zagadek i 100 pytań w quizie.', 'Nowe naklejki: Profesor, Kolekcjoner, Pikantny i Ostra papryczka.', 'Podgląd równowagi przy przeciąganiu już nie oszukuje, a okienko strefy rodzica nie chowa się pod klawiaturą.', 'Dziękujemy, Tomku, za zgłoszenie błędu – dzięki Tobie gra jest lepsza!'];
 // NEWS_VER = wersja, od której obowiązuje obecny monit; drobne poprawki go nie zmieniają i NIE pokazują go ponownie (życzenie użytkownika)
-const NEWS_VER = '0.39.0';
+const NEWS_VER = '0.40.0';
 (() => { const last = store.get('lastVer', null); store.set('lastVer', VERSION);
   // karta nowości nigdy na ekranie startowym – czeka, aż gracz go zamknie (życzenie użytkownika)
   const showNews = n => { const sp = $('splash'); if ((sp && !sp.hidden) || (n < 6 && !ambStarted)) return setTimeout(() => showNews(n + 1), 600); setTimeout(() => { $('newsT').textContent = `Wersja ${VERSION} – nowości!`; $('newsX').innerHTML = NEWS.map(x => `<li${/^Dziękujemy/.test(x) ? ' class="thx"' : ''}>${esc(glue(x))}</li>`).join(''); showCard('newsCard'); }, 900); };
