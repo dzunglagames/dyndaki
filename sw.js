@@ -1,7 +1,7 @@
 // One More Mango – service worker: gra działa offline i uruchamia się od razu.
 // Stronę gry podaje z pamięci 'dyndaki-page'; nową wersję pobiera tam sama gra (updCheck w index.html), więc start zawsze
 // pokazuje jedną, kompletną wersję. VERSION zmienia się przy każdym wydaniu (wydaj.py) – gra po nim rozpoznaje nową wersję.
-const VERSION = 'dyndaki-0.42.0';
+const VERSION = 'dyndaki-0.42.2';
 const PAGE = 'dyndaki-page';
 const FILES = ['./manifest.webmanifest', './icons/omm-192.png', './icons/omm-512.png', './icons/omm-maskable-512.png', './icons/omm-apple-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
