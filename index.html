@@ -834,6 +834,16 @@ html.spBoot #splash .in{opacity:0}
 #xBadge .xLb{margin-top:0}
 #mBlind.locked::after{inset:auto 8px 8px auto}
 #xBadge .xIc svg{width:35px;height:37px}
+/* 0.44.3: błyski bez osobnej warstwy GPU (przesuwany gradient w tle) – na części telefonów z Androidem warstwa z transform migała całym ekranem */
+@keyframes pShineA{0%,62%{background-position:100% 0}82%,100%{background-position:0% 0}}
+@keyframes pShineL{0%,55%{background-position:100% 0}85%,100%{background-position:0% 0}}
+#feedGive:not([aria-disabled="true"])::after,#xBadge::before,#help .life::after,#pack .pk::after,#splash .btn.spBig::after{top:0;right:0;bottom:0;left:0;width:auto;height:auto;transform:none;border-radius:inherit;background:linear-gradient(110deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 58%) no-repeat;background-size:300% 100%;background-position:100% 0}
+#feedGive:not([aria-disabled="true"])::after{animation:pShineA 3.2s ease-in-out infinite}
+#xBadge::before{animation:pShineA 4.5s ease-in-out infinite}
+#help .life::after,#pack .pk::after{animation:pShineL 4.5s ease-in-out infinite}
+#splash .btn.spBig::after{animation:pShineL 3.2s ease-in-out infinite}
+/* 0.44.3: pod otwartym oknem gra stoi (animacje niewidoczne albo przygaszone – szkoda pracy telefonu) */
+html.sheetOpen :not(.sheet):not(.sheet *),html.sheetOpen :not(.sheet):not(.sheet *)::before,html.sheetOpen :not(.sheet):not(.sheet *)::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -1535,9 +1545,9 @@ function pieceSVG(i, x, y, o = {}) {
 function pieceParts(i, x, y, o = {}) {
   const { sx = 1, sy = 1, rot = 0, opacity = 1, glow = false, halo = true, mood = 'calm', look = [0, .3], now = performance.now() } = o, k = fruitOf(i), m = L().pieces[i];
   const face = { mood, look: [Math.round(look[0] * 4) / 4, Math.round(look[1] * 4) / 4], blink: ((now / 1000 + i * 1.37) % 4.2) < .12 };
-  const body = (glow ? (LITE ? `<circle r="${pieceR(m) + 22}" fill="url(#lgGlow)"/>` : `<circle r="${pieceR(m) + 12}" fill="#FFF7B0" opacity=".9" filter="url(#glow)"/>`) : '')
-    + (halo ? (LITE ? `<circle r="${pieceR(m) + 13}" fill="url(#lg_${k})" opacity=".45"/>` : `<circle r="${pieceR(m) + 3}" fill="${GLOWC[k]}" opacity=".45" filter="url(#glow)"/>`) : '') + fruitSVG(k, m, 1, 1, 0, face);
-  return { body, tf: `translate(${q1(x)},${q1(y)})` + (rot ? ` rotate(${q1(rot)})` : '') + (sx !== 1 || sy !== 1 ? ` scale(${sx.toFixed(3)},${sy.toFixed(3)})` : ''), op: opacity === 1 ? 1 : String(opacity) };
+  const under = (glow ? (LITE ? `<circle r="${pieceR(m) + 22}" fill="url(#lgGlow)"/>` : `<circle r="${pieceR(m) + 12}" fill="#FFF7B0" opacity=".9" filter="url(#glow)"/>`) : '')
+    + (halo ? (LITE ? `<circle r="${pieceR(m) + 13}" fill="url(#lg_${k})" opacity=".45"/>` : `<circle r="${pieceR(m) + 3}" fill="${GLOWC[k]}" opacity=".45" filter="url(#glow)"/>`) : ''), body = fruitSVG(k, m, 1, 1, 0, face);
+  return { under, body, tf: `translate(${q1(x)},${q1(y)})` + (rot ? ` rotate(${q1(rot)})` : '') + (sx !== 1 || sy !== 1 ? ` scale(${sx.toFixed(3)},${sy.toFixed(3)})` : ''), op: opacity === 1 ? 1 : String(opacity) };
 }
 function shadowBody(i) { const m = L().pieces[i]; return LITE ? `<g fill="url(#lgShadow)">${CL[m].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="${BEAD + 6}"/>`).join('')}</g>` : `<g fill="rgba(40,60,50,.16)" filter="url(#soft)">${CL[m].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="${BEAD}"/>`).join('')}</g>`; }
 function bambooParts(r, ok) { const b = bambooSVG(r, ok), j = b.indexOf('>');
@@ -1708,9 +1718,14 @@ function xCrate(CW) { let d = `M ${-CW + 2} -26`; for (let x = -CW + 2; x < CW -
 // rcFlush() zmienia w DOM tylko to, co się zmieniło: nowa treść = innerHTML jednego kawałka, sam ruch = setAttribute('transform').
 const RC_NS = 'http://www.w3.org/2000/svg', RCM = new Map(); let rcL = [], rcGen = 0;
 function K(key, body, tf, op) { rcL.push(key, body, tf || '', op == null ? 1 : op); }
+// 0.44.3: owoc w dwóch kawałkach – poświata z filtrem (zmienia się rzadko) i owoc z buzią (mruga); przy przezroczystości razem, żeby wyglądał jak dawniej
+function KF(key, pp) { if (pp.op !== 1) { K(key, pp.under + pp.body, pp.tf, pp.op); return; } if (pp.under) K(key + '~h', pp.under, pp.tf, 1); K(key, pp.body, pp.tf, 1); }
 function KP(key, d, w) { rcL.push(key, null, d, w); }
 const trSvg = str => str.replace(/(<(?:text|tspan)\b[^>]*>)([^<]*[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ][^<]*)(?=<)/g, (_, a, t) => a + (/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(t) || DICT_EN[t.trim()] != null ? trSeg(t) : t));
 const q1 = v => (Math.round(v * 10) / 10).toFixed(1), q2 = v => (Math.round(v * 100) / 100).toFixed(2);
+(() => { const upd = () => document.documentElement.classList.toggle('sheetOpen', !!document.querySelector('.sheet.show'));   // 0.44.3
+  const go = () => { const mo = new MutationObserver(upd); document.querySelectorAll('.sheet').forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] })); upd(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
 function rcFlush(root = world, M = RCM) {
   const gen = ++rcGen, els = [];
   for (let j = 0; j < rcL.length; j += 4) {
@@ -1774,14 +1789,14 @@ function render(now) {
     K('zh' + z.path, `<circle r="4.5" fill="#fff" stroke="#5E7F72" stroke-width="1.6"/>`, zt);
     if (isT) { const pcy = z.y + strLen(L().pieces[preview.piece]), top = pcy - pieceTop(preview.piece) + 1;
       KP('zv' + z.path, vd(z.x, z.y, z.x, top), 1.8);
-      const pp = pieceParts(preview.piece, z.cx, pcy, { opacity: .6, halo: false, mood: 'oh', now }); K('zp' + z.path, pp.body, pp.tf, pp.op); }
+      const pp = pieceParts(preview.piece, z.cx, pcy, { opacity: .6, halo: false, mood: 'oh', now }); KF('zp' + z.path, pp); }
   }
   for (const p of out.placed) { const m = L().pieces[p.i], sq = Math.max(-.035, Math.min(.035, p.vy * .008 * (.6 + m * .3))); // delikatnie – owoce nie mogą się rozciągać (życzenie użytkownika)
     const rod = out.rods.find(r => r.path === p.rod), md = locked ? 'calm' : rod && rodOK(rod.node, rod.path) ? 'happy' : rod && Math.abs(rod.a) > .06 ? 'worried' : 'calm';
-    if (p.ghost) { const pp = pieceParts(p.i, p.x, p.y, { opacity: .45, rot: RM ? 0 : Math.sin(t * 18) * 6, mood: 'oh', look: [.6, -.3], now }); K('pg' + p.path, pp.body, pp.tf, pp.op); continue; }
+    if (p.ghost) { const pp = pieceParts(p.i, p.x, p.y, { opacity: .45, rot: RM ? 0 : Math.sin(t * 18) * 6, mood: 'oh', look: [.6, -.3], now }); KF('pg' + p.path, pp); continue; }
     K('pt' + p.path, weightTag(m), `translate(${q1(p.x)},${q1(p.y + pieceR(m) + 9)}) scale(.8)`);
     const pp = pieceParts(p.i, p.x, p.y, { sx: 1 + sq * .5, sy: 1 - sq * .5, rot: RM || LITE ? 0 : Math.sin(t * 1.3 + p.x) * 2, mood: drag ? 'calm' : md, look: drag ? norm(drag.rx - p.x, drag.ry - p.y) : [0, .3], now, glow: hintGlow[p.path] && now < hintGlow[p.path] });
-    K('p' + p.path, pp.body, pp.tf, pp.op); }
+    KF('p' + p.path, pp); }
   // poziomice: kolor + symbol (✓ w równowadze, strzałka w stronę przechyłu) / kłódki
   for (const [ri, r] of out.rods.entries()) {
     const bx = r.px, by = r.py - 17, bt = `translate(${q1(bx)},${q1(by)})`;
@@ -1819,13 +1834,13 @@ function render(now) {
   for (const q of tray) { const bob = RM || LITE ? 0 : Math.sin(now / 600 + q.i) * 1.5, lt = landed[q.i] ? (now - landed[q.i]) / 450 : 1, hop = lt < 1 ? Math.sin(lt * Math.PI) * 14 * (1 - lt) : 0, sq = lt < 1 ? Math.sin(lt * Math.PI * 2) * .03 * (1 - lt) : 0;
     K('tt' + q.i, weightTag(L().pieces[q.i]), `translate(${q1(q.x)},${q1(q.y - 14 - hop + q.r + 9)}) scale(.8)`);
     const pp = pieceParts(q.i, q.x, q.y - 14 + bob - hop, { sx: 1 + sq, sy: 1 - sq, mood: lt < 1 ? 'happy' : 'calm', look: drag ? norm(drag.rx - q.x, drag.ry - q.y) : [0, -.4], now, glow: tutorial && level === 0 && q === tray[0] && Object.keys(place).length === 0 });
-    K('tq' + q.i, pp.body, pp.tf, pp.op); }
+    KF('tq' + q.i, pp); }
   for (const f of flights) { const k = Math.min(1, (now - f.t0) / f.dur), e = 1 - Math.pow(1 - k, 3), to = trayPos(f.i), tx = to.x, tyy = to.y - 14;
     const x = f.x0 + (tx - f.x0) * e, y = f.y0 + (tyy - f.y0) * e - Math.sin(k * Math.PI) * f.arc;
-    const pp = pieceParts(f.i, x, y, { rot: RM ? 0 : f.spin * k, mood: 'oh', look: [0, -1], now, sx: 1, sy: 1 }); K('fl' + f.i, pp.body, pp.tf, pp.op); }
+    const pp = pieceParts(f.i, x, y, { rot: RM ? 0 : f.spin * k, mood: 'oh', look: [0, -1], now, sx: 1, sy: 1 }); KF('fl' + f.i, pp); }
   if (drag) { const m = L().pieces[drag.piece];
     K('dt', weightTag(m), `translate(${q1(drag.rx)},${q1(drag.ry + pieceR(m) + 9)}) scale(.8)`);
-    const pp = pieceParts(drag.piece, drag.rx, drag.ry, { sx: 1.1, sy: 1.1, rot: RM ? 0 : Math.max(-20, Math.min(20, drag.vx * 2.6)), opacity: preview ? .45 : 1, mood: 'oh', look: [0, 1], now }); K('dp', pp.body, pp.tf, pp.op); }
+    const pp = pieceParts(drag.piece, drag.rx, drag.ry, { sx: 1.1, sy: 1.1, rot: RM ? 0 : Math.max(-20, Math.min(20, drag.vx * 2.6)), opacity: preview ? .45 : 1, mood: 'oh', look: [0, 1], now }); KF('dp', pp); }
   // samouczek: dłoń
   const sh = !drag && school() && !won ? schoolHand(out, tray) : null;
   if (sh || (tutorial && level === 0 && !drag && Object.keys(place).length === 0 && tray.length && out.zones.length)) {
@@ -2094,7 +2109,7 @@ function guideArt() {
     'Stuknięcie w nazwę poziomu u góry otwiera mapę poziomów', 'Na mapie wybierzesz dowolny odblokowany poziom.'));
   $('guideGrid').innerHTML = `<div class="gTrack">${t.join('')}</div>`; gN = t.length;
 }
-const VERSION = '0.44.2';
+const VERSION = '0.44.3';
 document.querySelectorAll('[data-ver]').forEach(e => e.textContent = 'wersja ' + VERSION + ' · Dżungla Games');
 let gI = 0, gN = 7, gSeen = new Set();
 function gGo(i, snd = true) { gI = Math.max(0, Math.min(gN - 1, i)); gSeen.add(gI); const tr = $('guideGrid').querySelector('.gTrack'); if (tr) tr.style.transform = `translateX(${-gI * 100}%)`;
@@ -4337,7 +4352,7 @@ function askConfirm(o) { $('cfmIc').innerHTML = o.icon || ''; $('cfmT').textCont
   const inp = $('cfmIn'); inp.hidden = o.input == null; if (o.input != null) inp.value = o.input;
   $('cfm').classList.add('show'); tone(440, .08, 'triangle', .05); setTimeout(() => (o.input != null ? (inp.focus(), inp.select()) : $('cfmNo').focus()), 60); }
 // 0.44.0: aplikacja Android podaje marginesy wcięcia aparatu (px CSS) – gra rysuje się na całym ekranie, napisy i przyciski omijają wcięcie
-window.omInsets = (t, r, b, l) => { const st = document.documentElement.style; st.setProperty('--appT', (t | 0) + 'px'); st.setProperty('--appR', (r | 0) + 'px'); st.setProperty('--appB', (b | 0) + 'px'); st.setProperty('--appL', (l | 0) + 'px');
+window.omInsets = (t, r, b, l) => { const kk = [t | 0, r | 0, b | 0, l | 0].join(','); if (window.__omIns === kk) return; window.__omIns = kk; const st = document.documentElement.style; st.setProperty('--appT', (t | 0) + 'px'); st.setProperty('--appR', (r | 0) + 'px'); st.setProperty('--appB', (b | 0) + 'px'); st.setProperty('--appL', (l | 0) + 'px');
   try { dispatchEvent(new Event('resize')); } catch (e) {} };
 window.omBack = () => { // true = coś zamknięto; false = nic nie było otwarte (aplikacja może wyjść)
   const open = id => { const e = $(id); return e && e.classList.contains('show'); };
