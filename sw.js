@@ -4,7 +4,7 @@
 // 0.42.4: tylko adres gry (katalog i index.html) korzysta z pamięci gry; inne strony (np. prywatnosc.html) idą z sieci.
 // Gra trafia do pamięci już przy instalacji (działa offline od pierwszej wizyty), błędny wpis jest usuwany,
 // a przy aktualizacji kasowane są wyłącznie stare pamięci tej gry (prefiks 'dyndaki-').
-const VERSION = 'dyndaki-0.46.0';
+const VERSION = 'dyndaki-0.47.0';
 const PAGE = 'dyndaki-page';
 const FILES = ['./manifest.webmanifest', './icons/omm2-192.png', './icons/omm2-512.png', './icons/omm2-maskable-512.png', './icons/omm2-apple-180.png'];
 const BASE = new URL('./', self.registration.scope).pathname;
